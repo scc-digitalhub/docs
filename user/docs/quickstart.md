@@ -8,15 +8,13 @@ Once installed, you can access different platform components and perform differe
 
 To access the different components of the platform start from the [landing page](./components/dashboard.md), where the components are linked:
 
+- The **DH CLI** is an efficient way to get started with the platform. It allows users to work directly from the terminal or use an IDE such as VS Code by attaching it to the CLI environment. Through the CLI, users can register, log in to their CORE environment, and start creating and managing platform resources such as projects, artifacts, data items, models, and other resources. See how to install and use it in [this section](./cli/commands.md).
 - Use **Coder** to create interactive workspaces, such as Jupyter Notebooks, to perform explorative tasks, access and manage the data. See how to use [Workspaces](./tasks/workspaces.md) for these type of activities.
 - Use **DH Core** UI to manage your data science and ML project and start with management activities, such as creating data items, defining and executing different functions and operations. Please note that these tasks may be done directly with the DH Core Python SDK from your interactive environment. See how to use [DH Console](./components/dh_console.md) for the management operations.
 - To see and manage the relevant Kubernetes resources (e.g., services, jobs, secrets), as well as custom resources of the platform (e.g., databases, S3 buckets, data services), use **Kubernetes Resource Manager**. The operations and the functionality of the tool are described in the [Resource Management with KRM](./components/resourcemanager.md) section of the documentation.
-- Use **Minio** browser to navigate your datalake, upload and manage the files. The datalake is based on S3 protocol and can be used also programmatically. See the [Data and Transformations](./data-tasks/data.md) section on how the data abstraction layer is defined and implemented.
 - If you perform ML task with the Python runtime, you can prepare data, create and log ML Models using DH Core (see, e.g., [Python Runtime](./runtimes/python.md) if you want to use python operations through DHCore). 
 - Use **Core** Serverless platform to deploy and expose Python functions or ML Models in different formats as services within the platform.
 - It is possible to organize the data and ML operations in complex pipelines. Currently the platform relies on **Kubeflow Pipelines** specification for this purpose, orchestrating the activities as single Kubernetes Jobs. See more on this in the corresponding [Pipelines](./tasks/workflows.md) section.
-
-You can also use the **CLI** to perform operations on the platform externally. See how to install and use it in [this section](./cli/commands.md).
 
 ## Tutorials
 
