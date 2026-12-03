@@ -4,8 +4,9 @@ render_macros: true
 
 # Create a TVM Function for Serving
 
-The serve action uses the same `tvm` Function specification as the [build action](../tvm-build/create.md). Create the Function with its source model and generated `ir_model` and `so_model` references. Normally leave these empty and let
-build/compile update them; an existing versioned reference can be supplied explicitly.
+The serve action uses the same `tvm` Function as the [build action](../tvm-build/create.md).
+The Function holds the source model and the IR reference produced by Build.
+Each successful Compile adds its versioned Model key, IR and target to `function.status.compiled_models`. Serve can select from these entries or use an explicit `so_model_path`.
 
 ```python
 import digitalhub as dh
