@@ -37,14 +37,14 @@ The Run keeps its selected version as `so_model_path`. Older Models can be selec
 For a CUDA artifact, CORE selects the configured CUDA runtime image. Provide the
 existing `resources={"gpu": "1"}`/GPU profile settings. The backend comes from Model
 metadata; there is no new device option and no CPU fallback. See the
-[CUDA guide](https://scc-digitalhub.github.io/docs/0.16/runtimes/tvm/#serve-on-a-gpu-node).
+[CUDA guide](https://scc-digitalhub.github.io/docs/0.16.1/runtimes/tvm/#serve-on-a-gpu-node).
 
 These parameters configure the service; inference tensors are sent directly to its
 REST or gRPC endpoint. Request validation is implemented by the Go/Rust serving
 image and does not require new SDK parameters. Go `0.26.0-r3` and Rust `0.26.0-r2`
 include these checks. Set `image` to the desired version if the platform default
 still uses an older runtime. See the
-[input validation guide](https://scc-digitalhub.github.io/docs/0.16/runtimes/tvm/#input-validation).
+[input validation guide](https://scc-digitalhub.github.io/docs/0.16.1/runtimes/tvm/#input-validation).
 
 ## Example
 

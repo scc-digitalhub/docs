@@ -21,11 +21,11 @@ dimensions; send exactly the number of values implied by that shape. Go `0.26.0-
 and Rust `0.26.0-r2` reject incompatible tensors with HTTP `400` or gRPC
 `INVALID_ARGUMENT`, while preserving positional input matching when names do not
 all match. Older images may behave differently; see the
-[input validation guide](https://scc-digitalhub.github.io/docs/0.16/runtimes/tvm/#input-validation)
+[input validation guide](https://scc-digitalhub.github.io/docs/0.16.1/runtimes/tvm/#input-validation)
 for image versions, numeric limits and gRPC encoding rules.
 
 The default service URL is internal to Kubernetes. Use `dhcli port-forward` to
 call REST from your computer; a browser cannot resolve a cluster-only hostname
-by itself. See the [inference tutorial](https://scc-digitalhub.github.io/docs/0.16/tutorials/tvm/test/).
+by itself. See the [inference tutorial](https://scc-digitalhub.github.io/docs/0.16.1/tutorials/tvm/test/).
 
 {{ page_navigation(("Run", "run.md"), ("Action", "action.md")) }}

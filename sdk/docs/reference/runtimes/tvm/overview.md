@@ -28,7 +28,7 @@ service executes; it does not choose the generated Model's target.
 CPU remains the default without NVIDIA dependencies. Optional CUDA FP32 uses
 separate toolkit/runtime images, the existing GPU resources and a target with a
 nested LLVM host. See the authoritative
-[CUDA guide](https://scc-digitalhub.github.io/docs/0.16/runtimes/tvm/#cuda-fp32-optional)
+[CUDA guide](https://scc-digitalhub.github.io/docs/0.16.1/runtimes/tvm/#cuda-fp32-optional)
 for offline compilation, real-device tuning and hardware validation limits.
 
 TVM actions run on Kubernetes through CORE. Running a compiled model directly in
