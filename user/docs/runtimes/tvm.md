@@ -491,7 +491,7 @@ dhcli run tvm+compile -p my-project -n yolo-function -f compile-orin-cuda.yaml
 ```
 
 The default CUDA toolkit is published as
-`ghcr.io/scc-digitalhub/tvm-toolkit:0.16.1-tvm0.26.0-cuda13.2.1`.
+`ghcr.io/scc-digitalhub/tvm-toolkit:0.16.2-tvm0.26.0-cuda13.2.1`.
 When the compile Job runs on AMD64, the node pulls the AMD64 toolkit even when
 the target is Orin. A serving Pod on Orin pulls the ARM64 CUDA runtime.
 For local development, build a `local/...` image from the component repository
@@ -641,7 +641,7 @@ A tuning can be reused only when these match:
 
 | Must match | Why it matters |
 | --- | --- |
-| TVM version and commit | Use a toolkit containing the same Apache TVM version and commit, e.g. `tvm-toolkit:0.16.1-tvm0.26.0`. |
+| TVM version and commit | Use a toolkit containing the same Apache TVM version and commit, e.g. `tvm-toolkit:0.16.2-tvm0.26.0`. |
 | Target | Same effective target, including CPU features, CUDA architecture/limits and LLVM host settings where applicable, and `target_num_cores`. When `target_num_cores` is empty it comes from `resources.cpu`: changing the CPUs of the run makes the database incompatible. With `amd64_native` the CPU model of the node counts too. |
 | IR | Matching source/IR identity; changing the model or conversion can invalidate the database. |
 | Coverage | All selected tunable functions need valid records unless `allow_partial_tuning` is `true`. Unselected operations keep default schedules. |
@@ -908,7 +908,7 @@ test it; NodePort/LoadBalancer access depends on the platform network configurat
     docker run --rm -p 8080:8080 -p 9000:9000 \
       -v "$PWD/yolo-model:/shared/model" \
       -e TVM_MODEL_NAME=yolo-function \
-      ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.1-dev.d029e960cab3-tvm0.26.0
+      ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.2-tvm0.26.0
     ```
 
     In another terminal:
@@ -929,7 +929,7 @@ test it; NodePort/LoadBalancer access depends on the platform network configurat
     docker run --rm -p 8080:8080 -p 9000:9000 \
       -v "$PWD/yolo-model:/shared/model" \
       -e TVM_MODEL_NAME=yolo-function \
-      ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.1-dev.d029e960cab3-tvm0.26.0
+      ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.2-tvm0.26.0
     ```
 
     For a 32-bit OS, download `yolo-function-arm32` instead. For a 64-bit OS, use `arm64` (or `arm64_pi5` on Pi 5). Docker picks the image variant of the device automatically. This standalone example does not use CORE's init image.
@@ -998,7 +998,7 @@ The `serve` action supports Go and Rust images. They read the same model folder,
 
 ```yaml
 spec:
-  image: ghcr.io/scc-digitalhub/tvm-runtime-rust:0.16.1-tvm0.26.0
+  image: ghcr.io/scc-digitalhub/tvm-runtime-rust:0.16.2-tvm0.26.0
 ```
 
 Each CPU serving tag below includes `linux/amd64`, `linux/arm64` and
@@ -1007,7 +1007,7 @@ Use the common tag to let the node pull its own variant. See [CUDA FP32](#cuda-f
 
 | | Go (default) | Rust |
 | --- | --- | --- |
-| Image | `ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.1-dev.d029e960cab3-tvm0.26.0` | `ghcr.io/scc-digitalhub/tvm-runtime-rust:0.16.1-tvm0.26.0` |
+| Image | `ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.2-tvm0.26.0` | `ghcr.io/scc-digitalhub/tvm-runtime-rust:0.16.2-tvm0.26.0` |
 | Server | Nuclio processor with a native `tvm` runtime | Standalone `tvm-serve` server |
 | How it calls TVM | Go, through cgo and the TVM C API | Rust, through the TVM C API |
 | Parallel requests | One Nuclio worker per `workers`, each with its own model copy | One thread per `workers`, each with its own model copy |
@@ -1065,15 +1065,17 @@ Administrators choose the images with these environment variables of the Core:
 | Variable | Default | Description |
 | --- | --- | --- |
 | `SPRING_CONFIG_ADDITIONAL_LOCATION` | no additional file | Additional Spring Boot configuration location, e.g. `file:/etc/digitalhub/runtime-tvm.yaml`; restart CORE after changing it. |
-| `RUNTIME_TVM_BUILDER_ONNX`{: style="white-space: nowrap" } | `ghcr.io/scc-digitalhub/tvm-toolkit:0.16.1-tvm0.26.0` | Image of `build` for ONNX models. |
-| `RUNTIME_TVM_BUILDER_TFLITE`{: style="white-space: nowrap" } | `ghcr.io/scc-digitalhub/tvm-toolkit:0.16.1-tvm0.26.0` | Image of `build` for TFLite models. |
-| `RUNTIME_TVM_COMPILER`{: style="white-space: nowrap" } | `ghcr.io/scc-digitalhub/tvm-toolkit:0.16.1-tvm0.26.0` | Image of `compile`. |
-| `RUNTIME_TVM_SERVE`{: style="white-space: nowrap" } | `ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.1-dev.d029e960cab3-tvm0.26.0` | Default image of `serve`, overridden by the run's `image` field. |
+| `RUNTIME_TVM_BUILDER_ONNX`{: style="white-space: nowrap" } | `ghcr.io/scc-digitalhub/tvm-toolkit:0.16.2-tvm0.26.0` | Image of `build` for ONNX models. |
+| `RUNTIME_TVM_BUILDER_TFLITE`{: style="white-space: nowrap" } | `ghcr.io/scc-digitalhub/tvm-toolkit:0.16.2-tvm0.26.0` | Image of `build` for TFLite models. |
+| `RUNTIME_TVM_COMPILER`{: style="white-space: nowrap" } | `ghcr.io/scc-digitalhub/tvm-toolkit:0.16.2-tvm0.26.0` | Image of `compile`. |
+| `RUNTIME_TVM_SERVE`{: style="white-space: nowrap" } | `ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.2-tvm0.26.0` | Default image of `serve`, overridden by the run's `image` field. |
+| `RUNTIME_TVM_COMPILER_CUDA` | `ghcr.io/scc-digitalhub/tvm-toolkit:0.16.2-tvm0.26.0-cuda13.2.1` | Compiler image for CUDA targets. |
+| `RUNTIME_TVM_SERVE_CUDA` | `ghcr.io/scc-digitalhub/tvm-runtime-go-cuda:0.16.2-tvm0.26.0-cuda13.2.1` | Serving image for compiled CUDA models. |
 | `RUNTIME_TVM_HOME_DIR`{: style="white-space: nowrap" } | `/shared` | Working folder inside the pods. |
 | `RUNTIME_TVM_VOLUME_SIZE`{: style="white-space: nowrap" } | `4Gi` | Default size of the working volume. |
 | `RUNTIME_TVM_USER_ID`, `RUNTIME_TVM_GROUP_ID` | platform user and group | User and group the pods run as. |
 
-To use Rust as the platform default, set `RUNTIME_TVM_SERVE=ghcr.io/scc-digitalhub/tvm-runtime-rust:0.16.1-tvm0.26.0` on Core. A single run can still select another image with `image`.
+To use Rust as the platform default, set `RUNTIME_TVM_SERVE=ghcr.io/scc-digitalhub/tvm-runtime-rust:0.16.2-tvm0.26.0` on Core. A single run can still select another image with `image`.
 
 CORE uses Apache TVM 0.26.0 images. Configure the CPU defaults with
 `RUNTIME_TVM_COMPILER` and `RUNTIME_TVM_SERVE`, and the CUDA defaults with
