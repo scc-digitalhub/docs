@@ -5,9 +5,7 @@ render_macros: true
 # Use a TVM Compile Run
 
 Compilation publishes a Model containing `model.so` and `metadata.json`.
-Read its key from the Compile Run's `status.outputs.compiled_so` and pass it to
-the Serve Run. The Function keeps the IR reference, so different targets can use
-the same IR without replacing each other's compiled Model selection.
+Serve resolves a compatible compilation of the current IR using the serving target. To pin one build, pass its `status.outputs.compiled_so` to Serve as shown below.
 
 ```python
 compile_run = function.run(

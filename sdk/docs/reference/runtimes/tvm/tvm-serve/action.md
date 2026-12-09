@@ -8,10 +8,7 @@ Use the `serve` action to deploy a compiled TVM `model.so` as a service on Kuber
 
 ## What the action does
 
-Set the Run's required `so_model_path` to the versioned Model key from the chosen
-Compile Run's `status.outputs.compiled_so`. Configure the served model name,
-replicas and workers on the Run; reusable Tasks contain common infrastructure
-settings. Serve does not select the latest Compile or use a Function reference.
+Select a profile with a serving target or set the Run's `target_architecture`. CORE resolves the compiled Model for the current IR and target. To deploy a particular version, pass its key in `so_model_path`. Configure the served name, replicas and workers on the Run.
 
 {{ overview_cards([
     ("Create", "create.md", "Use the TVM Function created for the build action."),

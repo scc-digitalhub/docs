@@ -58,7 +58,7 @@ explicit grouped values take precedence.
 | `exec_mode` | `bytecode` | Relax VM `bytecode` or `compiled` graph execution. |
 | `relax_pipeline`, `tir_pipeline` | `default` | Standard TVM pipeline names. |
 | `benchmark_runs` | `10` | Timed inferences on a compatible compile host; `0` disables them. |
-| `system_lib` | `false` | System-library mode; not loadable by the Go/Rust serve images. |
+| `system_lib` | `false` | Builds a self-registering TVM module for static linking and skips the compile-time benchmark. Leave this off for standard Go/Rust serving. |
 | `params_path` | IR `params.bin` | Optional weights path inside the compile container. |
 
 ## Tuning settings
@@ -121,6 +121,6 @@ GPU limits and host settings. Active tuning needs actual GPU limits from `Target
 and local GPU access or the existing RPC runner. CUDA builder workers default to
 one; device measurements remain sequential. See the
 [CUDA guide](https://scc-digitalhub.github.io/docs/0.16/runtimes/tvm/#cuda-fp32-optional)
-for image configuration, isolated driver-stub opt-in and synchronized timing semantics.
+for automatic CUDA image selection, offline compilation and synchronized timing.
 
 {{ page_navigation(("Create", "create.md"), ("Use", "use.md")) }}

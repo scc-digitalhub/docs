@@ -135,15 +135,14 @@ object and compiler options, as described in the [target guide](../../../runtime
 
 When the run is **COMPLETED**, the Model `yolo-function-amd64`, of kind `tvm-so`,
 contains `model.so` and `metadata.json`. Its versioned key is in that Run's
-`status.outputs.compiled_so`; copy it for the Serve step. The Function is unchanged.
+`status.outputs.compiled_so`; copy it to pin this build in the Serve step. CORE also records it in `function.status.compiled_models`.
 If the compile node can execute the target, `metadata.json` contains its synthetic
 CPU benchmark. Otherwise `benchmark.skipped` explains why it was not run. These
 are compile-node measurements, not timings on an ARM device or over HTTP.
 
 ## 5. Serve
 
-`serve` deploys the Model selected by `so_model_path` as an Open Inference v2 service,
-on port `8080` (REST) and `9000` (gRPC). Use the output key of the AMD64 Compile above.
+Choose an AMD64 execution profile. If it supplies the `amd64` serving target, CORE selects the latest compatible compilation for the current YOLO IR. For a placement-only profile, also set `target_architecture: amd64`. To deploy an exact version, enter its `so_model_path`. The service exposes REST on port `8080` and gRPC on `9000`.
 
 === "Console"
 
@@ -151,7 +150,8 @@ on port `8080` (REST) and `9000` (gRPC). Use the output key of the AMD64 Compile
 
     | Field | Value | Why |
     | --- | --- | --- |
-    | `so_model_path` | the versioned key from the AMD64 Compile's `status.outputs.compiled_so` | selects that compiled Model |
+    | `profile` | your AMD64 profile | selects the serving node |
+    | `target_architecture` | `amd64` if the profile only selects a node | selects a compatible compilation |
     | `resources` | CPU `4`, memory `2Gi` | starting point; one worker uses the same four threads as compilation |
 
 === "CLI"
@@ -160,7 +160,8 @@ on port `8080` (REST) and `9000` (gRPC). Use the output key of the AMD64 Compile
 
     ```yaml
     spec:
-      so_model_path: store://tvm-test/model/tvm-so/yolo-function-amd64:<compiled-model-id>
+      profile: my-amd64-profile
+      target_architecture: amd64
       resources:
         cpu: "4"
         mem: 2Gi
@@ -171,8 +172,7 @@ on port `8080` (REST) and `9000` (gRPC). Use the output key of the AMD64 Compile
     dhcli services -p tvm-test
     ```
 
-    Replace `<compiled-model-id>` with the ID from the Compile output key. A key
-    without a version is not accepted for Serve.
+    Replace `my-amd64-profile` with the name configured on your cluster.
 
 When the service is **RUNNING**, `dhcli services` shows it:
 
@@ -181,7 +181,7 @@ NAME          ID                                 FUNCTION        KIND           
 cloudy-lynx   7398740f73b14fdd957f10c2e54c8ed2   yolo-function   tvm+serve:run   s-tvmserve-7398740f73b14fdd957f10c2e54c8ed2.dev-platform:8080   RUNNING
 ```
 
-The model is served with the name of the function, `yolo-function`. The platform starts the service on a node with the architecture of the model, here an AMD64 node. The next part shows how to [test it](test.md).
+The model is served with the name of the function, `yolo-function`. The execution profile places the service on the AMD64 node. The next part shows how to [test it](test.md).
 
 ## 6. Compile for ARM devices (optional)
 
@@ -261,23 +261,33 @@ getconf LONG_BIT  # userspace bitness; ARM32 also needs ARMv7, hard-float and NE
 
 !!! note "Choose the Compile output to serve"
 
-    Each Compile keeps its own output key. An ARM Compile does not replace the
-    AMD64 selection. Every Serve needs `so_model_path`: use the AMD64 Compile's key
-    for an AMD64 node, or the ARM Compile's key for a compatible ARM node. Without
-    a matching node, that service stays **PENDING**. Existing services keep their
-    selected Model.
+    Use a profile with the appropriate serving target or specify a concrete `target_architecture` for a placement-only profile. To pin the AMD64 or ARM build explicitly, use its versioned `so_model_path` and select a compatible node.
 
 The ARM64 and ARM32 Models can run on compatible devices, as shown in [Test the model](test.md#run-the-model-on-a-raspberry-pi). They can also be served by the platform on matching cluster nodes, provided the runtime and init images both support the node architecture.
 
-## 7. CUDA on Jetson Orin (optional)
+## 7. Compile and serve on a CUDA GPU (optional)
 
-The `arm64` build above uses the Jetson CPU. To use its GPU, compile the same IR
-with `target_architecture: jetson_orin_cuda` and a separate CUDA-enabled toolkit
-image, then serve the resulting Model with a CUDA-enabled Go/Rust image and the
-existing GPU profile/resources. Pin `so_model_path` to the intended compiled Model;
-selecting a profile does not select or recompile it.
+Reuse the IR from step 3. In the Compile Run, set the CUDA architecture of the
+destination GPU and the LLVM host triple of its node. For example, an AMD64 node
+with an NVIDIA A40 uses the following settings:
 
-Use the [CUDA guide](../../../runtimes/tvm/#cuda-fp32-optional) for the complete
-compile/serve examples, image build instructions and real-device tuning requirements.
-Its `local/...` image names are development placeholders. Compilation can run on
-AMD64 without a GPU; actual Jetson/NVIDIA inference, accuracy and tuning are **NOT_RUN**.
+```yaml
+spec:
+  target:
+    kind: cuda
+    arch: sm_86
+    host: {kind: llvm, mtriple: x86_64-linux-gnu}
+  optimization: {benchmark_runs: 0}
+```
+
+With zero benchmark runs and tuning off, compilation can run on a CPU node.
+For Jetson Orin, use the existing `target_architecture: jetson_orin_cuda`
+preset in place of the explicit target. It selects `sm_87` and an ARM64 host.
+
+Select the GPU execution profile and request its GPU resource. If the profile supplies a matching serving target, CORE selects the compiled YOLO automatically. With a placement-only profile, set `target_architecture` to the matching preset. Orin has a bundled preset. For A40 on AMD64, the deployment can configure a preset with the `sm_86` target above.
+
+To pin an exact CUDA compilation, set `so_model_path` to its `status.outputs.compiled_so` or call `function.serve_from(compile_run, profile=...)`. CORE selects the CUDA serving image from the chosen Model.
+Check inference output against the original ONNX model on the serving device.
+
+See the [CUDA guide](../../../runtimes/tvm/#cuda-fp32-optional) for GPU
+measurements, image overrides and driver requirements.

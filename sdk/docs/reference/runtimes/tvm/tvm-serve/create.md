@@ -6,8 +6,7 @@ render_macros: true
 
 The serve action uses the same `tvm` Function as the [build action](../tvm-build/create.md).
 The Function holds the source model and the IR reference produced by Build.
-After Compile completes, pass its `status.outputs.compiled_so` key in the Serve
-Run's required `so_model_path`. The compiled Model is not stored on the Function.
+Each successful Compile adds its versioned Model key, IR and target to `function.status.compiled_models`. Serve can select from these entries or use an explicit `so_model_path`.
 
 ```python
 import digitalhub as dh

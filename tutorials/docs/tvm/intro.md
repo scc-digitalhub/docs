@@ -16,7 +16,7 @@ use [MetaSchedule](../../../runtimes/tvm/#model-optimization) to investigate per
 This tutorial follows the CPU path, which also works on a compatible Jetson ARM64
 CPU. For optional GPU compilation and serving, follow the
 [CUDA FP32 guide](../../../runtimes/tvm/#cuda-fp32-optional). It covers separate images,
-GPU access and hardware tuning; real NVIDIA/Jetson execution remains **NOT_RUN**.
+GPU access and hardware tuning. Verify each compiled model on its intended device.
 
 ## Names used in this scenario
 

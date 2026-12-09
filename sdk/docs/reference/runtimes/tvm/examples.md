@@ -42,8 +42,7 @@ serve = function.run(
 ```
 
 Build saves the IR reference in the Function's `ir_model`. Each Compile Run keeps
-its own compiled Model key in `status.outputs.compiled_so`. Pass that key to the
-Serve Run's required `so_model_path`, as above. Compiling another target does not
+its own compiled Model key in `status.outputs.compiled_so`. The example pins that key using `so_model_path`. For automatic selection, use a profile that supplies the serving target. Compiling another target does not
 change the Model selected for this service.
 TVM options belong to the Run; Task settings cover resources, profiles and volumes.
 
@@ -68,5 +67,27 @@ The compiler must exist in the selected compile image. See the
 ## Tutorials
 
 Find additional examples in the [tutorial repository](https://github.com/scc-digitalhub/digitalhub-tutorials) of the DSLab GitHub organization.
+
+## Compile offline and serve on a CUDA device
+
+This example targets an NVIDIA A40 on AMD64. Replace `arch` and `mtriple` with the
+destination GPU architecture and host triple. Select compiler and serving profiles
+from your project. The toolkit selects the host linker when cross-compiling.
+
+```python
+target = {
+    "kind": "cuda",
+    "arch": "sm_86",
+    "host": {"kind": "llvm", "mtriple": "x86_64-linux-gnu"},
+}
+built = function.run("build", sort_onnx=True, wait=True)
+compiled = function.compile_from(
+    built, target=target, profile="cpu",
+    optimization={"benchmark_runs": 0}, wait=True,
+)
+service = function.serve_from(compiled, profile="your-gpu-profile", resources={"gpu": "1"})
+```
+
+The two helpers pass the versioned IR and compiled model keys from the completed Runs.
 
 {{ page_navigation(("Overview", "overview.md")) }}

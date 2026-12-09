@@ -11,7 +11,7 @@ Use the `compile` action to compile a Relax IR model for a target architecture a
 Select a target profile and optional compiler and TVM pipeline settings to produce
 the compiled artifact. These settings belong to the Run; reusable Tasks contain only
 common infrastructure settings. CORE records the compiled Model key in this Run's
-`status.outputs.compiled_so`. It does not change the Function.
+`status.outputs.compiled_so`. The callback also registers the versioned key and target in `function.status.compiled_models`.
 
 ## Target architecture
 
