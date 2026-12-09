@@ -9,7 +9,7 @@ This is the repository for the documentation of the platform. This *README* file
 
 The repo's branches are structured as follows:
 
-- Each branch named in a `x.y` format contains the documentation for the corresponding version of the platform.
+- Each branch named in a `x.y` or `x.y.z` format contains the documentation for the corresponding version of the platform.
 - The `main` branch contains general files, notably the `config.env` one, which indicates the *stable* version of the platform.
 - The `gh-pages` branch contains the actual website files.
 
@@ -136,14 +136,14 @@ This is not supported by MkDocs. Hence, a number of workarounds were implemented
 
 A GitHub action orchestrates running `mkdocs build` to generate docs individually, for each version and each portal within, as if they're separate websites. Then, it organizes the generated docs properly in the directory structure of the `gh-pages` branch.
 
-Each branch of the repository (named in a `x.y` format) is considered to be a separate version of the docs. Each portal needs its own name and must be listed in `base.yml`.
+Each branch of the repository (named in a `x.y` or `x.y.z` format) is considered to be a separate version of the docs. Each portal needs its own name and must be listed in `base.yml`.
 
 The drop-down menus that connect these docs are injected into the top-toolbar by customizing the `custom/main.html` file.
 
 ### Updates (workflow triggers)
 
-- Pushing a commit to branch `x.y` will update the corresponding version's portal.
-- Publishing a new `x.y` branch will generate its portal under `/docs/x.y`. It will also re-generate the docs of previous versions, to have the version drop-down menu include the new one.
+- Pushing a commit to version branch (for example `0.16` or `0.16.1`) will update the corresponding version's portal.
+- Publishing a new version branch will generate its portal under `/docs/<version>`. It will also re-generate the docs of previous versions, to have the version drop-down menu include the new one.
 - Pushing a change to the `main` branch's `config.env` file also re-generates docs of previous versions, to make the version drop-down menu update the *stable* annotation.
 
 ### Workflow files summary
