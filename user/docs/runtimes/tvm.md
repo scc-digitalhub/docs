@@ -1176,7 +1176,7 @@ Each component has a README with more details:
 
 ## Management with SDK
 
-Check the [SDK TVM runtime documentation](https://scc-digitalhub.github.io/docs/0.16/sdk/reference/runtimes/tvm/overview/) for more information.
+Check the [SDK TVM runtime documentation](https://scc-digitalhub.github.io/docs/0.16.1/sdk/reference/runtimes/tvm/overview/) for more information.
 
 ## See Also
 

@@ -79,7 +79,7 @@ run = function.run(
 ```
 
 All tuning fields use the same names/defaults as the
-[complete CORE tuning reference](https://scc-digitalhub.github.io/docs/0.16/runtimes/tvm/#tuning-options):
+[complete CORE tuning reference](https://scc-digitalhub.github.io/docs/0.16.1/runtimes/tvm/#tuning-options):
 
 | Purpose | Fields |
 | --- | --- |
@@ -120,7 +120,7 @@ mode. `apply` also works offline, retaining the tuned Model's exact target, incl
 GPU limits and host settings. Active tuning needs actual GPU limits from `Target.from_device`
 and local GPU access or the existing RPC runner. CUDA builder workers default to
 one; device measurements remain sequential. See the
-[CUDA guide](https://scc-digitalhub.github.io/docs/0.16/runtimes/tvm/#cuda-fp32-optional)
+[CUDA guide](https://scc-digitalhub.github.io/docs/0.16.1/runtimes/tvm/#cuda-fp32-optional)
 for automatic CUDA image selection, offline compilation and synchronized timing.
 
 {{ page_navigation(("Create", "create.md"), ("Use", "use.md")) }}
