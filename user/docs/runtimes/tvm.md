@@ -18,16 +18,6 @@ The runtime has three actions, run one after the other:
 | `compile` | Compiles the Relax IR into a native library, `model.so`, for a target architecture | Kubernetes Job | Model `<function>-<tag>`, kind `tvm-so` |
 | `serve` | Deploys the compiled model as an Open Inference v2 service | Kubernetes Deployment and Service | Inference service |
 
-For older Runs, `model_path` is read as `ir_model_path` on Compile and
-as `so_model_path` on Serve. New requests should use the phase-specific name.
-
-## How it works
-
-Build saves the IR reference in `function.spec.ir_model`, on the **same Function
-version**. One IR can be compiled for several targets.
-
-Each completed Compile adds a record under its Run ID in `function.status.compiled_models`. The record includes the IR, the target as a JSON object, the request time and the same versioned Model key as `run.status.outputs.compiled_so`. CORE also reads older records whose target was saved as JSON text. Serve uses the target preset supplied by the execution profile or by the Run's `target_architecture`. For the Function's current IR, CORE chooses the most recently requested compatible Compile that completed successfully and still has a ready Model. Set `so_model_path` to a versioned `tvm-so` key to pin a specific build. The Serve Run keeps that key for its lifetime.
-
 ## From a model to a prediction
 
 | Step | What to do | Details |
@@ -40,6 +30,40 @@ Each completed Compile adds a record under its Run ID in `function.status.compil
 | 6. Test | Send a request to the service | [Test the service](#test-the-service) |
 
 The [TVM tutorial](../../tutorials/tvm/intro/) walks through all the steps with a YOLOv8 model, from the console and from the CLI.
+
+### What should I choose on my first Run?
+
+Suppose you have uploaded an ONNX model, created its TVM Function and want to run it on an x86-64 CPU.
+
+1. Open the Function and start **Build**. Leave `sort_onnx` off. Wait for `COMPLETED`. Build saves a converted copy called the **IR** for the next step. If the error specifically suggests sorting the nodes, start a new Build with `sort_onnx` on. See [when sorting helps](#when-to-use-topological-sorting).
+2. On the **same Function**, start **Compile**. In **Run**, set `target_architecture` to `amd64`, leave `ir_model_path` empty to use the IR you just built, and leave `tuning_mode` at `off`. Wait for `COMPLETED`.
+3. Open that **Compile Run**. Under **Status → outputs → compiled_so**, copy the entire value, from `store://` through the final version ID. It will look like `store://my-project/model/tvm-so/yolo-so:8d0e7f1db4f5475e944b6aa581628690`. Your project, model name and ID will differ.
+4. Start **Serve**. In **Task**, choose your installation's profile for an x86-64 CPU node. In **Run**, paste the value you copied into `so_model_path`. Start the Run, wait for `RUNNING`, then [send a test request](#test-the-service).
+
+To have CORE pick the compiled model for you, leave `so_model_path` empty in step 4. If the profile only chooses the node, enter `amd64` in the Serve Run's `target_architecture`, matching step 2. If the profile already specifies the target, leave that field empty too.
+
+### When should I try tuning?
+
+Start with a working prediction. If you want faster inference, **tuning** lets the compiler try several ways to run a calculation and measure how long each takes. The **tuning database** stores those measurements inside the compiled Model.
+
+| What you want to do | What to enter in the Compile Run | What you get |
+| --- | --- | --- |
+| Compile normally | Set `tuning_mode` to `off`. Leave **Tuning Database Source** empty. | A model you can serve and use as a baseline for timing. |
+| Create your first database | Set `tuning_mode` to `tune`. Leave **Tuning Database Source** empty. Enter a positive `tuning_trials` budget. | A model you can serve immediately, with the measurements saved alongside it. |
+| Use those measurements again | Set `tuning_mode` to `apply`. In **Tuning Database Source**, paste the full `compiled_so` value from the **tuned** Compile Run. Keep the same IR and target. | A new compiled Model using the saved measurements. No new trials are needed. |
+| Try more candidates | Set `tuning_mode` to `tune`, paste the tuned Model's key into **Tuning Database Source**, and enter a new trial budget. | A new Model with the results of the continued search. |
+
+For a small CPU example with one tunable calculation, we used `tuning_trials: 16` and `max_trials_per_task: 8`. These mean “try up to 16 candidates overall and up to 8 for any one calculation.” A larger model can need a larger budget to cover all its calculations. See [Tune once](#tune-once) for a larger example and [Reuse a tuning](#reuse-a-tuning) for the compatibility checks.
+
+For older Runs, `model_path` is read as `ir_model_path` on Compile and
+as `so_model_path` on Serve. New requests should use the phase-specific name.
+
+## How it works
+
+Build saves the IR reference in `function.spec.ir_model`, on the **same Function
+version**. One IR can be compiled for several targets.
+
+Each completed Compile adds a record under its Run ID in `function.status.compiled_models`. The record includes the IR, the target as a JSON object, the request time and the same versioned Model key as `run.status.outputs.compiled_so`. CORE also reads older records whose target was saved as JSON text. Serve uses the target preset supplied by the execution profile or by the Run's `target_architecture`. For the Function's current IR, CORE chooses the most recently requested compatible Compile that completed successfully and still has a ready Model. Set `so_model_path` to a versioned `tvm-so` key to pin a specific build. The Serve Run keeps that key for its lifetime.
 
 ### Task settings and run options
 
@@ -143,21 +167,40 @@ All fields are optional: for most models the defaults are enough. The conversion
 | Field | Default | What it does |
 | --- | --- | --- |
 | `sort_onnx` | `false` | Orders nodes by their dependencies before conversion. Validation remains enabled when sorting is off. |
-| `simplify` | `false` | Simplifies the graph with onnxsim before converting it. When `false`, the build still does it by itself if the converted outputs have no shape. |
-| `target_opset`{: style="white-space: nowrap" } | empty | Converts the model to this ONNX operator set version first. Leave it empty unless the model needs it: the conversion fails when ONNX has no converter for an operator. |
-| `opset_override`{: style="white-space: nowrap" } | model opset | Operator set version the TVM importer assumes, instead of the one declared by the model. |
-| `strict_shape_inference`{: style="white-space: nowrap" } | `false` | Runs strict shape inference; a failure is logged and conversion continues without the inferred graph. |
-| `data_prop` | `false` | Propagates constant values during shape inference, to resolve more shapes. |
-| `keep_params_in_input`{: style="white-space: nowrap" } | `false` | Keeps the weights in a separate `params.bin`; `compile` embeds them again. |
-| `sanitize_input_names`{: style="white-space: nowrap" } | `true` | Rewrites the input names into valid identifiers. |
-| `image` | toolkit image | Another image for this run. |
+| `simplify` | `false` | Turn on to simplify the ONNX graph before conversion. Leave off on the first attempt. Build also retries with simplification if the converted outputs have no shape. |
+| `target_opset`{: style="white-space: nowrap" } | empty | An opset is the version of the ONNX operators. Enter a version such as `17` only if you need to convert to that version. Conversion can fail if ONNX has no converter for an operator. |
+| `opset_override`{: style="white-space: nowrap" } | model opset | Leave empty to trust the file. Set a version only when you know which operator version the importer should assume. To actually convert the operators, use `target_opset`. |
+| `strict_shape_inference`{: style="white-space: nowrap" } | `false` | Turn on to check tensor dimensions more strictly during conversion. If this check fails, Build logs the reason and continues with the graph it already has. |
+| `data_prop` | `false` | Turn on when ONNX needs a known constant value to work out a tensor dimension. Leave off when the dimensions are already known. |
+| `keep_params_in_input`{: style="white-space: nowrap" } | `false` | Leave off to keep the usual IR layout. Turn on if you need the trained weights in a separate `params.bin` between Build and Compile. Compile embeds them in the final model. |
+| `sanitize_input_names`{: style="white-space: nowrap" } | `true` | Leave on to convert unusual input names into valid identifiers. Read the resulting names from model metadata when constructing an inference request. |
+| `image` | toolkit image | Leave empty to use the configured builder. To test a different compatible toolkit, paste its full container image name and tag. |
 
-When enabled, ONNX sorting also covers subgraphs and runs again after transformations.
-It is separate from `simplify` and does not save another ONNX Model. The source
-file stays unchanged. If sorting alone would fix a rejected graph, the build error
-suggests enabling it. Retry with `sort_onnx: true` in the Build Run, or
-`sort_onnx=True` in the SDK.
-Missing inputs, cycles and other invalid graphs keep the checker's reason.
+### When to use topological sorting
+
+An ONNX node can consume a graph input, an initializer or a value produced by
+an earlier node. For example, if `Conv` produces `features` and `Relu` reads
+`features`, the file must list `Conv` first. Use the Build Run option
+`sort_onnx` when the dependency is valid but the nodes are listed out of order.
+
+| What you see | What to do |
+| --- | --- |
+| The exported model already passes ONNX validation. | Keep the default `sort_onnx: false`. |
+| Build recommends sorting, as can happen with an export such as the tested `yolo26n-cls.onnx`. | Retry Build with `sort_onnx: true` using the same source file. |
+| A graph-editing script appended a producer after an existing consumer, including inside a subgraph. | Enable sorting if every input still has a valid source and the dependencies are acyclic. |
+| A node reads a value that does not exist, or two nodes depend on each other. | Fix the export or the graph-editing script. Reordering cannot supply a missing value or resolve a cycle. |
+
+With the SDK, run the Build on the existing TVM Function:
+
+```python
+built = function.run("build", sort_onnx=True, wait=True)
+```
+
+Build orders the graph in memory, including subgraphs, and validates it again
+after transformations. The original ONNX file is preserved. Use the resulting
+IR for Compile on CPU or CUDA. Topological sorting requires no GPU or tuning
+database and can be used with any MetaSchedule mode.
+
 Unknown dimensions are stored as `-1`, while explicit zero dimensions stay zero.
 Unsupported tensor types fail explicitly. The separate upstream Relax dynamic
 reshape defect has not been established for all ONNX models.
@@ -341,26 +384,26 @@ All fields are optional. These fields are directly inside the Run `spec`:
 
 | Field | Type | Default | Purpose |
 | --- | --- | --- | --- |
-| `ir_model_path` | string | Function `ir_model` | IR Model to compile; an explicit reference always wins. |
-| `target_architecture` | string | `auto` | Name from the configured target catalogue. |
-| `target` | object | unset | Standard LLVM or CUDA target instead of a non-auto preset. CUDA requires `arch` and a nested LLVM `host` with an explicit Linux GNU triple. |
-| `tag` | string | `so` | Model name suffix: `<function>-<tag>`. Use a different tag for each target if useful. |
-| `image` | string | Toolkit image | Image used by this compile Job. |
+| `ir_model_path` | string | Function `ir_model` | Leave empty for the latest IR recorded on this Function version. To compile a specific Build, copy its `status.outputs.ir_module` key here. |
+| `target_architecture` | string | `auto` | Choose where the model will run, e.g. `amd64` for a compatible x86-64 CPU or `arm64` for a 64-bit ARM CPU. Use `auto` when the compile node is the intended architecture. |
+| `target` | object | unset | Leave empty when a preset covers your device. For a custom GPU, use the explicit CUDA example below and supply the GPU architecture and Linux host that will load the library. |
+| `tag` | string | `so` | Enter a short suffix to recognize the output later. For a Function named `yolo`, entering `arm64` produces a Model named `yolo-arm64`. |
+| `image` | string | Toolkit image | Leave empty for automatic toolkit selection. Enter a full image name and tag only to use a specific compatible compiler. |
 
 The following fields go inside `optimization` (**Advanced compilation**):
 
 | Field | Type | Default | Purpose |
 | --- | --- | --- | --- |
-| `target_num_cores` | integer ≥ 1 | Job CPU request, rounded up | CPU cores used to optimize the generated code; applies to the LLVM host for CUDA. |
-| `opt_level` | integer 0–3 | `3` | TVM pass optimization level. |
-| `exec_mode` | string | `bytecode` | Relax VM graph execution: `bytecode` or `compiled`. Both use compiled operators. |
-| `cross_cc` | string | Preset linker, otherwise native compiler | C++ compiler linking `model.so`; e.g. `aarch64-linux-gnu-g++`. |
-| `cross_cc_options` | list of strings | Preset arguments, normally `[]` | Separate linker arguments. Explicit `[]` clears the preset arguments. |
-| `relax_pipeline` | string | `default` | Installed Relax pipeline name. |
-| `tir_pipeline` | string | `default` | Installed TIR pipeline name. |
+| `target_num_cores` | integer ≥ 1 | Job CPU request, rounded up | Enter a number such as `4` to optimize for four CPU cores. This also applies to the host CPU of a CUDA target. Keep the same value when reusing tuning results. |
+| `opt_level` | integer 0–3 | `3` | Keep `3` for ordinary compilation. Try a lower value when diagnosing whether a compiler optimization changes the result. |
+| `exec_mode` | string | `bytecode` | Keep `bytecode` initially. To compare the two ways TVM runs the graph, build a second version with `compiled` and time both on the same device. Both compile the operators. |
+| `cross_cc` | string | Preset linker, otherwise native compiler | Leave empty to use the compiler selected by the preset. Override it only if the Job must use a particular linker, e.g. `aarch64-linux-gnu-g++` for a 64-bit ARM Linux library. |
+| `cross_cc_options` | list of strings | Preset arguments, normally `[]` | Enter extra linker arguments as a list, one argument per item. Leave unset to inherit the preset. Enter `[]` to clear its arguments. |
+| `relax_pipeline` | string | `default` | Keep `default`. If your toolkit provides a named sequence of graph transformations, enter its installed name here. |
+| `tir_pipeline` | string | `default` | Keep `default`. If your toolkit provides a named sequence of low-level code transformations, enter its installed name here. |
 | `system_lib` | boolean | `false` | Builds a self-registering TVM module for static linking. Leave this off for the standard Go/Rust serving workflow. Enabling it skips the compile-time benchmark. |
-| `params_path` | string | IR `params.bin` | Optional weights file path inside the Job. |
-| `benchmark_runs` | integer ≥ 0 | `10` | Timed inferences on a compatible compile host/device; `0` disables them. Offline CUDA compilation skips GPU measurements. |
+| `params_path` | string | IR `params.bin` | Leave empty to use the weights saved by Build. Override only if the Job can read another compatible weights file at the path you enter. |
+| `benchmark_runs` | integer ≥ 0 | `10` | Enter how many complete predictions Compile should time on compatible hardware. Keep `10` for a first measurement or enter `0` to skip timing, e.g. for offline CUDA compilation. |
 
 These optimization settings still apply when MetaSchedule is off. Tuning fields
 belong to the separate [tuning group](#tuning-options).
@@ -578,6 +621,8 @@ inference or performance result.
 
 ## Model Optimization
 
+If Build reports an ONNX node ordering problem, see [When to use topological sorting](#when-to-use-topological-sorting). MetaSchedule operates later, during Compile, on the IR produced by Build.
+
 Untuned CPU code can be slower than ONNX Runtime. **MetaSchedule** measures candidate
 schedules on the target hardware and applies the best valid records it finds.
 The result depends on the model, hardware, thread count and search budget; compare
@@ -680,6 +725,13 @@ error returned by TVM. The Job log shows that cause directly. On a busy node, se
 larger builder/runner timeouts explicitly. Compilation stops before publication
 when the database has no valid records.
 
+For your first search, set the total budget and keep the measurement defaults. Change one group at a time:
+
+- **Choose what to search.** Use `tasks.json` from a previous tuning run to find task names. For example, set `tuning_ops: [conv2d]` only if the names contain that text. Use `max_trials_per_task` to cap time spent on one task and `tuning_trials_per_iter` to change the batch size per round. Keep `allow_partial_tuning` off if every selected task must have a successful measurement.
+- **Repeat a comparison.** Keep `tuning_seed` the same across runs. If timings fluctuate, try `tuning_repeat: 3` to take three measurements per candidate. `tuning_number` controls executions within each measurement and `tuning_min_repeat_ms` sets its minimum duration. Larger values take longer.
+- **Control memory and parallel work.** Keep `tuning_alloc_repeat: 1` initially. Increase it to rotate through more input buffers. Enable `tuning_enable_cpu_cache_flush` only for a CPU experiment measuring cold-cache performance. Increase `tuning_workers` only when the builder has spare CPU and memory.
+- **Handle a timeout.** If the log says a candidate timed out while building, increase `tuning_builder_timeout_sec`. If it timed out while running locally, increase `tuning_runner_timeout_sec`. For a remote device, change `rpc_session_timeout_sec` instead.
+
 ### Tuning on a device
 
 For a target that cannot execute on the compile node, register a compatible device
@@ -733,10 +785,10 @@ Serve uses the target preset supplied by the execution profile or by the Run's `
 | `target_architecture` | Execution profile | Concrete target preset for automatic selection. |
 | `so_model_path`{: style="white-space: nowrap" } | Automatic selection | Versioned `store://.../model/tvm-so/<name>:<id>` key from the chosen Compile Run's `status.outputs.compiled_so`. |
 | `served_name`{: style="white-space: nowrap" } | function name | Name of the model in the API, `/v2/models/<served_name>`. Letters, digits, `.`, `_` and `-`, starting and ending with a letter or digit. |
-| `replicas` | `1` | Number of pods, at least one. |
-| `workers` | `1` | Requests handled in parallel by each pod; each worker loads its own copy of the model. |
-| `service_type`{: style="white-space: nowrap" } | `ClusterIP` | Kubernetes Service type: `ClusterIP`, `NodePort` or `LoadBalancer`. |
-| `service_name`{: style="white-space: nowrap" } | empty | Extra Service name, `<function>-<service_name>`. |
+| `replicas` | `1` | Start with `1`. Enter `2` to run two service pods when enough resources are available. |
+| `workers` | `1` | Start with `1`. Try `2` if requests queue up and one pod has enough CPU and memory for two copies of the model. |
+| `service_type`{: style="white-space: nowrap" } | `ClusterIP` | Keep `ClusterIP` for clients inside the cluster. Choose `NodePort` for access through a node port or `LoadBalancer` if your cluster provides external load balancers. |
+| `service_name`{: style="white-space: nowrap" } | empty | Leave empty for normal use. To request an extra service name, enter a short suffix such as `demo`. For Function `yolo`, the extra name is `yolo-demo`. |
 | `image` | platform serve image (Go by default) | Custom serve image for this run, overriding `RUNTIME_TVM_SERVE`. See [Serving runtimes](#serving-runtimes). |
 
 ```yaml
@@ -940,6 +992,10 @@ real picture. It does not depend on private or locally ignored test scripts.
 ## Common run options
 
 Every action accepts the standard options of the platform: `resources`, `envs`, `secrets`, `volumes` and `profile` (see [Kubernetes resources](../tasks/kubernetes-resources.md)). Starting values for small models (adjust to the model and available resources):
+
+Choose the **profile** from the list provided by your installation. It determines where the Job or service can run. Choose **resources** for that action: for example, request more memory if Kubernetes reports `OOMKilled`, or more `resources.disk` if the working volume fills up. For a GPU Run, choose a profile that can reach the intended GPU and request the GPU as described in the CUDA section.
+
+Leave **envs**, **secrets** and **volumes** empty for a routine TVM Run unless your installation requires them. Use **envs** for a setting the container must read, **secrets** for credentials supplied by the platform and **volumes** for extra files that must appear inside the container.
 
 | Action | CPU | Memory | Notes |
 | --- | --- | --- | --- |
