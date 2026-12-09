@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - '[0-9]+.[0-9]+'
+      - '[0-9]+.[0-9]+.[0-9]+'
     paths-ignore:
       - tutorials/docs/**/metadata.yaml
       - generate_tutorials_metadata.py
@@ -27,7 +28,7 @@ jobs:
       - run: pip install mkdocs-redirects
       - run: |
           this_branch="$GITHUB_REF_NAME"
-          [[ "$this_branch" =~ ^[0-9]+\.[0-9]+$ ]] || exit 0
+          [[ "$this_branch" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || exit 0
           git fetch --prune --unshallow --tags origin "+refs/heads/*:refs/remotes/origin/*"
           echo "Triggered by event '${{ github.event_name }}' on branch '${this_branch}'"
           export VERSIONS=$(echo `git branch -r --format='%(refname:short)'`|python versions_string.py)

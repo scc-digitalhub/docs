@@ -17,7 +17,7 @@ GIT_PREFIXES_TO_REMOVE = {
     "main": "",
 }
 
-VERSION_PATTERN = re.compile(rf"^(?:\d+\.\d+)$")
+VERSION_PATTERN = re.compile(r"^\d+\.\d+(?:\.\d+)?$")
 
 
 def normalize_version(version_parts: list[str]) -> tuple[int, int, int]:
@@ -152,7 +152,7 @@ def format_versions_string(versions: str) -> str:
     # Split into individual versions, filtering out empty strings
     version_list = [version for version in cleaned_versions.split() if version]
 
-    # Keep only supported version labels (x.y)
+    # Keep only supported version labels (x.y or x.y.z)
     version_list = [version for version in version_list if VERSION_PATTERN.match(version)]
 
     if not version_list:
