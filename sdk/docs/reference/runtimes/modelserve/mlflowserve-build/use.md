@@ -10,6 +10,6 @@ After the build completes, retrieve the image produced by the run and use it to 
 image = build_run.image
 ```
 
-{{ member_doc("image", "digitalhub_runtime_modelserve.entities.run.mlflowserve_build_run.entity.RunMlflowserveBuildRun") }}
+{{ member_doc("image", "digitalhub.entities.run._base.entity.BuildRunMixin") }}
 
 {{ page_navigation(("Run", "run.md"), ("Action", "action.md")) }}

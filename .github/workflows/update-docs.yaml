@@ -31,9 +31,10 @@ jobs:
           [[ "$this_branch" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || exit 0
           git fetch --prune --unshallow --tags origin "+refs/heads/*:refs/remotes/origin/*"
           echo "Triggered by event '${{ github.event_name }}' on branch '${this_branch}'"
-          export VERSIONS=$(echo `git branch -r --format='%(refname:short)'`|python versions_string.py)
-          echo "Versions are: ${VERSIONS}"
           git checkout main
+          VERSIONS=$(git branch -r --format='%(refname:short)' | python versions_string.py)
+          export VERSIONS
+          echo "Versions are: ${VERSIONS}"
           set -a
           source config.env
           echo "Stable version is: ${STABLE_VERSION}"
@@ -50,18 +51,17 @@ jobs:
               echo "Deploying docs for: $v"
               export DOCS_VERSION="v:$v"
               git checkout $v
-              cd user && mkdocs build && cd .. && echo "Built user" || echo "No user portal"
-              cd admin && mkdocs build && cd .. && echo "Built admin" || echo "No admin portal"
-              cd tutorials && mkdocs build && cd .. && echo "Built tutorials" || echo "No tutorials portal"
-              INSDK=false
-              cd sdk && INSDK=true || echo "No sdk portal"
-              if [ "$INSDK" = true ] ; then
-                pip install -r requirements.txt && echo "Installed SDK requirements" || echo "Failed to install SDK requirements"
-                mkdocs build && echo "Built sdk" || echo "Failed to build SDK documentation"
-                rm -rf __pycache__ && echo "Removed __pycache__" || echo "No __pycache__ directory to remove."
-                cd ..
+              for portal in user admin tutorials sdk; do
+                if [ -d "$portal" ]; then
+                  if [ "$portal" = sdk ]; then
+                    pip install -r sdk/requirements.txt
+                  fi
+                  (cd "$portal" && mkdocs build)
+                fi
+              done
+              if [ -f merge_search_indices.py ]; then
+                python merge_search_indices.py
               fi
-              python merge_search_indices.py || echo "No script to merge search indices for this version."
               mkdir -p ./site
               [ ! -d user/site ] || mv user/site site/$v
               [ ! -d admin/site ] || mv admin/site site/$v/admin
