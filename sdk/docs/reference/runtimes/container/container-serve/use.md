@@ -6,6 +6,6 @@ render_macros: true
 
 Invoke the endpoint exposed by a running service with the Run's `invoke()` method.
 
-{{ member_doc("invoke", "digitalhub_runtime_container.entities.run.serve.entity.RunContainerRunServe") }}
+{{ member_doc("invoke", "digitalhub.entities.run._base.entity.ServeRunMixin") }}
 
 {{ page_navigation(("Run", "run.md"), ("Action", "action.md")) }}
