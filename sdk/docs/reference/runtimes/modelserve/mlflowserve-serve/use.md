@@ -6,7 +6,7 @@ render_macros: true
 
 The service is executed remotely. Call `run.refresh()` and inspect `run.status` to check its progress. When ready, the status includes the service details.
 
-By default, `invoke()` sends requests to the MLServer V2 inference endpoint at `http://<service_url>/v2/models/{model_name}/infer`. The default model name is `"model"`; pass `model_name` if the endpoint uses a different name. You can also pass an explicit `url`, which must start with the service URL.
+By default, `invoke()` sends requests to the MLServer V2 inference endpoint at `http://<service_url>/v2/models/{model_name}/infer`. The default model name is `"model"`; pass `model_name` if the endpoint uses a different name. To call another endpoint on the service, pass its relative `path`.
 
 ```python
 run.refresh()
@@ -18,6 +18,6 @@ response = run.invoke(
 )
 ```
 
-{{ member_doc("invoke", "digitalhub_runtime_modelserve.entities.run.mlflowserve_serve_run.entity.RunMlflowserveServeRun") }}
+{{ member_doc("invoke", "digitalhub_runtime_modelserve.entities.run.modelserve_run.entity.RunModelserveV2Run") }}
 
 {{ page_navigation(("Run", "run.md"), ("Action", "action.md")) }}
