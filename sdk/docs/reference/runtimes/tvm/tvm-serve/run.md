@@ -4,8 +4,10 @@ render_macros: true
 
 # Serve a TVM Model
 
-Call `function.run(action="serve", ...)` with the service settings. The Run uses
-`function.so_model` unless you set `model_path` explicitly.
+Choose a `profile` for the machine that will run your model. If the profile
+includes a TVM target, `function.run("serve", profile="my-profile")` is enough.
+Otherwise, also set `target_architecture` to the preset used for Compile.
+To deploy a particular compilation, pass its key in `so_model_path`.
 
 ## Parameters
 
@@ -16,11 +18,12 @@ Call `function.run(action="serve", ...)` with the service settings. The Run uses
 | [resources](../../../configuration/kubernetes.md#resources) | dict | | Resource values with optional `cpu`, `mem`, `gpu`, and `disk` keys. |
 | [envs](../../../configuration/kubernetes.md#secrets-and-envs) | list[dict] | | Environment variables. |
 | [secrets](../../../configuration/kubernetes.md#secrets-and-envs) | list[str] | | List of secret names. |
-| [profile](../../../configuration/kubernetes.md#profile) | str | | Scheduling/resource profile; does not select the model target. |
-| model_path | str | | Optional `store://` reference to a `tvm-so` Model; otherwise uses `function.so_model`. |
+| [profile](../../../configuration/kubernetes.md#profile) | str | | Scheduling profile. Its Serve template can supply the target preset. |
+| target_architecture | str | | Concrete target preset for automatic selection. |
+| so_model_path | str | | Versioned `store://.../model/tvm-so/<name>:<id>` key from the chosen Compile Run's `status.outputs.compiled_so`. |
 | served_name | str | | Model name in `/v2/models/<name>`; defaults to the Function name. |
 | image | str | | Go image by default; set the Rust image to use Rust for this Run. |
-| replicas | int | | Number of pods, zero or greater; default `1`. |
+| replicas | int | | Number of pods, at least one; default `1`. |
 | workers | int | | Parallel model copies per pod, at least one; default `1`. |
 | [service_type](../../../configuration/kubernetes.md#service-port-and-type) | str | | `ClusterIP` (default), `NodePort` or `LoadBalancer`. |
 | service_name | str | | Extra Kubernetes service name, `<function>-<service_name>`; distinct from `served_name`. |
@@ -32,22 +35,24 @@ settings, for example:
 task = function.new_task(action="serve", resources={"cpu": "2", "mem": "2Gi"})
 ```
 
-The selected Model is pinned in this Run. Compiling another target does not change
-a running service; use a versioned `model_path` to select an earlier build.
-`profile` must select a node compatible with the Model's architecture and CPU.
+Once Serve starts, check `run.spec.so_model_path` on the refreshed Run.
+The `model` field in the preview identifies the source file.
 
-These parameters configure the service; inference tensors are sent directly to its
-REST or gRPC endpoint. Request validation is implemented by the Go/Rust serving
-image and does not require new SDK parameters. Go `0.26.0-r3` and Rust `0.26.0-r2`
-include these checks. Set `image` to the desired version if the platform default
-still uses an older runtime. See the
-[input validation guide](https://scc-digitalhub.github.io/docs/0.16/runtimes/tvm/#input-validation).
+For a CUDA library, choose a compatible GPU profile and request a GPU with
+`resources={"gpu": "1"}` if the profile does not already provide one.
+CORE selects the CUDA serving image from the compiled Model.
+See the [CUDA guide](https://scc-digitalhub.github.io/docs/0.17/runtimes/tvm/#serve-on-a-gpu-node).
+
+Send prediction inputs to the running service's REST or gRPC endpoint.
+See [input validation](https://scc-digitalhub.github.io/docs/0.17/runtimes/tvm/#input-validation)
+for supported tensor types and shapes.
 
 ## Example
 
 ```python
 run = function.run(
     action="serve",
+    so_model_path="store://my-project/model/tvm-so/my-model:<compiled-model-id>",
     served_name="my-model",
     replicas=1,
     wait=True,

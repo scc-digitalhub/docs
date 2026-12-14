@@ -1,6 +1,6 @@
 # Test the model
 
-There are three ways to test the model:
+For the [XiNet example on Orin](deploy.md#xinet-on-jetson-orin), go to [Check XiNet on Jetson Orin](#check-xinet-on-jetson-orin). For YOLO, choose where to run the model.
 
 | Where the model runs | How you reach it | Protocols |
 | --- | --- | --- |
@@ -49,19 +49,20 @@ curl http://localhost:18080/v2/models/yolo-function
 ```
 
 The optional `platform` field differs between Go and Rust; the tensor signature is
-what the client uses. Health endpoints indicate success with HTTP `200`, and may
-have an empty body.
+what the client uses. Health endpoints indicate success with HTTP `200`. Rust
+returns a JSON object (`{}`) with `Content-Type: application/json` so these checks
+also work through the CORE proxy.
 
 The model expects one `FP32` picture of 640×640 pixels in NCHW order, and returns 8400 candidate boxes, each with 4 coordinates and 80 class scores.
 
 ### Check request failures
 
-Read metadata from the deployed service each time you change the model or serving
-image. Go `0.26.0-r3` and Rust `0.26.0-r2` check datatype, rank, static dimensions, numeric
-ranges and value count before calling TVM. For example, this model requires
-`[1, 3, 640, 640]`; `[1, 3, 320, 1280]` is invalid even though both contain the same
-number of values. A wrong tensor name can still use positional matching, so it is
-not a reliable negative test.
+Read the model signature whenever you change the model or the serving image.
+The Go and Rust images shown below check the datatype, rank, fixed dimensions,
+numeric ranges and number of values. For example, YOLO expects
+`[1, 3, 640, 640]`. It rejects `[1, 3, 320, 1280]` even though both shapes
+contain the same number of values. If an input name differs, the runtime can
+still match inputs by position.
 
 Invalid tensors return HTTP `400` / gRPC `INVALID_ARGUMENT`;
 an unknown model returns `404` / `NOT_FOUND`. TVM execution failures return HTTP
@@ -69,9 +70,65 @@ an unknown model returns `404` / `NOT_FOUND`. TVM execution failures return HTTP
 details. After testing a rejected request,
 send a valid one again to verify that inference still works.
 
-Older Go `0.26.0-r2` and Rust `0.26.0-r1` images predate these validation fixes.
-Use the versions shown below to test this behavior. See
-[Input validation](../../../runtimes/tvm/#input-validation) for the complete contract.
+See [Input validation](../../../runtimes/tvm/#input-validation) for details.
+
+## Check XiNet on Jetson Orin
+
+First, open the Serve Run's logs. For the Go image, look for `TVM runtime ready`
+with `"backend": "cuda"` and `"deviceID": 0`. This confirms that the service
+loaded the CUDA backend. Now send a request to that service.
+
+In a terminal, open a connection to the Function from the
+[Orin example](deploy.md#xinet-on-jetson-orin). Leave it running.
+
+```sh
+dhcli port-forward -p tvm-test -f xinet-orin -l 18080
+```
+
+Run this Python snippet on the same computer. It reads the input name and
+shape from the service and sends one array of zeros. The example expects a
+single FP32 input with a fixed shape.
+
+```python
+import json
+import math
+from urllib.request import Request, urlopen
+
+url = "http://localhost:18080/v2/models/xinet-orin"
+with urlopen(url, timeout=30) as response:
+    metadata = json.load(response)
+
+if len(metadata["inputs"]) != 1:
+    raise ValueError("This example needs a single input")
+tensor = metadata["inputs"][0]
+shape = tensor["shape"]
+if tensor["datatype"] != "FP32" or any(size <= 0 for size in shape):
+    raise ValueError("This example needs a fixed FP32 input")
+
+payload = {"inputs": [{
+    "name": tensor["name"],
+    "datatype": "FP32",
+    "shape": shape,
+    "data": [0.0] * math.prod(shape),
+}]}
+request = Request(
+    f"{url}/infer",
+    data=json.dumps(payload).encode(),
+    headers={"Content-Type": "application/json"},
+)
+with urlopen(request, timeout=60) as response:
+    result = json.load(response)
+for output in result["outputs"]:
+    print(output["name"], output["shape"], output["datatype"])
+```
+
+Compare the printed outputs with `metadata["outputs"]`. This checks that the
+service accepts a request and returns tensors. To check prediction accuracy,
+run the same real input through the source ONNX model and compare the results.
+
+Open **Compute Resources** during repeated requests to see GPU utilization
+if your cluster collects it. The [GPU checks](../../../runtimes/tvm/#how-do-i-know-the-gpu-is-doing-the-work)
+explain the difference between Compile timings and service activity.
 
 ## Send a picture
 
@@ -81,7 +138,7 @@ Download a test picture:
 curl -fL -o bus.jpg https://ultralytics.com/images/bus.jpg
 ```
 
-Save this script as `client.py`. It reads the model signature, prepares the picture, calls the inference endpoint prints detected objects and saves `detections.jpg`. Set `URL` to the address of the service.
+Save this script as `client.py`. It reads the model signature, prepares the picture, calls the inference endpoint, prints detected objects and saves `detections.jpg`. Set `URL` to the address of the service.
 
 ```python
 import json
@@ -170,10 +227,10 @@ ls yolo-model        # metadata.json  model.so
 docker run --rm -p 8080:8080 -p 9000:9000 \
   -v "$PWD/yolo-model:/shared/model" \
   -e TVM_MODEL_NAME=yolo-function \
-  ghcr.io/scc-digitalhub/tvm-runtime-go:0.26.0-r3
+  ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.3-tvm0.26.0
 ```
 
-To use the Rust server instead, replace the image with `ghcr.io/scc-digitalhub/tvm-runtime-rust:0.26.0-r2`.
+To use the Rust server instead, replace the image with `ghcr.io/scc-digitalhub/tvm-runtime-rust:0.16.3-tvm0.26.0`.
 
 **3. Test it** in another terminal: set `URL = "http://localhost:8080"` in `client.py`:
 
@@ -211,14 +268,14 @@ If the CLI is not installed on the device, download the Model on your computer a
 docker run --rm -p 8080:8080 -p 9000:9000 \
   -v "$PWD/yolo-model:/shared/model" \
   -e TVM_MODEL_NAME=yolo-function \
-  ghcr.io/scc-digitalhub/tvm-runtime-go:0.26.0-r3
+  ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.3-tvm0.26.0
 ```
 
 **3. Test it** from any computer of the same network, with `URL = "http://<device>:8080"` in `client.py`.
 
 !!! tip "A Raspberry Pi in the cluster"
 
-    When the Raspberry Pi is a node of the cluster, there is no need to start Docker manually: run `serve` with `model_path` set to the ARM Model. Both the runtime and init images must support the node architecture. CORE's default init image covers only AMD64 and ARM64, so an ARM32 node requires an ARMv7-compatible init image to download the model. Test the service with the port-forward, as in [the first section](#test-the-service-on-the-platform).
+    When the Raspberry Pi is a node of the cluster, there is no need to start Docker manually: run `serve` with `so_model_path` set to the ARM Model. Both the runtime and init images must support the node architecture. CORE's default init image covers only AMD64 and ARM64, so an ARM32 node requires an ARMv7-compatible init image to download the model. Test the service with the port-forward, as in [the first section](#test-the-service-on-the-platform).
 
 ## Clean up
 
@@ -229,4 +286,6 @@ docker run --rm -p 8080:8080 -p 9000:9000 \
     dhcli stop <run-id> -p tvm-test
     ```
 
-The Models stay in the project: a new `serve` run can deploy a compiled model again at any time, without building or compiling it.
+Stopping Serve releases its resources. You can start a new Serve Run using
+the same compiled Model. See [what happens when you delete a compilation](../../../runtimes/tvm/#what-happens-if-i-delete-a-compilation)
+before removing a Compile Run or a Model version.

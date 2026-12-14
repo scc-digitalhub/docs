@@ -17,17 +17,25 @@ Call `function.run(action="build", ...)` to convert the source model to Relax IR
 | [secrets](../../../configuration/kubernetes.md#secrets-and-envs) | list[str] | | List of secret names. |
 | [profile](../../../configuration/kubernetes.md#profile) | str | | Scheduling/resource profile; does not select the model target. |
 | image | str | | Optional toolkit image override. |
-| simplify | bool | | `false`: simplify before conversion; may also run automatically when imported outputs lack shapes. |
+| sort_onnx | bool | | Enable this if Build reports nodes in the wrong order. The default is `False`. Validation always runs. |
+| simplify | bool | | Set to `True` to simplify the graph. The default is `False`. Build also retries with simplification if outputs lack shapes. |
 | target_opset | int | | Convert to this ONNX opset. |
 | opset_override | int | | Importer opset override, without converting the model. |
-| strict_shape_inference | bool | | `false`: enable strict ONNX shape inference; failures are logged. |
-| data_prop | bool | | `false`: propagate constants during shape inference. |
-| keep_params_in_input | bool | | `false`: save weights in `params.bin`; compile embeds them again. |
+| strict_shape_inference | bool | | Set to `True` for strict shape inference. The default is `False`. |
+| data_prop | bool | | Set to `True` to propagate constants during shape inference. The default is `False`. |
+| keep_params_in_input | bool | | Set to `True` to save weights in `params.bin` for Compile to embed. The default is `False`. |
 | sanitize_input_names | bool | | Sanitize model input names; default `true`. |
 | inputs | dict[str, str] | | Consumed entity keys for lineage, not inference tensor values. |
 
-Conversion settings apply to ONNX. The source `model` and `format` belong to the
-Function; CORE records the generated IR reference after success.
+Set `model` and `format` on the Function. The conversion options above apply
+to ONNX. Leave `ir_model` empty when you create the Function. After Build
+succeeds, the Run's `status.outputs.ir_module` and the Function's
+`spec.ir_model` point to the same IR version.
+
+`sort_onnx` is independent of `simplify`. If sorting alone fixes a rejected graph,
+the build error recommends `sort_onnx=True`. Retry with that option; the source
+ONNX file remains unchanged and the build publishes the resulting IR, not another
+ONNX Model. Missing inputs and cycles require fixing the source model.
 
 Reusable Tasks contain only common infrastructure settings, for example:
 
