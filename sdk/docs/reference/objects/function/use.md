@@ -28,7 +28,7 @@ The Function object exposes methods to create, retrieve, list, update, and delet
 
 {{ member_doc("get_task", "digitalhub.entities.function._base.entity.Function") }}
 
-{{ member_doc("list_task", "digitalhub.entities.function._base.entity.Function") }}
+{{ member_doc("list_tasks", "digitalhub.entities.function._base.entity.Function") }}
 
 {{ member_doc("import_tasks", "digitalhub.entities.function._base.entity.Function") }}
 

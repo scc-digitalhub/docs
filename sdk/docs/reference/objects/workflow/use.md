@@ -28,7 +28,7 @@ The Workflow object exposes methods to create, retrieve, list, update, and delet
 
 {{ member_doc("get_task", "digitalhub.entities.workflow._base.entity.Workflow") }}
 
-{{ member_doc("list_task", "digitalhub.entities.workflow._base.entity.Workflow") }}
+{{ member_doc("list_tasks", "digitalhub.entities.workflow._base.entity.Workflow") }}
 
 {{ member_doc("import_tasks", "digitalhub.entities.workflow._base.entity.Workflow") }}
 

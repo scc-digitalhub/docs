@@ -18,11 +18,7 @@ The `Task` object provides CRUD methods and methods for managing its runs.
 
 {{ member_doc("run", "digitalhub.entities.task._base.entity.Task") }}
 
-{{ member_doc("new_run", "digitalhub.entities.task._base.entity.Task") }}
-
-{{ member_doc("get_run", "digitalhub.entities.task._base.entity.Task") }}
-
-{{ member_doc("delete_run", "digitalhub.entities.task._base.entity.Task") }}
+Use the [Run management functions](../run/manage.md) to retrieve or delete a Run.
 
 ## Task kinds
 
