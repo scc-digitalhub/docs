@@ -12192,9 +12192,10 @@
 
 <h1 id="create-a-tvm-function-for-compilation">Create a TVM Function for Compilation</h1>
 <p>The compile action uses the same <code>tvm</code> Function as the <a href="../../tvm-build/create/">build action</a>.
-Create it with the source model and normally leave <code>ir_model</code> empty for Build to fill.
-Compile reads that IR, or the IR selected by its Run's <code>ir_model_path</code>. Its compiled
-Model key belongs to the Compile Run, not the Function.</p>
+Build saves the current IR on the Function. Leave <code>ir_model_path</code> empty to
+compile that IR. The Compile Run returns the versioned library key in
+<code>status.outputs.compiled_so</code>. CORE also adds the key and target to the
+Function's <code>status.compiled_models</code>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">function</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">new_function</span><span class="p">(</span>

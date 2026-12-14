@@ -12347,7 +12347,7 @@
 
 <h1 id="compile-a-tvm-model">Compile a TVM Model</h1>
 <p>Call <code>function.run(action="compile", ...)</code> with the target settings. The Run uses
-<code>function.ir_model</code> unless you set <code>ir_model_path</code> explicitly.</p>
+<code>function.spec.ir_model</code> unless you set <code>ir_model_path</code> explicitly.</p>
 <h2 id="parameters">Parameters</h2>
 <table>
 <thead>
@@ -12399,7 +12399,7 @@
 <td>ir_model_path</td>
 <td>str</td>
 <td></td>
-<td>Optional IR override; otherwise uses <code>function.ir_model</code>.</td>
+<td>Leave empty to use <code>function.spec.ir_model</code>. To choose another Build, paste its <code>status.outputs.ir_module</code> key.</td>
 </tr>
 <tr>
 <td>target_architecture</td>
@@ -12457,6 +12457,10 @@ settings, for example:</p>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span>
 </span></code></pre></div>
+<p>To compile the output of one particular Build, use
+<code>function.compile_from(build_run, target_architecture="amd64", wait=True)</code>.
+The helper reads the IR key from that completed Run. The saved Compile
+Run's <code>spec.ir_model_path</code> shows the IR that was used.</p>
 <h2 id="optimization-settings">Optimization settings</h2>
 <p>These fields go inside <code>optimization</code>. Flat keyword arguments are also accepted;
 explicit grouped values take precedence.</p>

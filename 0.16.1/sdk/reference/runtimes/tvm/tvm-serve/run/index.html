@@ -12280,7 +12280,10 @@
 
 
 <h1 id="serve-a-tvm-model">Serve a TVM Model</h1>
-<p>With a target-aware profile, call <code>function.run("serve", profile="my-profile")</code>. For a placement-only profile, also set a concrete <code>target_architecture</code>. To pin a particular version, pass <code>so_model_path</code>.</p>
+<p>Choose a <code>profile</code> for the machine that will run your model. If the profile
+includes a TVM target, <code>function.run("serve", profile="my-profile")</code> is enough.
+Otherwise, also set <code>target_architecture</code> to the preset used for Compile.
+To deploy a particular compilation, pass its key in <code>so_model_path</code>.</p>
 <h2 id="parameters">Parameters</h2>
 <table>
 <thead>
@@ -12382,18 +12385,15 @@
 settings, for example:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">task</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">new_task</span><span class="p">(</span><span class="n">action</span><span class="o">=</span><span class="s2">"serve"</span><span class="p">,</span> <span class="n">resources</span><span class="o">=</span><span class="p">{</span><span class="s2">"cpu"</span><span class="p">:</span> <span class="s2">"2"</span><span class="p">,</span> <span class="s2">"mem"</span><span class="p">:</span> <span class="s2">"2Gi"</span><span class="p">})</span>
 </span></code></pre></div>
-<p>The Run keeps its selected version as <code>so_model_path</code>. Older Models can be selected explicitly by key.
-<code>profile</code> must select a node compatible with the Model's architecture and CPU.
-For a CUDA artifact, CORE selects the configured CUDA runtime image. Provide the
-existing <code>resources={"gpu": "1"}</code>/GPU profile settings. The backend comes from Model
-metadata; there is no new device option and no CPU fallback. See the
-<a href="https://scc-digitalhub.github.io/docs/0.16.1/runtimes/tvm/#serve-on-a-gpu-node">CUDA guide</a>.</p>
-<p>These parameters configure the service; inference tensors are sent directly to its
-REST or gRPC endpoint. Request validation is implemented by the Go/Rust serving
-image and does not require new SDK parameters. Go <code>0.26.0-r3</code> and Rust <code>0.26.0-r2</code>
-include these checks. Set <code>image</code> to the desired version if the platform default
-still uses an older runtime. See the
-<a href="https://scc-digitalhub.github.io/docs/0.16.1/runtimes/tvm/#input-validation">input validation guide</a>.</p>
+<p>Once Serve starts, check <code>run.spec.so_model_path</code> on the refreshed Run.
+The <code>model</code> field in the preview identifies the source file.</p>
+<p>For a CUDA library, choose a compatible GPU profile and request a GPU with
+<code>resources={"gpu": "1"}</code> if the profile does not already provide one.
+CORE selects the CUDA serving image from the compiled Model.
+See the <a href="https://scc-digitalhub.github.io/docs/0.16.1/runtimes/tvm/#serve-on-a-gpu-node">CUDA guide</a>.</p>
+<p>Send prediction inputs to the running service's REST or gRPC endpoint.
+See <a href="https://scc-digitalhub.github.io/docs/0.16.1/runtimes/tvm/#input-validation">input validation</a>
+for supported tensor types and shapes.</p>
 <h2 id="example">Example</h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">run</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">action</span><span class="o">=</span><span class="s2">"serve"</span><span class="p">,</span>

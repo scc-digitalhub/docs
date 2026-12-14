@@ -1884,6 +1884,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#which-model-does-each-step-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which model does each step use?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#when-should-i-try-tuning" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1910,6 +1921,17 @@
   
     <nav class="md-nav" aria-label="How it works">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-happens-if-i-delete-a-compilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens if I delete a compilation?
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#task-settings-and-run-options" class="md-nav__link">
@@ -2121,6 +2143,17 @@
     <span class="md-ellipsis">
       
         Serve on a GPU node
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-do-i-know-the-gpu-is-doing-the-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How do I know the GPU is doing the work?
       
     </span>
   </a>
@@ -2962,6 +2995,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#which-model-does-each-step-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which model does each step use?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#when-should-i-try-tuning" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2988,6 +3032,17 @@
   
     <nav class="md-nav" aria-label="How it works">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-happens-if-i-delete-a-compilation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens if I delete a compilation?
+      
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#task-settings-and-run-options" class="md-nav__link">
@@ -3199,6 +3254,17 @@
     <span class="md-ellipsis">
       
         Serve on a GPU node
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-do-i-know-the-gpu-is-doing-the-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How do I know the GPU is doing the work?
       
     </span>
   </a>
@@ -3611,7 +3677,7 @@ measure the result on the intended device and use MetaSchedule when needed.</p>
 </tr>
 <tr>
 <td>5. Serve</td>
-<td>Run <code>serve</code> with a target-aware profile or a versioned <code>so_model_path</code></td>
+<td>Choose a compatible node and target, or provide a specific <code>so_model_path</code></td>
 <td><a href="#serve-action">Serve action</a></td>
 </tr>
 <tr>
@@ -3621,16 +3687,58 @@ measure the result on the intended device and use MetaSchedule when needed.</p>
 </tr>
 </tbody>
 </table>
-<p>The <a href="../../tutorials/tvm/intro/">TVM tutorial</a> walks through all the steps with a YOLOv8 model, from the console and from the CLI.</p>
+<p>The <a href="../../tutorials/tvm/intro/">YOLO tutorial</a> covers the console and CLI.
+For a GPU example, see <a href="../../tutorials/tvm/deploy/#xinet-on-jetson-orin">XiNet on Jetson Orin</a>.</p>
 <h3 id="what-should-i-choose-on-my-first-run">What should I choose on my first Run?</h3>
-<p>Suppose you have uploaded an ONNX model, created its TVM Function and want to run it on an x86-64 CPU.</p>
+<p>For this example, upload an ONNX model and create a TVM Function for it.
+Use the same Function for all three steps. Leave <code>image</code> empty to use the
+images configured by your administrator.</p>
 <ol>
-<li>Open the Function and start <strong>Build</strong>. Leave <code>sort_onnx</code> off. Wait for <code>COMPLETED</code>. Build saves a converted copy called the <strong>IR</strong> for the next step. If the error specifically suggests sorting the nodes, start a new Build with <code>sort_onnx</code> on. See <a href="#when-to-use-topological-sorting">when sorting helps</a>.</li>
-<li>On the <strong>same Function</strong>, start <strong>Compile</strong>. In <strong>Run</strong>, set <code>target_architecture</code> to <code>amd64</code>, leave <code>ir_model_path</code> empty to use the IR you just built, and leave <code>tuning_mode</code> at <code>off</code>. Wait for <code>COMPLETED</code>.</li>
-<li>Open that <strong>Compile Run</strong>. Under <strong>Status → outputs → compiled_so</strong>, copy the entire value, from <code>store://</code> through the final version ID. It will look like <code>store://my-project/model/tvm-so/yolo-so:8d0e7f1db4f5475e944b6aa581628690</code>. Your project, model name and ID will differ.</li>
-<li>Start <strong>Serve</strong>. In <strong>Task</strong>, choose your installation's profile for an x86-64 CPU node. In <strong>Run</strong>, paste the value you copied into <code>so_model_path</code>. Start the Run, wait for <code>RUNNING</code>, then <a href="#test-the-service">send a test request</a>.</li>
+<li><strong>Build.</strong> Keep the defaults and wait for <code>COMPLETED</code>. Build converts the model into TVM's intermediate representation (IR). If the error recommends reordering ONNX nodes, retry with <a href="#when-to-use-topological-sorting"><code>sort_onnx</code></a> enabled.</li>
+<li><strong>Compile.</strong> For an x86-64 CPU, set <code>target_architecture</code> to <code>amd64</code>. Leave <code>ir_model_path</code> empty and tuning off. Wait for <code>COMPLETED</code>.</li>
+<li><strong>Serve.</strong> In <strong>Task</strong>, select a profile for an x86-64 node. In <strong>Run</strong>, select <code>amd64</code> if the profile does not already supply that target. Leave <code>so_model_path</code> empty. When the Run is <code>RUNNING</code>, <a href="#test-the-service">send a test request</a>.</li>
 </ol>
-<p>To have CORE pick the compiled model for you, leave <code>so_model_path</code> empty in step 4. If the profile only chooses the node, enter <code>amd64</code> in the Serve Run's <code>target_architecture</code>, matching step 2. If the profile already specifies the target, leave that field empty too.</p>
+<h3 id="which-model-does-each-step-use">Which model does each step use?</h3>
+<p>In the console, start with <strong>Source Model</strong> (<code>model</code>) on the Function.
+This is your ONNX or TFLite file. If <code>model</code> appears in the Serve summary,
+it still refers to that file. The service loads the compiled library.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Field in the console</th>
+<th>What to do</th>
+<th>Where to check the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build</td>
+<td><strong>Current IR model</strong> (<code>ir_model</code>) on the Function</td>
+<td>Leave it empty when creating the Function. If you see it in a later Build summary, it shows the previous result.</td>
+<td>A successful Build saves the same key in the Run's <code>status.outputs.ir_module</code> and the Function's <code>spec.ir_model</code>.</td>
+</tr>
+<tr>
+<td>Compile</td>
+<td><strong>IR model to compile</strong> (<code>ir_model_path</code>)</td>
+<td>Leave it empty to compile the Function's current IR.</td>
+<td>The Run's <code>spec.ir_model_path</code> shows the IR used. Its <code>status.outputs.compiled_so</code> identifies the new library.</td>
+</tr>
+<tr>
+<td>Serve</td>
+<td><strong>Compiled Model</strong> (<code>so_model_path</code>)</td>
+<td>Leave it empty to select a library for the current IR and target.</td>
+<td>Open the running Serve Run and check <strong>Spec → so_model_path</strong> for the selected version.</td>
+</tr>
+</tbody>
+</table>
+<p>To use a <strong>specific version</strong>, copy the entire <code>store://</code> key, including the final version ID.</p>
+<ul>
+<li>To compile an earlier Build, copy its <code>status.outputs.ir_module</code> into the Compile Run's <code>ir_model_path</code>.</li>
+<li>To serve a particular Compile, copy its <code>status.outputs.compiled_so</code> into the Serve Run's <code>so_model_path</code>. Choose a node that can run that library.</li>
+</ul>
+<p>For older Runs, <code>model_path</code> is read as <code>ir_model_path</code> on Compile and
+as <code>so_model_path</code> on Serve. New requests should use the phase-specific name.</p>
 <h3 id="when-should-i-try-tuning">When should I try tuning?</h3>
 <p>Start with a working prediction. If you want faster inference, <strong>tuning</strong> lets the compiler try several ways to run a calculation and measure how long each takes. The <strong>tuning database</strong> stores those measurements inside the compiled Model.</p>
 <table>
@@ -3665,12 +3773,47 @@ measure the result on the intended device and use MetaSchedule when needed.</p>
 </tbody>
 </table>
 <p>For a small CPU example with one tunable calculation, we used <code>tuning_trials: 16</code> and <code>max_trials_per_task: 8</code>. These mean “try up to 16 candidates overall and up to 8 for any one calculation.” A larger model can need a larger budget to cover all its calculations. See <a href="#tune-once">Tune once</a> for a larger example and <a href="#reuse-a-tuning">Reuse a tuning</a> for the compatibility checks.</p>
-<p>For older Runs, <code>model_path</code> is read as <code>ir_model_path</code> on Compile and
-as <code>so_model_path</code> on Serve. New requests should use the phase-specific name.</p>
 <h2 id="how-it-works">How it works</h2>
-<p>Build saves the IR reference in <code>function.spec.ir_model</code>, on the <strong>same Function
-version</strong>. One IR can be compiled for several targets.</p>
-<p>Each completed Compile adds a record under its Run ID in <code>function.status.compiled_models</code>. The record includes the IR, the target as a JSON object, the request time and the same versioned Model key as <code>run.status.outputs.compiled_so</code>. CORE also reads older records whose target was saved as JSON text. Serve uses the target preset supplied by the execution profile or by the Run's <code>target_architecture</code>. For the Function's current IR, CORE chooses the most recently requested compatible Compile that completed successfully and still has a ready Model. Set <code>so_model_path</code> to a versioned <code>tvm-so</code> key to pin a specific build. The Serve Run keeps that key for its lifetime.</p>
+<p>You can build once and compile for several devices. For example, compile the
+same IR for an AMD64 server and a Jetson Orin. Both results belong to the same
+Function version.</p>
+<p>Open <strong>Function → Status → compiled_models</strong>. Each key is a <strong>Compile Run ID</strong>.
+Its record contains the input IR (<code>ir_model</code>), the compiled Model key
+(<code>compiled_so</code>), the target and the request time (<code>requested_at</code>).
+CORE also reads older records that store the target as JSON text.</p>
+<p>For automatic selection, CORE checks the current IR and the serving target.
+Among successful, compatible compilations whose Models are still <code>READY</code>,
+it chooses the one <strong>requested most recently</strong>. A later Compile leaves an
+already running service on its original version.</p>
+<p>If you run Build again, compile the new IR for each device you want to use.
+You can still select a previous library explicitly with <code>so_model_path</code>.</p>
+<h3 id="what-happens-if-i-delete-a-compilation">What happens if I delete a compilation?</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stop a Serve Run</td>
+<td>The service stops. You can reuse the compiled Model.</td>
+</tr>
+<tr>
+<td>Delete a Compile Run</td>
+<td>CORE removes that Run's entry from <code>compiled_models</code>. The published Model stays in the project. You can still select it by its <code>store://</code> key.</td>
+</tr>
+<tr>
+<td>Delete one <code>tvm-so</code> Model version</td>
+<td>CORE removes the matching entry when it can link the Model to the producing Compile Run and Function. The Run retains the original output key in its history.</td>
+</tr>
+</tbody>
+</table>
+<p>To delete a single Model version, leave <strong>Delete all versions</strong> unchecked.
+Other compilations and the Function's IR remain available. Older Models may
+lack the <code>produced_by</code> link. Their entries can remain until you delete the
+corresponding Compile Runs. Automatic selection skips unavailable Models.</p>
 <h3 id="task-settings-and-run-options">Task settings and run options</h3>
 <table>
 <thead>
@@ -4258,9 +4401,10 @@ With the CLI, save this as <code>compile.yaml</code>:</p>
 for those devices. The preset supplies the linker. For a specific IR version, add
 <code>ir_model_path: store://my-project/model/tvm-ir/yolo-function-ir:&lt;id&gt;</code> to the Run.</p>
 <p>Each successful Compile records its Model key in <code>status.outputs.compiled_so</code>.
-To serve the AMD64 build, copy that Compile's versioned <code>tvm-so</code> key into the Serve
-Run's <code>so_model_path</code>. To serve the ARM build, use the ARM Compile's key instead.
-Neither compilation replaces the other's output or changes an existing service.</p>
+Select <code>amd64</code> or the corresponding ARM target in Serve to let CORE choose
+the matching library. To deploy a particular compilation, copy its versioned
+<code>tvm-so</code> key into <code>so_model_path</code>. You can keep both compilations and
+continue using an existing service.</p>
 <h3 id="compile-output">Compile output</h3>
 <table>
 <thead>
@@ -4370,7 +4514,7 @@ There is no separate top-level <code>target_host</code> or serving device option
 <div class="highlight"><pre><span></span><code>dhcli<span class="w"> </span>run<span class="w"> </span>tvm+compile<span class="w"> </span>-p<span class="w"> </span>my-project<span class="w"> </span>-n<span class="w"> </span>yolo-function<span class="w"> </span>-f<span class="w"> </span>compile-orin-cuda.yaml
 </code></pre></div>
 <p>The default CUDA toolkit is published as
-<code>ghcr.io/scc-digitalhub/tvm-toolkit:0.16.2-tvm0.26.0-cuda13.2.1</code>.
+<code>ghcr.io/scc-digitalhub/tvm-toolkit:0.16.3-tvm0.26.0-cuda13.2.1</code>.
 When the compile Job runs on AMD64, the node pulls the AMD64 toolkit even when
 the target is Orin. A serving Pod on Orin pulls the ARM64 CUDA runtime.
 For local development, build a <code>local/...</code> image from the component repository
@@ -4406,6 +4550,16 @@ on a configured AMD64 NVIDIA host. Runtime images do not need <code>nvcc</code> 
 <p>Start with one worker: every worker loads its own model and uses GPU memory. REST
 and gRPC requests remain unchanged. Serving copies inputs and outputs and waits
 for GPU completion before returning a response.</p>
+<h3 id="how-do-i-know-the-gpu-is-doing-the-work">How do I know the GPU is doing the work?</h3>
+<ol>
+<li><strong>Compile.</strong> Run on a GPU node with one GPU and <code>optimization.benchmark_runs: 10</code>. In the main container logs, look for <code>cuda:0</code> and benchmark timings. A <code>skipped</code> result gives the reason the benchmark could not run.</li>
+<li><strong>Serve.</strong> In the Go container logs, look for <code>TVM runtime ready</code> with <code>backend</code> set to <code>cuda</code>. <a href="#test-the-service">Send an inference request</a> and check the response against a known result.</li>
+<li><strong>Check utilization.</strong> Open <strong>Compute Resources</strong> during repeated requests. The GPU chart requires a metrics provider. An empty chart means the utilization is unknown.</li>
+</ol>
+<p>The Compile benchmark measures inference with inputs on the GPU (<code>input_resident</code>)
+and with the input copy included (<code>input_transfer_inclusive</code>). Both timings
+exclude HTTP requests and response processing. See the
+<a href="../../tutorials/tvm/deploy/#xinet-on-jetson-orin">Orin walkthrough</a> for all three Runs.</p>
 <h3 id="tune-and-measure-on-hardware">Tune and measure on hardware</h3>
 <p><code>tune</code> needs an available compatible GPU locally, or an existing GPU device
 registered with the TVM RPC tracker. The base Orin preset intentionally omits
@@ -4518,7 +4672,7 @@ effective target and core count:</p>
 <tbody>
 <tr>
 <td>TVM version and commit</td>
-<td>Use a toolkit containing the same Apache TVM version and commit, e.g. <code>tvm-toolkit:0.16.2-tvm0.26.0</code>.</td>
+<td>Use a toolkit containing the same Apache TVM version and commit, e.g. <code>tvm-toolkit:0.16.3-tvm0.26.0</code>.</td>
 </tr>
 <tr>
 <td>Target</td>
@@ -4709,7 +4863,11 @@ final model.</p>
 <h2 id="serve-action">Serve action</h2>
 <p>The <code>serve</code> action deploys the compiled Model. An init container downloads <code>model.so</code> and <code>metadata.json</code> into the pod; the serve image loads them and exposes the model on port <code>8080</code> (REST) and <code>9000</code> (gRPC).</p>
 <h3 id="serve-options">Serve options</h3>
-<p>Serve uses the target preset supplied by the execution profile or by the Run's <code>target_architecture</code>. For the Function's current IR, CORE chooses the most recently requested compatible Compile that completed successfully and still has a ready Model. Set <code>so_model_path</code> to a versioned <code>tvm-so</code> key to pin a specific build. The Serve Run keeps that key for its lifetime.</p>
+<p>Choose a profile for the device. If the profile supplies a TVM target,
+leave <code>target_architecture</code> empty. Otherwise, select the same target you
+used for Compile. Leave <code>so_model_path</code> empty for
+<a href="#how-it-works">automatic selection</a>, or enter a compiled Model key to
+deploy that exact version.</p>
 <table>
 <thead>
 <tr>
@@ -4770,7 +4928,7 @@ final model.</p>
 </code></pre></div>
 <p>When the Run requests CPUs, CORE derives the thread count from CPUs divided by workers (at least one thread). To choose the number yourself, add <code>TVM_NUM_THREADS</code> to <code>envs</code>.</p>
 <p>Size <code>workers</code> and the pod's CPU/memory allocation for the expected concurrency.
-With Go <code>0.26.0-r3</code>, a request waiting for a free Nuclio worker
+With the current Go image, a request waiting for a free Nuclio worker
 returns HTTP <code>503</code> / gRPC <code>RESOURCE_EXHAUSTED</code> when worker allocation times out.
 The older Go <code>0.26.0-r2</code> image can return HTTP <code>500</code> for this condition.
 This capacity limit is separate from tensor validation and native execution errors.</p>
@@ -4783,14 +4941,20 @@ Use REST port <code>8080</code>, not gRPC port <code>9000</code>.</p>
 serve the same Model, or replace it with the output of another successful Compile.
 Omit the key to select again for the current IR and target.</p>
 <h3 id="where-the-service-runs">Where the service runs</h3>
-<p>An administrator can add this YAML document to an existing Kubernetes profile template. Keep the profile's placement settings in its first document.</p>
+<p>A profile determines where the service runs. Choose a node that can run
+the compiled library, even when you set <code>so_model_path</code> yourself.</p>
+<p>For example, on Jetson Orin, choose the profile for your Orin node and
+request a GPU. If that profile only selects the node, set
+<code>target_architecture</code> to <code>jetson_orin_cuda</code>. If the compiled Model predates
+the Function's compilation history, supply its full key in <code>so_model_path</code>.</p>
+<p>An administrator can set the target in the profile. For an AMD64 node,
+keep the placement settings in the first YAML document of the Kubernetes
+profile template and add this second document.</p>
 <div class="highlight"><pre><span></span><code><span class="nn">---</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tvm+serve:run</span>
 <span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">target_architecture</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">amd64</span>
 </code></pre></div>
-<p>Choose the preset for the hardware behind the profile, for example <code>jetson_orin_cuda</code> for Orin. A placement-only profile needs a concrete <code>target_architecture</code> on the Serve Run or an explicit <code>so_model_path</code>. For artifacts produced before CORE recorded compilations on the Function, pass the versioned Model key.</p>
-<p>The Run profile controls pod placement. Choose a profile compatible with the compiled Model.</p>
 <table>
 <thead>
 <tr>
@@ -4817,8 +4981,7 @@ Omit the key to select again for the current IR and target.</p>
 </tr>
 </tbody>
 </table>
-<p>Go and Rust runtime image builds include all three architectures. Each node downloads
-its image variant. An ARM64 model can be served inside the platform when the cluster
+<p>The Go and Rust CPU images support all three CPU architectures. CUDA images support AMD64 and ARM64. Each node downloads its own image variant. An ARM64 model can be served inside the platform when the cluster
 has ARM64 nodes, for example a Raspberry Pi running a 64-bit OS and joined to the cluster.
 ARM32 nodes also need an ARMv7-compatible init image: CORE's default init image covers
 only AMD64 and ARM64. Matching the architecture does not replace CPU-feature and ABI
@@ -4894,7 +5057,7 @@ the CORE proxy.</p>
 <h3 id="input-validation">Input validation</h3>
 <div class="admonition note">
 <p class="admonition-title">Runtime image versions</p>
-<p>Go <code>0.26.0-r3</code> and Rust <code>0.26.0-r2</code> include the validation below. Older Go
+<p>The Go and Rust <code>0.16.3-tvm0.26.0</code> images include the checks below. Older Go
 <code>0.26.0-r2</code> and Rust <code>0.26.0-r1</code> images do not include these fixes. Select the
 desired version with the serve Run's <code>image</code> field or configure the platform
 default. Existing compatible models can be reused when the Apache TVM version
@@ -4972,7 +5135,7 @@ dhcli<span class="w"> </span>port-forward<span class="w"> </span>-p<span class="
 docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>:8080<span class="w"> </span>-p<span class="w"> </span><span class="m">9000</span>:9000<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/yolo-model:/shared/model"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-e<span class="w"> </span><span class="nv">TVM_MODEL_NAME</span><span class="o">=</span>yolo-function<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.2-tvm0.26.0
+<span class="w">  </span>ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.3-tvm0.26.0
 </code></pre></div>
 <p>In another terminal:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>http://localhost:8080/v2/models/yolo-function
@@ -4986,7 +5149,7 @@ docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </
 docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>:8080<span class="w"> </span>-p<span class="w"> </span><span class="m">9000</span>:9000<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/yolo-model:/shared/model"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-e<span class="w"> </span><span class="nv">TVM_MODEL_NAME</span><span class="o">=</span>yolo-function<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.2-tvm0.26.0
+<span class="w">  </span>ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.3-tvm0.26.0
 </code></pre></div>
 <p>For a 32-bit OS, download <code>yolo-function-arm32</code> instead. For a 64-bit OS, use <code>arm64</code> (or <code>arm64_pi5</code> on Pi 5). Docker picks the image variant of the device automatically. This standalone example does not use CORE's init image.</p>
 </div>
@@ -5092,7 +5255,7 @@ credentials only to CORE.</p>
 <h2 id="serving-runtimes">Serving runtimes</h2>
 <p>The <code>serve</code> action supports Go and Rust images. They read the same model folder, expose the same endpoints on the same ports and accept the same requests. Go is the platform default; use the <code>image</code> field to choose another serve image for a single run:</p>
 <div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/scc-digitalhub/tvm-runtime-rust:0.16.2-tvm0.26.0</span>
+<span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/scc-digitalhub/tvm-runtime-rust:0.16.3-tvm0.26.0</span>
 </code></pre></div>
 <p>Each CPU serving tag below includes <code>linux/amd64</code>, <code>linux/arm64</code> and
 <code>linux/arm/v7</code>. Each CUDA serving tag includes <code>linux/amd64</code> and <code>linux/arm64</code>.
@@ -5108,8 +5271,8 @@ Use the common tag to let the node pull its own variant. See <a href="#cuda-fp32
 <tbody>
 <tr>
 <td>Image</td>
-<td><code>ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.2-tvm0.26.0</code></td>
-<td><code>ghcr.io/scc-digitalhub/tvm-runtime-rust:0.16.2-tvm0.26.0</code></td>
+<td><code>ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.3-tvm0.26.0</code></td>
+<td><code>ghcr.io/scc-digitalhub/tvm-runtime-rust:0.16.3-tvm0.26.0</code></td>
 </tr>
 <tr>
 <td>Server</td>
@@ -5240,6 +5403,9 @@ new image before deployment. CPU, ABI and data-type requirements still apply.</p
 </table>
 <hr />
 <h2 id="platform-configuration">Platform configuration</h2>
+<p>The defaults below match CORE <code>0.16.1-beta8</code>. Administrators can override them
+for their installation. In <code>0.16.3-tvm0.26.0</code>, <code>0.16.3</code> identifies the image release
+and <code>0.26.0</code> identifies Apache TVM. The Python SDK has its own version.</p>
 <p>Administrators choose the images with these environment variables of the Core:</p>
 <table>
 <thead>
@@ -5257,32 +5423,32 @@ new image before deployment. CPU, ABI and data-type requirements still apply.</p
 </tr>
 <tr>
 <td><code style="white-space: nowrap">RUNTIME_TVM_BUILDER_ONNX</code></td>
-<td><code>ghcr.io/scc-digitalhub/tvm-toolkit:0.16.2-tvm0.26.0</code></td>
+<td><code>ghcr.io/scc-digitalhub/tvm-toolkit:0.16.3-tvm0.26.0</code></td>
 <td>Image of <code>build</code> for ONNX models.</td>
 </tr>
 <tr>
 <td><code style="white-space: nowrap">RUNTIME_TVM_BUILDER_TFLITE</code></td>
-<td><code>ghcr.io/scc-digitalhub/tvm-toolkit:0.16.2-tvm0.26.0</code></td>
+<td><code>ghcr.io/scc-digitalhub/tvm-toolkit:0.16.3-tvm0.26.0</code></td>
 <td>Image of <code>build</code> for TFLite models.</td>
 </tr>
 <tr>
 <td><code style="white-space: nowrap">RUNTIME_TVM_COMPILER</code></td>
-<td><code>ghcr.io/scc-digitalhub/tvm-toolkit:0.16.2-tvm0.26.0</code></td>
+<td><code>ghcr.io/scc-digitalhub/tvm-toolkit:0.16.3-tvm0.26.0</code></td>
 <td>Image of <code>compile</code>.</td>
 </tr>
 <tr>
 <td><code style="white-space: nowrap">RUNTIME_TVM_SERVE</code></td>
-<td><code>ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.2-tvm0.26.0</code></td>
+<td><code>ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.3-tvm0.26.0</code></td>
 <td>Default image of <code>serve</code>, overridden by the run's <code>image</code> field.</td>
 </tr>
 <tr>
 <td><code>RUNTIME_TVM_COMPILER_CUDA</code></td>
-<td><code>ghcr.io/scc-digitalhub/tvm-toolkit:0.16.2-tvm0.26.0-cuda13.2.1</code></td>
+<td><code>ghcr.io/scc-digitalhub/tvm-toolkit:0.16.3-tvm0.26.0-cuda13.2.1</code></td>
 <td>Compiler image for CUDA targets.</td>
 </tr>
 <tr>
 <td><code>RUNTIME_TVM_SERVE_CUDA</code></td>
-<td><code>ghcr.io/scc-digitalhub/tvm-runtime-go-cuda:0.16.2-tvm0.26.0-cuda13.2.1</code></td>
+<td><code>ghcr.io/scc-digitalhub/tvm-runtime-go-cuda:0.16.3-tvm0.26.0-cuda13.2.1</code></td>
 <td>Serving image for compiled CUDA models.</td>
 </tr>
 <tr>
@@ -5302,7 +5468,7 @@ new image before deployment. CPU, ABI and data-type requirements still apply.</p
 </tr>
 </tbody>
 </table>
-<p>To use Rust as the platform default, set <code>RUNTIME_TVM_SERVE=ghcr.io/scc-digitalhub/tvm-runtime-rust:0.16.2-tvm0.26.0</code> on Core. A single run can still select another image with <code>image</code>.</p>
+<p>For Rust on CPU, set <code>RUNTIME_TVM_SERVE</code> to <code>ghcr.io/scc-digitalhub/tvm-runtime-rust:0.16.3-tvm0.26.0</code>. For CUDA, set <code>RUNTIME_TVM_SERVE_CUDA</code> to <code>ghcr.io/scc-digitalhub/tvm-runtime-rust:0.16.3-tvm0.26.0-cuda13.2.1</code>. A Run can still select a different image with <code>image</code>.</p>
 <p>CORE uses Apache TVM 0.26.0 images. Configure the CPU defaults with
 <code>RUNTIME_TVM_COMPILER</code> and <code>RUNTIME_TVM_SERVE</code>, and the CUDA defaults with
 <code>RUNTIME_TVM_COMPILER_CUDA</code> and <code>RUNTIME_TVM_SERVE_CUDA</code>. A Run can override its image.
@@ -5335,7 +5501,7 @@ Choose a published image compatible with both the TVM build and the target host.
 </tr>
 <tr>
 <td><code>model.relax.json not found</code></td>
-<td>Check the Run's explicit <code>ir_model_path</code> and the IR Model files; clear the override to use <code>function.ir_model</code>.</td>
+<td>Check the Run's explicit <code>ir_model_path</code> and the IR Model files; clear the override to use <code>function.spec.ir_model</code>.</td>
 </tr>
 <tr>
 <td><code style="white-space: nowrap">tvm+compile needs an IR model</code></td>

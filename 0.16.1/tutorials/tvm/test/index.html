@@ -2458,6 +2458,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#check-xinet-on-jetson-orin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check XiNet on Jetson Orin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#send-a-picture" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2792,6 +2803,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#check-xinet-on-jetson-orin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Check XiNet on Jetson Orin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#send-a-picture" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2901,7 +2923,7 @@
 
 
 <h1 id="test-the-model">Test the model</h1>
-<p>There are three ways to test the model:</p>
+<p>For the <a href="../deploy/#xinet-on-jetson-orin">XiNet example on Orin</a>, go to <a href="#check-xinet-on-jetson-orin">Check XiNet on Jetson Orin</a>. For YOLO, choose where to run the model.</p>
 <table>
 <thead>
 <tr>
@@ -2957,25 +2979,71 @@ returns a JSON object (<code>{}</code>) with <code>Content-Type: application/jso
 also work through the CORE proxy.</p>
 <p>The model expects one <code>FP32</code> picture of 640×640 pixels in NCHW order, and returns 8400 candidate boxes, each with 4 coordinates and 80 class scores.</p>
 <h3 id="check-request-failures">Check request failures</h3>
-<p>Read metadata from the deployed service each time you change the model or serving
-image. Go <code>0.26.0-r3</code> and Rust <code>0.26.0-r2</code> check datatype, rank, static dimensions, numeric
-ranges and value count before calling TVM. For example, this model requires
-<code>[1, 3, 640, 640]</code>; <code>[1, 3, 320, 1280]</code> is invalid even though both contain the same
-number of values. A wrong tensor name can still use positional matching, so it is
-not a reliable negative test.</p>
+<p>Read the model signature whenever you change the model or the serving image.
+The Go and Rust images shown below check the datatype, rank, fixed dimensions,
+numeric ranges and number of values. For example, YOLO expects
+<code>[1, 3, 640, 640]</code>. It rejects <code>[1, 3, 320, 1280]</code> even though both shapes
+contain the same number of values. If an input name differs, the runtime can
+still match inputs by position.</p>
 <p>Invalid tensors return HTTP <code>400</code> / gRPC <code>INVALID_ARGUMENT</code>;
 an unknown model returns <code>404</code> / <code>NOT_FOUND</code>. TVM execution failures return HTTP
 <code>500</code>; gRPC returns <code>UNKNOWN</code> in Go and <code>INTERNAL</code> in Rust. Inspect server logs for
 details. After testing a rejected request,
 send a valid one again to verify that inference still works.</p>
-<p>Older Go <code>0.26.0-r2</code> and Rust <code>0.26.0-r1</code> images predate these validation fixes.
-Use the versions shown below to test this behavior. See
-<a href="../../../runtimes/tvm/#input-validation">Input validation</a> for the complete contract.</p>
+<p>See <a href="../../../runtimes/tvm/#input-validation">Input validation</a> for details.</p>
+<h2 id="check-xinet-on-jetson-orin">Check XiNet on Jetson Orin</h2>
+<p>First, open the Serve Run's logs. For the Go image, look for <code>TVM runtime ready</code>
+with <code>"backend": "cuda"</code> and <code>"deviceID": 0</code>. This confirms that the service
+loaded the CUDA backend. Now send a request to that service.</p>
+<p>In a terminal, open a connection to the Function from the
+<a href="../deploy/#xinet-on-jetson-orin">Orin example</a>. Leave it running.</p>
+<div class="highlight"><pre><span></span><code>dhcli<span class="w"> </span>port-forward<span class="w"> </span>-p<span class="w"> </span>tvm-test<span class="w"> </span>-f<span class="w"> </span>xinet-orin<span class="w"> </span>-l<span class="w"> </span><span class="m">18080</span>
+</code></pre></div>
+<p>Run this Python snippet on the same computer. It reads the input name and
+shape from the service and sends one array of zeros. The example expects a
+single FP32 input with a fixed shape.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">urllib.request</span><span class="w"> </span><span class="kn">import</span> <span class="n">Request</span><span class="p">,</span> <span class="n">urlopen</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="s2">"http://localhost:18080/v2/models/xinet-orin"</span>
+<span class="k">with</span> <span class="n">urlopen</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span>
+    <span class="n">metadata</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">metadata</span><span class="p">[</span><span class="s2">"inputs"</span><span class="p">])</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"This example needs a single input"</span><span class="p">)</span>
+<span class="n">tensor</span> <span class="o">=</span> <span class="n">metadata</span><span class="p">[</span><span class="s2">"inputs"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">shape</span> <span class="o">=</span> <span class="n">tensor</span><span class="p">[</span><span class="s2">"shape"</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">tensor</span><span class="p">[</span><span class="s2">"datatype"</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"FP32"</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">size</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">size</span> <span class="ow">in</span> <span class="n">shape</span><span class="p">):</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"This example needs a fixed FP32 input"</span><span class="p">)</span>
+
+<span class="n">payload</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"inputs"</span><span class="p">:</span> <span class="p">[{</span>
+    <span class="s2">"name"</span><span class="p">:</span> <span class="n">tensor</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span>
+    <span class="s2">"datatype"</span><span class="p">:</span> <span class="s2">"FP32"</span><span class="p">,</span>
+    <span class="s2">"shape"</span><span class="p">:</span> <span class="n">shape</span><span class="p">,</span>
+    <span class="s2">"data"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">]</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">prod</span><span class="p">(</span><span class="n">shape</span><span class="p">),</span>
+<span class="p">}]}</span>
+<span class="n">request</span> <span class="o">=</span> <span class="n">Request</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">url</span><span class="si">}</span><span class="s2">/infer"</span><span class="p">,</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span>
+    <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"Content-Type"</span><span class="p">:</span> <span class="s2">"application/json"</span><span class="p">},</span>
+<span class="p">)</span>
+<span class="k">with</span> <span class="n">urlopen</span><span class="p">(</span><span class="n">request</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span> <span class="k">as</span> <span class="n">response</span><span class="p">:</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">output</span> <span class="ow">in</span> <span class="n">result</span><span class="p">[</span><span class="s2">"outputs"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">output</span><span class="p">[</span><span class="s2">"name"</span><span class="p">],</span> <span class="n">output</span><span class="p">[</span><span class="s2">"shape"</span><span class="p">],</span> <span class="n">output</span><span class="p">[</span><span class="s2">"datatype"</span><span class="p">])</span>
+</code></pre></div>
+<p>Compare the printed outputs with <code>metadata["outputs"]</code>. This checks that the
+service accepts a request and returns tensors. To check prediction accuracy,
+run the same real input through the source ONNX model and compare the results.</p>
+<p>Open <strong>Compute Resources</strong> during repeated requests to see GPU utilization
+if your cluster collects it. The <a href="../../../runtimes/tvm/#how-do-i-know-the-gpu-is-doing-the-work">GPU checks</a>
+explain the difference between Compile timings and service activity.</p>
 <h2 id="send-a-picture">Send a picture</h2>
 <p>Download a test picture:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-fL<span class="w"> </span>-o<span class="w"> </span>bus.jpg<span class="w"> </span>https://ultralytics.com/images/bus.jpg
 </code></pre></div>
-<p>Save this script as <code>client.py</code>. It reads the model signature, prepares the picture, calls the inference endpoint prints detected objects and saves <code>detections.jpg</code>. Set <code>URL</code> to the address of the service.</p>
+<p>Save this script as <code>client.py</code>. It reads the model signature, prepares the picture, calls the inference endpoint, prints detected objects and saves <code>detections.jpg</code>. Set <code>URL</code> to the address of the service.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">urllib.request</span>
 
@@ -3050,9 +3118,9 @@ ls<span class="w"> </span>yolo-model<span class="w">        </span><span class="
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>:8080<span class="w"> </span>-p<span class="w"> </span><span class="m">9000</span>:9000<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/yolo-model:/shared/model"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-e<span class="w"> </span><span class="nv">TVM_MODEL_NAME</span><span class="o">=</span>yolo-function<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/scc-digitalhub/tvm-runtime-go:0.26.0-r3
+<span class="w">  </span>ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.3-tvm0.26.0
 </code></pre></div>
-<p>To use the Rust server instead, replace the image with <code>ghcr.io/scc-digitalhub/tvm-runtime-rust:0.26.0-r2</code>.</p>
+<p>To use the Rust server instead, replace the image with <code>ghcr.io/scc-digitalhub/tvm-runtime-rust:0.16.3-tvm0.26.0</code>.</p>
 <p><strong>3. Test it</strong> in another terminal: set <code>URL = "http://localhost:8080"</code> in <code>client.py</code>:</p>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>http://localhost:8080/v2/models/yolo-function
 python3<span class="w"> </span>client.py
@@ -3074,7 +3142,7 @@ runtime image builds include these platforms. Use a model matching the OS and CP
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>:8080<span class="w"> </span>-p<span class="w"> </span><span class="m">9000</span>:9000<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/yolo-model:/shared/model"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-e<span class="w"> </span><span class="nv">TVM_MODEL_NAME</span><span class="o">=</span>yolo-function<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>ghcr.io/scc-digitalhub/tvm-runtime-go:0.26.0-r3
+<span class="w">  </span>ghcr.io/scc-digitalhub/tvm-runtime-go:0.16.3-tvm0.26.0
 </code></pre></div>
 <p><strong>3. Test it</strong> from any computer of the same network, with <code>URL = "http://&lt;device&gt;:8080"</code> in <code>client.py</code>.</p>
 <div class="admonition tip">
@@ -3090,7 +3158,9 @@ runtime image builds include these platforms. Use a model matching the OS and CP
 </code></pre></div>
 </li>
 </ul>
-<p>The Models stay in the project: a new <code>serve</code> run can deploy a compiled model again at any time, without building or compiling it.</p>
+<p>Stopping Serve releases its resources. You can start a new Serve Run using
+the same compiled Model. See <a href="../../../runtimes/tvm/#what-happens-if-i-delete-a-compilation">what happens when you delete a compilation</a>
+before removing a Compile Run or a Model version.</p>
 
 
 

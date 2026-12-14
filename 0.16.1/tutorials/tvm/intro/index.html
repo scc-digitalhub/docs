@@ -2801,20 +2801,17 @@
 
 
 <h1 id="compiled-models-with-tvm-introduction">Compiled models with TVM: introduction</h1>
-<p>This scenario takes a trained model, compiles it into native CPU code with the <a href="../../../runtimes/tvm/">TVM runtime</a> and serves it through the Open Inference v2 protocol. The model is <strong>YOLOv8n</strong>, an object detector exported to ONNX.</p>
+<p>Start with a trained model. The <a href="../../../runtimes/tvm/">TVM runtime</a> converts it, compiles it for your device and serves it over Open Inference v2. The main example uses <strong>YOLOv8n</strong>, an object detector exported to ONNX.</p>
 <p><img alt="TVM runtime pipeline" src="../../images/tvm/tvm-pipeline.svg" /></p>
-<p>The scenario has two parts:</p>
-<ol>
-<li><a href="../deploy/"><strong>Build, compile and serve</strong></a>: upload the model, create a TVM function, run <code>build</code>, <code>compile</code> and <code>serve</code>, and compile the same model for ARM devices.</li>
-<li><a href="../test/"><strong>Test the model</strong></a>: send a picture to the service from your computer, run the model locally with Docker, or on a Raspberry Pi.</li>
-</ol>
-<p>Deployment steps show both the <strong>console</strong> and <strong>CLI</strong> (<code>dhcli</code>). The test page
-provides a Python client. Start with untuned compilation to check the pipeline;
-use <a href="../../../runtimes/tvm/#model-optimization">MetaSchedule</a> to investigate performance.</p>
-<p>This tutorial follows the CPU path, which also works on a compatible Jetson ARM64
-CPU. For optional GPU compilation and serving, follow the
-<a href="../../../runtimes/tvm/#cuda-fp32-optional">CUDA FP32 guide</a>. It covers separate images,
-GPU access and hardware tuning. Verify each compiled model on its intended device.</p>
+<p>Choose the path that matches your hardware.</p>
+<ul>
+<li><strong>First deployment on a CPU.</strong> <a href="../deploy/">Build, compile and serve YOLO</a> on an AMD64 node. You can also compile the same IR for <a href="../deploy/#6-compile-for-arm-devices-optional">ARM devices</a>.</li>
+<li><strong>Jetson Orin.</strong> To reproduce the GPU example, start with <a href="../deploy/#xinet-on-jetson-orin">XiNet on Jetson Orin</a>. It uses a CPU for Build and the Orin GPU for Compile measurements and Serve. You can also use your own ONNX model.</li>
+<li><strong>Another NVIDIA GPU.</strong> See <a href="../deploy/#7-compile-and-serve-on-a-cuda-gpu-optional">how to choose a CUDA target</a>.</li>
+</ul>
+<p>The <a href="../test/">test page</a> shows how to reach a service and send a prediction
+request. The image processing example is specific to YOLOv8n. Check your
+model's input and output shapes before adapting the client.</p>
 <h2 id="names-used-in-this-scenario">Names used in this scenario</h2>
 <table>
 <thead>
@@ -2848,6 +2845,7 @@ GPU access and hardware tuning. Verify each compiled model on its intended devic
 </table>
 <p>Use your own names if you prefer, and change the commands accordingly.</p>
 <h2 id="prerequisites">Prerequisites</h2>
+<p>Use the console or the CLI for deployment. If you already have an ONNX file, you can skip the YOLO export.</p>
 <ul>
 <li><strong>A project</strong> on the platform. To create it from the CLI: <code>dhcli create project -n tvm-test</code>.</li>
 <li>

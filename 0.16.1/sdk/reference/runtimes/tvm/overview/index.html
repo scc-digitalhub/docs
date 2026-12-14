@@ -7038,6 +7038,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-the-three-actions-fit-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the three actions fit together
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#actions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -12131,6 +12142,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-the-three-actions-fit-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the three actions fit together
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#actions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -12260,10 +12282,22 @@
 <li>Python &gt;= 3.10, &lt; 3.15.</li>
 <li>Install <code>digitalhub-runtime-tvm</code> using the <a href="../../../../how-to/installation/#tvm">installation instructions</a>.</li>
 </ul>
-<p>Run the actions in order: <strong>Build → Compile → Serve</strong>. Configure the Function with
-the source model and format. Build saves its IR reference in <code>function.ir_model</code>.
-Each Compile Run returns its own Model key in <code>status.outputs.compiled_so</code>.
-The callback also registers that version on the Function. Serve uses the target from its profile or Run, or uses <code>so_model_path</code> to pin a specific Model.</p>
+<p>The examples use <code>digitalhub-runtime-tvm</code> <strong>0.16.2</strong> with <code>digitalhub</code> <strong>0.16.1</strong>.
+The TVM package adds <code>compile_from</code> and <code>serve_from</code> and lets you omit
+<code>so_model_path</code> when CORE can choose the library. To update an existing
+Python environment on the 0.16 release line, run the following command.</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span><span class="s2">"digitalhub-runtime-tvm==0.16.2"</span>
+</span></code></pre></div>
+<p>In Jupyter, use <code>%pip install --upgrade digitalhub-runtime-tvm==0.16.2</code>
+in the notebook and restart the kernel. These versions refer to the Python
+packages. CORE manages the toolkit and serving images separately.</p>
+<h2 id="how-the-three-actions-fit-together">How the three actions fit together</h2>
+<ol>
+<li><strong>Build</strong> converts the source model into TVM's intermediate representation (IR). CORE saves the key in <code>function.spec.ir_model</code>.</li>
+<li><strong>Compile</strong> turns the IR into a library for one target. The Compile Run returns its key in <code>status.outputs.compiled_so</code>. CORE records each compilation in <code>function.status.compiled_models</code>.</li>
+<li><strong>Serve</strong> selects a compatible library for the current IR and target. To pick an exact version, supply <code>so_model_path</code> or call <code>function.serve_from(compile_run, ...)</code>.</li>
+</ol>
+<p>See the <a href="../examples/">Python examples</a> for automatic selection and for reusing a specific Run.</p>
 <table>
 <thead>
 <tr>
@@ -12286,11 +12320,9 @@ The callback also registers that version on the Function. Serve uses the target 
 </tr>
 </tbody>
 </table>
-<p>Common Task settings can be overridden for one Run. TVM options from previous Runs
-or old Tasks are not defaults for new Runs.
-Compile profiles come from CORE's <code>runtime-tvm.yaml</code>; advanced runs can provide
-a standard LLVM or CUDA target instead. The separate <code>profile</code> chooses where a Job or
-service executes; it does not choose the generated Model's target.</p>
+<p>Use <code>profile</code> to choose where to run. Use <code>target_architecture</code> to choose
+what to compile for. On Serve, a profile can also provide the target.
+Otherwise, set the same target preset you used for Compile.</p>
 <p>CPU remains the default without NVIDIA dependencies. Optional CUDA FP32 uses
 separate toolkit/runtime images, the existing GPU resources and a target with a
 nested LLVM host. See the authoritative
