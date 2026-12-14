@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -151,6 +151,12 @@
                 
               
               
+                
+              
+                
+                  <a href="https://scc-digitalhub.github.io/docs/0.16.1/sdk">0.16.1
+                    
+                  </a>
                 
               
                 
@@ -12254,9 +12260,7 @@
 <h1 id="tvm-serve">TVM Serve</h1>
 <p>Use the <code>serve</code> action to deploy a compiled TVM <code>model.so</code> as a service on Kubernetes.</p>
 <h2 id="what-the-action-does">What the action does</h2>
-<p>The Run uses <code>function.so_model</code> unless it supplies <code>model_path</code>. Configure the
-served model name, replicas and workers on the Run; reusable Tasks contain common
-infrastructure settings.</p>
+<p>Select a profile with a serving target or set the Run's <code>target_architecture</code>. CORE resolves the compiled Model for the current IR and target. To deploy a particular version, pass its key in <code>so_model_path</code>. Configure the served name, replicas and workers on the Run.</p>
 <div class="grid cards entity-overview-cards">
 <ul>
 <li>

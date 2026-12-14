@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -151,6 +151,12 @@
                 
               
               
+                
+              
+                
+                  <a href="https://scc-digitalhub.github.io/docs/0.16.1/sdk">0.16.1
+                    
+                  </a>
                 
               
                 
@@ -3251,39 +3257,6 @@
     <span class="md-ellipsis">
       
         run
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#digitalhub.entities.task._base.entity.Task.new_run" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        new_run
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#digitalhub.entities.task._base.entity.Task.get_run" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        get_run
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#digitalhub.entities.task._base.entity.Task.delete_run" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        delete_run
       
     </span>
   </a>
@@ -12275,39 +12248,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#digitalhub.entities.task._base.entity.Task.new_run" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        new_run
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#digitalhub.entities.task._base.entity.Task.get_run" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        get_run
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#digitalhub.entities.task._base.entity.Task.delete_run" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        delete_run
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -12636,235 +12576,7 @@
     </div>
 
 </div></details>
-<details class="example">
-<summary>new_run</summary>
-
-
-<div class="doc doc-object doc-function">
-
-
-
-<a id="digitalhub.entities.task._base.entity.Task.new_run"></a>
-    <div class="doc doc-contents first">
-
-        <p>Create a new run.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>save</code>
-            </td>
-            <td>
-                  <code><span title="bool">bool</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Flag to indicate save.</p>
-              </div>
-            </td>
-            <td>
-                  <code>True</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>**kwargs</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Keyword arguments to build run. See new_run().</p>
-              </div>
-            </td>
-            <td>
-                  <code>{}</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="digitalhub.entities.run._base.entity.Run">Run</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Run object.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></details>
-<details class="example">
-<summary>get_run</summary>
-
-
-<div class="doc doc-object doc-function">
-
-
-
-<a id="digitalhub.entities.task._base.entity.Task.get_run"></a>
-    <div class="doc doc-contents first">
-
-        <p>Get run.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>entity_key</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity key.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="digitalhub.entities.run._base.entity.Run">Run</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Run object.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></details>
-<details class="example">
-<summary>delete_run</summary>
-
-
-<div class="doc doc-object doc-function">
-
-
-
-<a id="digitalhub.entities.task._base.entity.Task.delete_run"></a>
-    <div class="doc doc-contents first">
-
-        <p>Delete run.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>entity_key</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity key.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Response from backend.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></details>
+<p>Use the <a href="../../run/manage/">Run management functions</a> to retrieve or delete a Run.</p>
 <h2 id="task-kinds">Task kinds</h2>
 <p>Task kinds are provided by runtimes. See the <a href="../../../runtimes/">runtime documentation</a> for the corresponding runtime behavior.</p>
 <div class="runtime-page-navigation">

@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -151,6 +151,12 @@
                 
               
               
+                
+              
+                
+                  <a href="https://scc-digitalhub.github.io/docs/0.16.1/sdk">0.16.1
+                    
+                  </a>
                 
               
                 
@@ -12274,8 +12280,10 @@
 
 
 <h1 id="serve-a-tvm-model">Serve a TVM Model</h1>
-<p>Call <code>function.run(action="serve", ...)</code> with the service settings. The Run uses
-<code>function.so_model</code> unless you set <code>model_path</code> explicitly.</p>
+<p>Choose a <code>profile</code> for the machine that will run your model. If the profile
+includes a TVM target, <code>function.run("serve", profile="my-profile")</code> is enough.
+Otherwise, also set <code>target_architecture</code> to the preset used for Compile.
+To deploy a particular compilation, pass its key in <code>so_model_path</code>.</p>
 <h2 id="parameters">Parameters</h2>
 <table>
 <thead>
@@ -12321,13 +12329,19 @@
 <td><a href="../../../../configuration/kubernetes/#profile">profile</a></td>
 <td>str</td>
 <td></td>
-<td>Scheduling/resource profile; does not select the model target.</td>
+<td>Scheduling profile. Its Serve template can supply the target preset.</td>
 </tr>
 <tr>
-<td>model_path</td>
+<td>target_architecture</td>
 <td>str</td>
 <td></td>
-<td>Optional <code>store://</code> reference to a <code>tvm-so</code> Model; otherwise uses <code>function.so_model</code>.</td>
+<td>Concrete target preset for automatic selection.</td>
+</tr>
+<tr>
+<td>so_model_path</td>
+<td>str</td>
+<td></td>
+<td>Versioned <code>store://.../model/tvm-so/&lt;name&gt;:&lt;id&gt;</code> key from the chosen Compile Run's <code>status.outputs.compiled_so</code>.</td>
 </tr>
 <tr>
 <td>served_name</td>
@@ -12345,7 +12359,7 @@
 <td>replicas</td>
 <td>int</td>
 <td></td>
-<td>Number of pods, zero or greater; default <code>1</code>.</td>
+<td>Number of pods, at least one; default <code>1</code>.</td>
 </tr>
 <tr>
 <td>workers</td>
@@ -12371,22 +12385,23 @@
 settings, for example:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">task</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">new_task</span><span class="p">(</span><span class="n">action</span><span class="o">=</span><span class="s2">"serve"</span><span class="p">,</span> <span class="n">resources</span><span class="o">=</span><span class="p">{</span><span class="s2">"cpu"</span><span class="p">:</span> <span class="s2">"2"</span><span class="p">,</span> <span class="s2">"mem"</span><span class="p">:</span> <span class="s2">"2Gi"</span><span class="p">})</span>
 </span></code></pre></div>
-<p>The selected Model is pinned in this Run. Compiling another target does not change
-a running service; use a versioned <code>model_path</code> to select an earlier build.
-<code>profile</code> must select a node compatible with the Model's architecture and CPU.</p>
-<p>These parameters configure the service; inference tensors are sent directly to its
-REST or gRPC endpoint. Request validation is implemented by the Go/Rust serving
-image and does not require new SDK parameters. Go <code>0.26.0-r3</code> and Rust <code>0.26.0-r2</code>
-include these checks. Set <code>image</code> to the desired version if the platform default
-still uses an older runtime. See the
-<a href="https://scc-digitalhub.github.io/docs/0.16/runtimes/tvm/#input-validation">input validation guide</a>.</p>
+<p>Once Serve starts, check <code>run.spec.so_model_path</code> on the refreshed Run.
+The <code>model</code> field in the preview identifies the source file.</p>
+<p>For a CUDA library, choose a compatible GPU profile and request a GPU with
+<code>resources={"gpu": "1"}</code> if the profile does not already provide one.
+CORE selects the CUDA serving image from the compiled Model.
+See the <a href="https://scc-digitalhub.github.io/docs/0.17/runtimes/tvm/#serve-on-a-gpu-node">CUDA guide</a>.</p>
+<p>Send prediction inputs to the running service's REST or gRPC endpoint.
+See <a href="https://scc-digitalhub.github.io/docs/0.17/runtimes/tvm/#input-validation">input validation</a>
+for supported tensor types and shapes.</p>
 <h2 id="example">Example</h2>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">run</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">action</span><span class="o">=</span><span class="s2">"serve"</span><span class="p">,</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">served_name</span><span class="o">=</span><span class="s2">"my-model"</span><span class="p">,</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">replicas</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">so_model_path</span><span class="o">=</span><span class="s2">"store://my-project/model/tvm-so/my-model:&lt;compiled-model-id&gt;"</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">served_name</span><span class="o">=</span><span class="s2">"my-model"</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">replicas</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">)</span>
 </span></code></pre></div>
 <div class="runtime-page-navigation">
 <p><a class="md-button" href="../create/">Create</a></p>

@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -151,6 +151,12 @@
                 
               
               
+                
+              
+                
+                  <a href="https://scc-digitalhub.github.io/docs/0.16.1/sdk">0.16.1
+                    
+                  </a>
                 
               
                 
@@ -12341,7 +12347,7 @@
 
 <h1 id="compile-a-tvm-model">Compile a TVM Model</h1>
 <p>Call <code>function.run(action="compile", ...)</code> with the target settings. The Run uses
-<code>function.ir_model</code> unless you set <code>model_path</code> explicitly.</p>
+<code>function.spec.ir_model</code> unless you set <code>ir_model_path</code> explicitly.</p>
 <h2 id="parameters">Parameters</h2>
 <table>
 <thead>
@@ -12390,10 +12396,10 @@
 <td>Scheduling/resource profile; does not select the model target.</td>
 </tr>
 <tr>
-<td>model_path</td>
+<td>ir_model_path</td>
 <td>str</td>
 <td></td>
-<td>Optional IR override; otherwise uses <code>function.ir_model</code>.</td>
+<td>Leave empty to use <code>function.spec.ir_model</code>. To choose another Build, paste its <code>status.outputs.ir_module</code> key.</td>
 </tr>
 <tr>
 <td>target_architecture</td>
@@ -12405,7 +12411,7 @@
 <td>target</td>
 <td>dict</td>
 <td></td>
-<td>Explicit standard LLVM target object; omit <code>target_architecture</code> or set it to <code>auto</code>. The separate <code>profile</code> can still select scheduling/resources.</td>
+<td>Explicit standard LLVM or CUDA target object; omit <code>target_architecture</code> or set it to <code>auto</code>. CUDA requires <code>arch</code> and a nested LLVM <code>host</code> with an explicit Linux GNU triple.</td>
 </tr>
 <tr>
 <td>optimization</td>
@@ -12451,6 +12457,10 @@ settings, for example:</p>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span>
 </span></code></pre></div>
+<p>To compile the output of one particular Build, use
+<code>function.compile_from(build_run, target_architecture="amd64", wait=True)</code>.
+The helper reads the IR key from that completed Run. The saved Compile
+Run's <code>spec.ir_model_path</code> shows the IR that was used.</p>
 <h2 id="optimization-settings">Optimization settings</h2>
 <p>These fields go inside <code>optimization</code>. Flat keyword arguments are also accepted;
 explicit grouped values take precedence.</p>
@@ -12466,7 +12476,7 @@ explicit grouped values take precedence.</p>
 <tr>
 <td><code>target_num_cores</code></td>
 <td>Job CPU request, rounded up</td>
-<td>Cores used to optimize the target. This field wins over the CPU request; both override preset <code>num-cores</code>.</td>
+<td>CPU cores used to optimize the target; applies to CUDA's LLVM host. This field wins over the CPU request; both override preset <code>num-cores</code>.</td>
 </tr>
 <tr>
 <td><code>opt_level</code></td>
@@ -12501,7 +12511,7 @@ explicit grouped values take precedence.</p>
 <tr>
 <td><code>system_lib</code></td>
 <td><code>false</code></td>
-<td>System-library mode; not loadable by the Go/Rust serve images.</td>
+<td>Builds a self-registering TVM module for static linking and skips the compile-time benchmark. Leave this off for standard Go/Rust serving.</td>
 </tr>
 <tr>
 <td><code>params_path</code></td>
@@ -12524,7 +12534,7 @@ preserved but not applied. <code>apply</code> needs <code>tuning_model_path</cod
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">)</span>
 </span></code></pre></div>
 <p>All tuning fields use the same names/defaults as the
-<a href="https://scc-digitalhub.github.io/docs/0.16/runtimes/tvm/#tuning-options">complete CORE tuning reference</a>:</p>
+<a href="https://scc-digitalhub.github.io/docs/0.17/runtimes/tvm/#tuning-options">complete CORE tuning reference</a>:</p>
 <table>
 <thead>
 <tr>
@@ -12569,8 +12579,16 @@ For an incompatible target, measure on an RPC device or apply an existing databa
 <code>profile</code> still chooses platform scheduling and resources.
 The compiled metadata records the resolved
 <code>target</code> and, when different, <code>target_requested</code>. The latter is not a Run option. The selected <code>image</code> must contain the matching
-LLVM backend, compiler and libraries. Adding a target does not add a serving image,
-and this pipeline does not enable GPU/CUDA execution.</p>
+LLVM backend, compiler and libraries. Adding a target does not add a serving image.</p>
+<p>For CUDA, use the standard nested host form, for example
+<code>{"kind": "cuda", "arch": "sm_87", "host": {"kind": "llvm", "mtriple": "aarch64-linux-gnu"}}</code>.
+The base <code>jetson_orin_cuda</code> preset can compile offline with a CUDA toolkit in <code>off</code>
+mode. <code>apply</code> also works offline, retaining the tuned Model's exact target, including
+GPU limits and host settings. Active tuning needs actual GPU limits from <code>Target.from_device</code>
+and local GPU access or the existing RPC runner. CUDA builder workers default to
+one; device measurements remain sequential. See the
+<a href="https://scc-digitalhub.github.io/docs/0.17/runtimes/tvm/#cuda-fp32-optional">CUDA guide</a>
+for automatic CUDA image selection, offline compilation and synchronized timing.</p>
 <div class="runtime-page-navigation">
 <p><a class="md-button" href="../create/">Create</a></p>
 <p><a class="md-button" href="../use/">Use</a></p>

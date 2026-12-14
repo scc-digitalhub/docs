@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -151,6 +151,12 @@
                 
               
               
+                
+              
+                
+                  <a href="https://scc-digitalhub.github.io/docs/0.16.1/sdk">0.16.1
+                    
+                  </a>
                 
               
                 
@@ -2796,10 +2802,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#digitalhub.entities.function._base.entity.Function.list_task" class="md-nav__link">
+  <a href="#digitalhub.entities.function._base.entity.Function.list_tasks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        list_task
+        list_tasks
       
     </span>
   </a>
@@ -12426,10 +12432,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#digitalhub.entities.function._base.entity.Function.list_task" class="md-nav__link">
+  <a href="#digitalhub.entities.function._base.entity.Function.list_tasks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        list_task
+        list_tasks
       
     </span>
   </a>
@@ -12783,7 +12789,7 @@
 <a id="digitalhub.entities.function._base.entity.Function.run"></a>
     <div class="doc doc-contents first">
 
-        <p>Run function. This method creates a new run and executes it.</p>
+        <p>Create and execute a run for an executable action.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -12822,7 +12828,7 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Flag to wait for execution.</p>
+                <p>Flag to wait for execution to finish.</p>
               </div>
             </td>
             <td>
@@ -12870,7 +12876,7 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Keyword arguments passed to Run builder.</p>
+                <p>Keyword arguments passed to Run construction.</p>
               </div>
             </td>
             <td>
@@ -12896,7 +12902,7 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Run instance.</p>
+                <p>Executed run.</p>
               </div>
             </td>
           </tr>
@@ -13004,7 +13010,7 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="digitalhub.utils.exceptions.EntityError">EntityError</span></code>
+                  <code>EntityError</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -13098,7 +13104,7 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="digitalhub.utils.exceptions.EntityError">EntityError</span></code>
+                  <code>EntityError</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -13114,14 +13120,14 @@
 
 </div></details>
 <details class="example">
-<summary>list_task</summary>
+<summary>list_tasks</summary>
 
 
 <div class="doc doc-object doc-function">
 
 
 
-<a id="digitalhub.entities.function._base.entity.Function.list_task"></a>
+<a id="digitalhub.entities.function._base.entity.Function.list_tasks"></a>
     <div class="doc doc-contents first">
 
         <p>List tasks associated with the executable.</p>
@@ -13291,7 +13297,7 @@
 <a id="digitalhub.entities.function._base.entity.Function.import_tasks"></a>
     <div class="doc doc-contents first">
 
-        <p>Import tasks and associate matching ones with the executable.</p>
+        <p>Create serialized tasks for the executable, in its project and pointing to it.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -13423,7 +13429,7 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="digitalhub.utils.exceptions.EntityError">EntityError</span></code>
+                  <code>EntityError</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -13533,7 +13539,7 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="digitalhub.utils.exceptions.EntityError">EntityError</span></code>
+                  <code>EntityError</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -13719,7 +13725,8 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Run template associated with the trigger.</p>
+                <p>Template of the runs the trigger creates. It is checked against
+the run spec of <code>action</code>, like the parameters of <code>run()</code>.</p>
               </div>
             </td>
             <td>
@@ -13780,11 +13787,31 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="digitalhub.utils.exceptions.EntityError">EntityError</span></code>
+                  <code>EntityError</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If the template is invalid or the action is not supported.</p>
+                <p>If the action is not supported or the template is not a dictionary.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="TypeError">TypeError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the template has parameters the run spec does not accept.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If a template value has the wrong type.</p>
               </div>
             </td>
           </tr>
@@ -13874,7 +13901,7 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="digitalhub.utils.exceptions.EntityError">EntityError</span></code>
+                  <code>EntityError</code>
             </td>
             <td>
               <div class="doc-md-description">

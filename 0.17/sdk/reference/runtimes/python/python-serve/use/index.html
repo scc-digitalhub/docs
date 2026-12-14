@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -151,6 +151,12 @@
                 
               
               
+                
+              
+                
+                  <a href="https://scc-digitalhub.github.io/docs/0.16.1/sdk">0.16.1
+                    
+                  </a>
                 
               
                 
@@ -12355,11 +12361,11 @@
 <a id="digitalhub_runtime_python.entities.run.python_serve.entity.RunPythonRunServe.invoke"></a>
     <div class="doc doc-contents first">
 
-        <p>Invoke run service endpoint. It uses the service URL from the run
-status if no URL is specified.
-The method defaults to "POST" if data or json is provided in kwargs,
-otherwise it defaults to "GET". The function returns a requests.Response
-object.</p>
+        <p>Call the service of the run.</p>
+<p>The service is called directly when it answers, for example from
+inside the cluster; otherwise through the proxy in front of the
+cluster, configured with <code>DHCORE_PROXY</code>, with the credentials of
+the SDK. The first call finds out which, and the run remembers it.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -12378,28 +12384,29 @@ object.</p>
                 <code>method</code>
             </td>
             <td>
-                  <code><span title="str">str</span></code>
+                  <code><span title="str">str</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Method of the request (e.g., "GET", "POST").</p>
+                <p>HTTP method. Defaults to POST when <code>data</code> or <code>json</code> is given,
+otherwise to GET.</p>
               </div>
             </td>
             <td>
-                  <code>&#39;POST&#39;</code>
+                  <code>None</code>
             </td>
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>url</code>
+                <code>path</code>
             </td>
             <td>
-                  <code><span title="str">str</span></code>
+                  <code><span title="str">str</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>URL to invoke. If specified, it must start with the service URL
-(http:// or https:// prefixes are required and stripped before comparison).</p>
+                <p>Path on the service, for example <code>/v2/models/model/infer</code>.
+Defaults to the root of the service.</p>
               </div>
             </td>
             <td>
@@ -12415,7 +12422,7 @@ object.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Keyword arguments to pass to the request.</p>
+                <p>Keyword arguments of <code>requests.request()</code>.</p>
               </div>
             </td>
             <td>
@@ -12441,7 +12448,7 @@ object.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Response from service.</p>
+                <p>Response of the service.</p>
               </div>
             </td>
           </tr>
@@ -12463,7 +12470,7 @@ object.</p>
 <a id="digitalhub_runtime_python.entities.run._base.entity.RunBaseRun.output"></a>
     <div class="doc doc-contents first">
 
-        <p>Get run's output by name.</p>
+        <p>Get a run output by name.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -12486,7 +12493,7 @@ object.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Key of the result.</p>
+                <p>Name of the output.</p>
               </div>
             </td>
             <td>
@@ -12502,7 +12509,7 @@ object.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If True, return result as key.</p>
+                <p>If True, return the key of the output.</p>
               </div>
             </td>
             <td>
@@ -12518,7 +12525,7 @@ object.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If True, return result as dictionary.</p>
+                <p>If True, return the output as a dictionary.</p>
               </div>
             </td>
             <td>
@@ -12540,11 +12547,12 @@ object.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code>Entity | <span title="dict">dict</span> | <span title="str">str</span> | None</code>
+                  <code><span title="digitalhub.entities._base.context.entity.ContextEntity">ContextEntity</span> | <span title="dict">dict</span> | <span title="str">str</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Result.</p>
+                <p>Output entity, its dictionary or its key; None if the run has no
+output with that name.</p>
               </div>
             </td>
           </tr>
@@ -12566,7 +12574,7 @@ object.</p>
 <a id="digitalhub_runtime_python.entities.run._base.entity.RunBaseRun.outputs"></a>
     <div class="doc doc-contents first">
 
-        <p>Get run's outputs.</p>
+        <p>Get the run outputs, by name.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -12589,7 +12597,7 @@ object.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If True, return results as keys.</p>
+                <p>If True, return the keys of the outputs.</p>
               </div>
             </td>
             <td>
@@ -12605,7 +12613,7 @@ object.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If True, return results as dictionaries.</p>
+                <p>If True, return outputs as dictionaries.</p>
               </div>
             </td>
             <td>
@@ -12631,7 +12639,7 @@ object.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>List of output objects.</p>
+                <p>Output entities, their dictionaries or their keys.</p>
               </div>
             </td>
           </tr>
@@ -12653,7 +12661,7 @@ object.</p>
 <a id="digitalhub_runtime_python.entities.run._base.entity.RunBaseRun.result"></a>
     <div class="doc doc-contents first">
 
-        <p>Get result by name.</p>
+        <p>Get a result by name.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -12702,7 +12710,7 @@ object.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>The result.</p>
+                <p>The result, or None.</p>
               </div>
             </td>
           </tr>
@@ -12724,7 +12732,7 @@ object.</p>
 <a id="digitalhub_runtime_python.entities.run._base.entity.RunBaseRun.results"></a>
     <div class="doc doc-contents first">
 
-        <p>Get results.</p>
+        <p>Get the results.</p>
 
 
     <p><span class="doc-section-title">Returns:</span></p>
@@ -12742,7 +12750,7 @@ object.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>The results.</p>
+                <p>The results, by name.</p>
               </div>
             </td>
           </tr>

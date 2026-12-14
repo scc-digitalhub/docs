@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -151,6 +151,12 @@
                 
               
               
+                
+              
+                
+                  <a href="https://scc-digitalhub.github.io/docs/0.16.1/sdk">0.16.1
+                    
+                  </a>
                 
               
                 
@@ -6731,21 +6737,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#digitalhub_runtime_modelserve.entities.run.vllmservespeech_run.entity.RunVllmservespeechRun.invoke" class="md-nav__link">
+  <a href="#digitalhub.entities.run._base.entity.ServeRunMixin.invoke" class="md-nav__link">
     <span class="md-ellipsis">
       
         invoke
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#digitalhub_runtime_modelserve.entities.run.vllmservespeech_run.entity.RunVllmservespeechRun.list_endpoints" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        list_endpoints
       
     </span>
   </a>
@@ -12107,21 +12102,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#digitalhub_runtime_modelserve.entities.run.vllmservespeech_run.entity.RunVllmservespeechRun.invoke" class="md-nav__link">
+  <a href="#digitalhub.entities.run._base.entity.ServeRunMixin.invoke" class="md-nav__link">
     <span class="md-ellipsis">
       
         invoke
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#digitalhub_runtime_modelserve.entities.run.vllmservespeech_run.entity.RunVllmservespeechRun.list_endpoints" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        list_endpoints
       
     </span>
   </a>
@@ -12274,12 +12258,12 @@
 
 
 <h1 id="use-a-vllm-speech-run">Use a vLLM Speech Run</h1>
-<p>The service is executed remotely. Call <code>run.refresh()</code> and inspect <code>run.status</code> to check its progress. When ready, the status includes the service details. Use <code>list_endpoints()</code> to inspect the model's available endpoints, then call <code>invoke()</code> to send a request.</p>
+<p>The service is executed remotely. Call <code>run.refresh()</code> and inspect <code>run.status</code> to check its progress. When ready, the status includes the service details. Use the service's documented request path and payload when calling <code>invoke()</code>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">run</span><span class="o">.</span><span class="n">refresh</span><span class="p">()</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">run</span><span class="o">.</span><span class="n">status</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">endpoints</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">list_endpoints</span><span class="p">()</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">response</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">"inputs"</span><span class="p">:</span> <span class="p">[</span><span class="o">...</span><span class="p">]})</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Set request_path and payload for your deployed model.</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">response</span> <span class="o">=</span> <span class="n">run</span><span class="o">.</span><span class="n">invoke</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="n">request_path</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="n">payload</span><span class="p">)</span>
 </span></code></pre></div>
 <details class="example">
 <summary>invoke</summary>
@@ -12289,13 +12273,14 @@
 
 
 
-<a id="digitalhub_runtime_modelserve.entities.run.vllmservespeech_run.entity.RunVllmservespeechRun.invoke"></a>
+<a id="digitalhub.entities.run._base.entity.ServeRunMixin.invoke"></a>
     <div class="doc doc-contents first">
 
-        <p>Invoke served model.
-The method defaults to "POST" if data or json is provided in kwargs,
-otherwise it defaults to "GET". The function returns a requests.Response
-object.</p>
+        <p>Call the service of the run.</p>
+<p>The service is called directly when it answers, for example from
+inside the cluster; otherwise through the proxy in front of the
+cluster, configured with <code>DHCORE_PROXY</code>, with the credentials of
+the SDK. The first call finds out which, and the run remembers it.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -12314,28 +12299,29 @@ object.</p>
                 <code>method</code>
             </td>
             <td>
-                  <code><span title="str">str</span></code>
+                  <code><span title="str">str</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Method of the request (e.g., "GET", "POST").</p>
+                <p>HTTP method. Defaults to POST when <code>data</code> or <code>json</code> is given,
+otherwise to GET.</p>
               </div>
             </td>
             <td>
-                  <code>&#39;POST&#39;</code>
+                  <code>None</code>
             </td>
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>url</code>
+                <code>path</code>
             </td>
             <td>
-                  <code><span title="str">str</span></code>
+                  <code><span title="str">str</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>URL to invoke. If specified, it must start with the service URL
-(http:// or https:// prefixes are required and stripped before comparison).</p>
+                <p>Path on the service, for example <code>/v2/models/model/infer</code>.
+Defaults to the root of the service.</p>
               </div>
             </td>
             <td>
@@ -12351,7 +12337,7 @@ object.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Keyword arguments to pass to the request.</p>
+                <p>Keyword arguments of <code>requests.request()</code>.</p>
               </div>
             </td>
             <td>
@@ -12377,47 +12363,7 @@ object.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Response from the request.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></details>
-<details class="example">
-<summary>list_endpoints</summary>
-
-
-<div class="doc doc-object doc-function">
-
-
-
-<a id="digitalhub_runtime_modelserve.entities.run.vllmservespeech_run.entity.RunVllmservespeechRun.list_endpoints"></a>
-    <div class="doc doc-contents first">
-
-        <p>List all available endpoints for the served model.</p>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>List of available endpoints.</p>
+                <p>Response of the service.</p>
               </div>
             </td>
           </tr>

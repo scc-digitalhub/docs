@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -151,6 +151,12 @@
                 
               
               
+                
+              
+                
+                  <a href="https://scc-digitalhub.github.io/docs/0.16.1/sdk">0.16.1
+                    
+                  </a>
                 
               
                 
@@ -6063,7 +6069,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#digitalhub_runtime_modelserve.entities.run.mlflowserve_serve_run.entity.RunMlflowserveServeRun.invoke" class="md-nav__link">
+  <a href="#digitalhub_runtime_modelserve.entities.run.modelserve_run.entity.RunModelserveV2Run.invoke" class="md-nav__link">
     <span class="md-ellipsis">
       
         invoke
@@ -12096,7 +12102,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#digitalhub_runtime_modelserve.entities.run.mlflowserve_serve_run.entity.RunMlflowserveServeRun.invoke" class="md-nav__link">
+  <a href="#digitalhub_runtime_modelserve.entities.run.modelserve_run.entity.RunModelserveV2Run.invoke" class="md-nav__link">
     <span class="md-ellipsis">
       
         invoke
@@ -12253,7 +12259,7 @@
 
 <h1 id="use-an-mlflow-serving-run">Use an MLflow Serving Run</h1>
 <p>The service is executed remotely. Call <code>run.refresh()</code> and inspect <code>run.status</code> to check its progress. When ready, the status includes the service details.</p>
-<p>By default, <code>invoke()</code> sends requests to the MLServer V2 inference endpoint at <code>http://&lt;service_url&gt;/v2/models/{model_name}/infer</code>. The default model name is <code>"model"</code>; pass <code>model_name</code> if the endpoint uses a different name. You can also pass an explicit <code>url</code>, which must start with the service URL.</p>
+<p>By default, <code>invoke()</code> sends requests to the MLServer V2 inference endpoint at <code>http://&lt;service_url&gt;/v2/models/{model_name}/infer</code>. The default model name is <code>"model"</code>; pass <code>model_name</code> if the endpoint uses a different name. To call another endpoint on the service, pass its relative <code>path</code>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">run</span><span class="o">.</span><span class="n">refresh</span><span class="p">()</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">run</span><span class="o">.</span><span class="n">status</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
@@ -12270,14 +12276,11 @@
 
 
 
-<a id="digitalhub_runtime_modelserve.entities.run.mlflowserve_serve_run.entity.RunMlflowserveServeRun.invoke"></a>
+<a id="digitalhub_runtime_modelserve.entities.run.modelserve_run.entity.RunModelserveV2Run.invoke"></a>
     <div class="doc doc-contents first">
 
-        <p>Invoke served model. By default it exposes infer v2 endpoint
-(http://<service_url>/v2/models/{model_name}/infer).
-The method defaults to "POST" if data or json is provided in kwargs,
-otherwise it defaults to "GET". The function returns a requests.Response
-object.</p>
+        <p>Call the service of the run, by default at the V2 inference endpoint
+of the model (<code>/v2/models/{model_name}/infer</code>).</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -12293,14 +12296,15 @@ object.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>model_name</code>
+                <code>method</code>
             </td>
             <td>
-                  <code><span title="str">str</span></code>
+                  <code><span title="str">str</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Name of the model to build the URL for.</p>
+                <p>HTTP method. Defaults to POST when <code>data</code> or <code>json</code> is given,
+otherwise to GET.</p>
               </div>
             </td>
             <td>
@@ -12309,31 +12313,30 @@ object.</p>
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>method</code>
+                <code>path</code>
             </td>
             <td>
-                  <code><span title="str">str</span></code>
+                  <code><span title="str">str</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Method of the request (e.g., "GET", "POST").</p>
+                <p>Path on the service. Overrides the default path.</p>
               </div>
             </td>
             <td>
-                  <code>&#39;POST&#39;</code>
+                  <code>None</code>
             </td>
           </tr>
           <tr class="doc-section-item">
             <td>
-                <code>url</code>
+                <code>model_name</code>
             </td>
             <td>
-                  <code><span title="str">str</span></code>
+                  <code><span title="str">str</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>URL to invoke. If specified, it must start with the service URL
-(http:// or https:// prefixes are required and stripped before comparison).</p>
+                <p>Model of the default path. Defaults to <code>model</code>.</p>
               </div>
             </td>
             <td>
@@ -12349,7 +12352,7 @@ object.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Keyword arguments to pass to the request.</p>
+                <p>Keyword arguments of <code>requests.request()</code>.</p>
               </div>
             </td>
             <td>
@@ -12375,7 +12378,7 @@ object.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Response from the request.</p>
+                <p>Response of the service.</p>
               </div>
             </td>
           </tr>

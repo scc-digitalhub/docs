@@ -2467,6 +2467,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#7-compile-and-serve-on-a-cuda-gpu-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Compile and serve on a CUDA GPU (optional)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Compile and serve on a CUDA GPU (optional)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#xinet-on-jetson-orin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        XiNet on Jetson Orin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-nvidia-gpus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other NVIDIA GPUs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2823,6 +2862,45 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#7-compile-and-serve-on-a-cuda-gpu-optional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Compile and serve on a CUDA GPU (optional)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Compile and serve on a CUDA GPU (optional)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#xinet-on-jetson-orin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        XiNet on Jetson Orin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-nvidia-gpus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other NVIDIA GPUs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2889,13 +2967,13 @@
 
 
 <h1 id="build-compile-and-serve-the-model">Build, compile and serve the model</h1>
-<p>In this part we upload the model, create a TVM function and run its three actions. Wait for build and compile Runs to become <strong>COMPLETED</strong> before the next step.
-A serve Run remains <strong>RUNNING</strong> while the service is available.</p>
-<p>With the CLI, each run reads its fields from a small YAML file; the commands expect the files in the current folder.</p>
-<p>In the console, the <strong>Task</strong> step contains common settings such as resources and the
-run profile. The <strong>Run</strong> step contains the options for that execution: conversion flags,
-compile target/optimization/tuning, or serve model/image/workers. TVM options are no
-longer task settings; values stored in old tasks are not inherited by new runs.</p>
+<p>Follow steps 1–5 to serve YOLO on an AMD64 CPU. To try the GPU example directly,
+jump to <a href="#xinet-on-jetson-orin">XiNet on Jetson Orin</a>.</p>
+<p>In the console, open your Function and select the action. In <strong>Task</strong>, choose
+the execution profile and resources. In <strong>Run</strong>, set the options for this
+execution. With <code>dhcli</code>, save the YAML files in your current folder.</p>
+<p>Wait for Build and Compile to reach <code>COMPLETED</code> before starting the next step.
+Serve stays <code>RUNNING</code> while the service is available.</p>
 <h2 id="1-upload-the-model">1. Upload the model</h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Console</label><label for="__tabbed_1_2">CLI</label></div>
 <div class="tabbed-content">
@@ -2984,7 +3062,9 @@ dhcli<span class="w"> </span>log<span class="w"> </span>&lt;run-id&gt;<span clas
 </div>
 </div>
 </div>
-<p>When the run is <strong>COMPLETED</strong>, the Model <code>yolo-function-ir</code>, of kind <code>tvm-ir</code>, contains the IR, and the function field <code>ir_model</code> points to it.</p>
+<p>When Build reaches <code>COMPLETED</code>, open <strong>Status → outputs → ir_module</strong>.
+This key points to <code>yolo-function-ir</code>. Build also saves it in <code>function.spec.ir_model</code>.
+If you see <code>ir_model</code> in a later Build preview, it is the previous result. Leave it alone.</p>
 <div class="admonition note">
 <p class="admonition-title">Leave <code>target_opset</code> empty</p>
 <p>Set <code>target_opset</code> only if the model really needs an opset conversion: ONNX cannot convert every operator to every version, and the build fails with <code>No Adapter From Version ...</code>. All the build options are described in the <a href="../../../runtimes/tvm/#build-options">runtime reference</a>.</p>
@@ -3050,11 +3130,18 @@ dhcli<span class="w"> </span>list<span class="w"> </span>runs<span class="w"> </
 </div>
 </div>
 </div>
-<p>When the run is <strong>COMPLETED</strong>, the Model <code>yolo-function-amd64</code>, of kind <code>tvm-so</code>, contains <code>model.so</code> and <code>metadata.json</code>, and the function field <code>so_model</code> points to it. If the compile node can execute the target, <code>metadata.json</code> contains its synthetic
+<p>When the run is <strong>COMPLETED</strong>, the Model <code>yolo-function-amd64</code>, of kind <code>tvm-so</code>,
+contains <code>model.so</code> and <code>metadata.json</code>. Its versioned key is in that Run's
+<code>status.outputs.compiled_so</code>. CORE records it in <code>function.status.compiled_models</code>.
+To reuse this exact version later, copy the full <code>store://</code> key.
+If the compile node can execute the target, <code>metadata.json</code> contains its synthetic
 CPU benchmark. Otherwise <code>benchmark.skipped</code> explains why it was not run. These
 are compile-node measurements, not timings on an ARM device or over HTTP.</p>
 <h2 id="5-serve">5. Serve</h2>
-<p><code>serve</code> deploys the model in <code>so_model</code> as an Open Inference v2 service, on port <code>8080</code> (REST) and <code>9000</code> (gRPC).</p>
+<p>Choose a profile for an AMD64 node. If the profile already specifies the
+<code>amd64</code> target, leave the two model selection fields empty. Otherwise set
+<code>target_architecture</code> to <code>amd64</code>. To use a particular Compile, paste its
+<code>status.outputs.compiled_so</code> key into <code>so_model_path</code>.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Console</label><label for="__tabbed_5_2">CLI</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -3069,6 +3156,16 @@ are compile-node measurements, not timings on an ARM device or over HTTP.</p>
 </thead>
 <tbody>
 <tr>
+<td><code>profile</code></td>
+<td>your AMD64 profile</td>
+<td>selects the serving node</td>
+</tr>
+<tr>
+<td><code>target_architecture</code></td>
+<td><code>amd64</code> if the profile only selects a node</td>
+<td>selects a compatible compilation</td>
+</tr>
+<tr>
 <td><code>resources</code></td>
 <td>CPU <code>4</code>, memory <code>2Gi</code></td>
 <td>starting point; one worker uses the same four threads as compilation</td>
@@ -3077,8 +3174,10 @@ are compile-node measurements, not timings on an ARM device or over HTTP.</p>
 </table>
 </div>
 <div class="tabbed-block">
-<p>Create <code>serve.yaml</code>:</p>
+<p>Save the automatic selection settings in <code>serve.yaml</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-amd64-profile</span>
+<span class="w">  </span><span class="nt">target_architecture</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">amd64</span>
 <span class="w">  </span><span class="nt">resources</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"4"</span>
 <span class="w">    </span><span class="nt">mem</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2Gi</span>
@@ -3086,14 +3185,16 @@ are compile-node measurements, not timings on an ARM device or over HTTP.</p>
 <div class="highlight"><pre><span></span><code>dhcli<span class="w"> </span>run<span class="w"> </span>tvm+serve<span class="w"> </span>-p<span class="w"> </span>tvm-test<span class="w"> </span>-n<span class="w"> </span>yolo-function<span class="w"> </span>-f<span class="w"> </span>serve.yaml
 dhcli<span class="w"> </span>services<span class="w"> </span>-p<span class="w"> </span>tvm-test
 </code></pre></div>
+<p>Replace <code>my-amd64-profile</code> with the name configured on your cluster.</p>
 </div>
 </div>
 </div>
+<p>In the console, open the Serve Run and check <strong>Spec → so_model_path</strong>. This is the compiled Model version. The <code>model</code> field in the preview identifies the source file.</p>
 <p>When the service is <strong>RUNNING</strong>, <code>dhcli services</code> shows it:</p>
 <div class="highlight"><pre><span></span><code>NAME          ID                                 FUNCTION        KIND            SERVICE                                                         STATE
 cloudy-lynx   7398740f73b14fdd957f10c2e54c8ed2   yolo-function   tvm+serve:run   s-tvmserve-7398740f73b14fdd957f10c2e54c8ed2.dev-platform:8080   RUNNING
 </code></pre></div>
-<p>The model is served with the name of the function, <code>yolo-function</code>. The platform starts the service on a node with the architecture of the model, here an AMD64 node. The next part shows how to <a href="../test/">test it</a>.</p>
+<p>The model is served with the name of the function, <code>yolo-function</code>. The execution profile places the service on the AMD64 node. The next part shows how to <a href="../test/">test it</a>.</p>
 <h2 id="6-compile-for-arm-devices-optional">6. Compile for ARM devices (optional)</h2>
 <p>The same IR can be compiled for ARM devices, such as a Raspberry Pi. The Job runs on a toolkit-capable AMD64 or ARM64 node, selected through <code>profile</code>.
 The target architecture chooses the generated code; it does not move the Job to that device. Check the device first:</p>
@@ -3199,11 +3300,111 @@ requires an ARMv7-compatible init image; the default init image is AMD64/ARM64 o
 </div>
 </div>
 </div>
-<div class="admonition warning">
-<p class="admonition-title">Serving after an ARM compile</p>
-<p>Each compile writes its Model into <code>so_model</code>, and <code>serve</code> deploys <code>so_model</code> by default. After an ARM compile, <code>so_model</code> points to the ARM library, which the platform serves only on ARM nodes: without ARM nodes in the cluster the service stays <strong>PENDING</strong>. To serve the AMD64 build, set the serve field <code>model_path</code> to <code>store://tvm-test/model/tvm-so/yolo-function-amd64:&lt;id&gt;</code>. A service that is already running is not affected.</p>
+<div class="admonition note">
+<p class="admonition-title">Choose the Compile output to serve</p>
+<p>Use a profile with the appropriate serving target or specify a concrete <code>target_architecture</code> for a placement-only profile. To pin the AMD64 or ARM build explicitly, use its versioned <code>so_model_path</code> and select a compatible node.</p>
 </div>
 <p>The ARM64 and ARM32 Models can run on compatible devices, as shown in <a href="../test/#run-the-model-on-a-raspberry-pi">Test the model</a>. They can also be served by the platform on matching cluster nodes, provided the runtime and init images both support the node architecture.</p>
+<h2 id="7-compile-and-serve-on-a-cuda-gpu-optional">7. Compile and serve on a CUDA GPU (optional)</h2>
+<p>Reuse the YOLO IR from step 3 or follow the independent XiNet example below.
+The execution profile chooses the machine. The target describes the CPU
+and GPU that will run the library. Look for <strong>Target profile</strong> in Compile
+and <strong>Serving target</strong> in Serve. Both fields use <code>target_architecture</code> in YAML.</p>
+<h3 id="xinet-on-jetson-orin">XiNet on Jetson Orin</h3>
+<p>The example uses an ONNX model called <code>xinet</code> and a TVM Function called
+<code>xinet-orin</code> in project <code>tvm-test</code>. <a href="#1-upload-the-model">Upload the model</a>
+and <a href="#2-create-the-function">create the Function</a> with those names. Choose
+your uploaded Model as <code>model</code>, set <code>format</code> to <code>onnx</code> and leave <code>ir_model</code> empty.</p>
+<p>We used the <code>raspberrypi5</code> profile for Build and <code>jetson-orin</code> for the GPU
+steps. Replace these <strong>profile names</strong> with the ones available on your
+cluster. Keep <strong><code>jetson_orin_cuda</code></strong> as the target for Orin. It selects an
+ARM64 host and NVIDIA <code>sm_87</code>. The memory requests below worked for XiNet.
+Larger models may need more memory.</p>
+<p>The YAML files show the settings for <code>dhcli run</code>. In the console, enter
+<code>profile</code> and <code>resources</code> in <strong>Task</strong> and the remaining fields in <strong>Run</strong>.
+We include the image tags so you can reproduce the configuration. Leave
+<code>image</code> blank to use the platform defaults.</p>
+<p><strong>1. Build on a CPU</strong></p>
+<p>Save as <code>build-xinet.yaml</code>. Any supported CPU node can perform this step.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">raspberrypi5</span>
+<span class="w">  </span><span class="nt">resources</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"1"</span>
+<span class="w">    </span><span class="nt">mem</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3072Mi</span>
+<span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/scc-digitalhub/tvm-toolkit:0.16.3-tvm0.26.0</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>dhcli<span class="w"> </span>run<span class="w"> </span>tvm+build<span class="w"> </span>-p<span class="w"> </span>tvm-test<span class="w"> </span>-n<span class="w"> </span>xinet-orin<span class="w"> </span>-f<span class="w"> </span>build-xinet.yaml
+</code></pre></div>
+<p>Wait for <code>COMPLETED</code>. The Build Run's <code>status.outputs.ir_module</code> now
+identifies the IR that Compile will use.</p>
+<p><strong>2. Compile and measure on Orin</strong></p>
+<p>Save as <code>compile-orin.yaml</code>. Request one GPU so TVM can time ten inferences
+on the device. Leave tuning off for this first measurement.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">jetson-orin</span>
+<span class="w">  </span><span class="nt">resources</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"2"</span>
+<span class="w">    </span><span class="nt">mem</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3072Mi</span>
+<span class="w">    </span><span class="nt">gpu</span><span class="p">:</span><span class="w"> </span><span class="s">"1"</span>
+<span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/scc-digitalhub/tvm-toolkit:0.16.3-tvm0.26.0-cuda13.2.1</span>
+<span class="w">  </span><span class="nt">target_architecture</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">jetson_orin_cuda</span>
+<span class="w">  </span><span class="nt">tag</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">orin</span>
+<span class="w">  </span><span class="nt">optimization</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">benchmark_runs</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<span class="w">    </span><span class="nt">exec_mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bytecode</span>
+<span class="w">    </span><span class="nt">opt_level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">  </span><span class="nt">tuning</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">tuning_mode</span><span class="p">:</span><span class="w"> </span><span class="s">"off"</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>dhcli<span class="w"> </span>run<span class="w"> </span>tvm+compile<span class="w"> </span>-p<span class="w"> </span>tvm-test<span class="w"> </span>-n<span class="w"> </span>xinet-orin<span class="w"> </span>-f<span class="w"> </span>compile-orin.yaml
+</code></pre></div>
+<p>We supplied the Build output as <code>ir_model_path</code> in our first run. The example
+omits it to reuse the current IR automatically. To reproduce a particular
+Build, set <code>spec.ir_model_path</code> to that Build's full <code>status.outputs.ir_module</code> key.</p>
+<p>Wait for <code>COMPLETED</code>. Check the Compile logs for <code>cuda:0</code> and benchmark
+timings. Copy <code>status.outputs.compiled_so</code> if you want to compare it with
+the library selected in the next step.</p>
+<p><strong>3. Serve on Orin</strong></p>
+<p>Save as <code>serve-orin.yaml</code>. Start with one replica and one worker. Each worker
+loads a copy of the model into memory.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">profile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">jetson-orin</span>
+<span class="w">  </span><span class="nt">resources</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">cpu</span><span class="p">:</span><span class="w"> </span><span class="s">"2"</span>
+<span class="w">    </span><span class="nt">mem</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3072Mi</span>
+<span class="w">    </span><span class="nt">gpu</span><span class="p">:</span><span class="w"> </span><span class="s">"1"</span>
+<span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ghcr.io/scc-digitalhub/tvm-runtime-go-cuda:0.16.3-tvm0.26.0-cuda13.2.1</span>
+<span class="w">  </span><span class="nt">target_architecture</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">jetson_orin_cuda</span>
+<span class="w">  </span><span class="nt">served_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xinet-orin</span>
+<span class="w">  </span><span class="nt">service_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ClusterIP</span>
+<span class="w">  </span><span class="nt">replicas</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">workers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>dhcli<span class="w"> </span>run<span class="w"> </span>tvm+serve<span class="w"> </span>-p<span class="w"> </span>tvm-test<span class="w"> </span>-n<span class="w"> </span>xinet-orin<span class="w"> </span>-f<span class="w"> </span>serve-orin.yaml
+</code></pre></div>
+<p>When Serve reaches <code>RUNNING</code>, open <strong>Run → Spec → so_model_path</strong>.
+For a first deployment it should match the Compile output you just copied.
+To serve a specific version, add that key as <code>spec.so_model_path</code>.
+<a href="../test/#check-xinet-on-jetson-orin">Check the service and send a request</a>.</p>
+<h3 id="other-nvidia-gpus">Other NVIDIA GPUs</h3>
+<p>Choose the GPU architecture and the host CPU for your device. For example,
+an NVIDIA A40 on an AMD64 host uses the following Compile settings.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">target</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cuda</span>
+<span class="w">    </span><span class="nt">arch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sm_86</span>
+<span class="w">    </span><span class="nt">host</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="nv">llvm</span><span class="p p-Indicator">,</span><span class="nt"> mtriple</span><span class="p">:</span><span class="w"> </span><span class="nv">x86_64-linux-gnu</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">optimization</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">benchmark_runs</span><span class="p">:</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+<p>To compile offline, use a CPU node with the
+<a href="../../../runtimes/tvm/#compile-without-a-gpu">CUDA toolkit and offline configuration</a>.
+With the benchmark disabled and tuning off, Compile generates the library
+without measuring it on a GPU.</p>
+<p>For Serve, select a compatible GPU profile and request one GPU. If your
+installation has a matching target preset, use it for automatic selection.
+Otherwise set <code>so_model_path</code> to this Compile Run's <code>status.outputs.compiled_so</code>.
+See the <a href="../../../runtimes/tvm/#cuda-fp32-optional">CUDA guide</a> for driver
+requirements and tuning on a device.</p>
 
 
 

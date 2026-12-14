@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -151,6 +151,12 @@
                 
               
               
+                
+              
+                
+                  <a href="https://scc-digitalhub.github.io/docs/0.16.1/sdk">0.16.1
+                    
+                  </a>
                 
               
                 
@@ -12187,22 +12193,23 @@
 <h1 id="use-a-tvm-serving-run">Use a TVM Serving Run</h1>
 <p>Refresh the Run and inspect its status until the service is ready.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">run</span><span class="o">.</span><span class="n">refresh</span><span class="p">()</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">run</span><span class="o">.</span><span class="n">status</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">so_model_path</span><span class="p">)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
 </span></code></pre></div>
 <p><code>run.status.service</code> describes the Kubernetes service. <code>run.status.inference_v2</code>
 contains <code>model</code>, <code>baseUrl</code>, <code>inferenceUrl</code>, <code>modelMetadataUrl</code>, <code>modelReadinessUrl</code>,
 <code>readinessUrl</code> and <code>livenessUrl</code>. The model name is <code>served_name</code>, otherwise the
 Function name. Read metadata before constructing an inference tensor.</p>
 <p>Use the metadata datatype and a concrete shape consistent with its rank and static
-dimensions; send exactly the number of values implied by that shape. Go <code>0.26.0-r3</code>
-and Rust <code>0.26.0-r2</code> reject incompatible tensors with HTTP <code>400</code> or gRPC
+dimensions. Send exactly the number of values implied by that shape.
+The Go and Rust runtimes reject incompatible tensors with HTTP <code>400</code> or gRPC
 <code>INVALID_ARGUMENT</code>, while preserving positional input matching when names do not
 all match. Older images may behave differently; see the
-<a href="https://scc-digitalhub.github.io/docs/0.16/runtimes/tvm/#input-validation">input validation guide</a>
+<a href="https://scc-digitalhub.github.io/docs/0.17/runtimes/tvm/#input-validation">input validation guide</a>
 for image versions, numeric limits and gRPC encoding rules.</p>
 <p>The default service URL is internal to Kubernetes. Use <code>dhcli port-forward</code> to
 call REST from your computer; a browser cannot resolve a cluster-only hostname
-by itself. See the <a href="https://scc-digitalhub.github.io/docs/0.16/tutorials/tvm/test/">inference tutorial</a>.</p>
+by itself. See the <a href="https://scc-digitalhub.github.io/docs/0.17/tutorials/tvm/test/">inference tutorial</a>.</p>
 <div class="runtime-page-navigation">
 <p><a class="md-button" href="../run/">Run</a></p>
 <p><a class="md-button" href="../action/">Action</a></p>

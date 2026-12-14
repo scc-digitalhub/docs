@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -151,6 +151,12 @@
                 
               
               
+                
+              
+                
+                  <a href="https://scc-digitalhub.github.io/docs/0.16.1/sdk">0.16.1
+                    
+                  </a>
                 
               
                 
@@ -7605,6 +7611,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#build-once-and-serve-on-a-cpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build once and serve on a CPU
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-the-exact-build-and-compile-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose the exact Build and Compile results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#explicit-cpu-target" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7616,10 +7644,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tutorials" class="md-nav__link">
+  <a href="#compile-and-serve-on-jetson-orin" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tutorials
+        Compile and serve on Jetson Orin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compile-offline-and-serve-on-another-cuda-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compile offline and serve on another CUDA device
       
     </span>
   </a>
@@ -12103,6 +12142,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#build-once-and-serve-on-a-cpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build once and serve on a CPU
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-the-exact-build-and-compile-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose the exact Build and Compile results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#explicit-cpu-target" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -12114,10 +12175,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#tutorials" class="md-nav__link">
+  <a href="#compile-and-serve-on-jetson-orin" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Tutorials
+        Compile and serve on Jetson Orin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compile-offline-and-serve-on-another-cuda-device" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compile offline and serve on another CUDA device
       
     </span>
   </a>
@@ -12226,58 +12298,149 @@
 
 
 <h1 id="examples">Examples</h1>
+<h2 id="build-once-and-serve-on-a-cpu">Build once and serve on a CPU</h2>
+<p>Start with a file called <code>mobilenet.onnx</code> and a configured SDK connection.
+Use <a href="../overview/#prerequisites">the TVM package from the prerequisites</a>.
+Replace <code>my-amd64-profile</code> with a profile for an x86-64 CPU node in your project.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">project</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_or_create_project</span><span class="p">(</span><span class="s2">"my-project"</span><span class="p">)</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">log_onnx</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"mobilenet"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s2">"mobilenet.onnx"</span><span class="p">)</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">function</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">new_function</span><span class="p">(</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"mobilenet"</span><span class="p">,</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">kind</span><span class="o">=</span><span class="s2">"tvm"</span><span class="p">,</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">key</span><span class="p">,</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="nb">format</span><span class="o">=</span><span class="s2">"onnx"</span><span class="p">,</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">)</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">build</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">action</span><span class="o">=</span><span class="s2">"build"</span><span class="p">,</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">)</span>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">compile_run</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="n">action</span><span class="o">=</span><span class="s2">"compile"</span><span class="p">,</span>
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="n">target_architecture</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span>
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="n">optimization</span><span class="o">=</span><span class="p">{</span><span class="s2">"opt_level"</span><span class="p">:</span> <span class="mi">3</span><span class="p">},</span>
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">tuning</span><span class="o">=</span><span class="p">{</span><span class="s2">"tuning_mode"</span><span class="p">:</span> <span class="s2">"off"</span><span class="p">},</span>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="n">resources</span><span class="o">=</span><span class="p">{</span><span class="s2">"cpu"</span><span class="p">:</span> <span class="s2">"4"</span><span class="p">,</span> <span class="s2">"mem"</span><span class="p">:</span> <span class="s2">"8Gi"</span><span class="p">},</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">function</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">new_function</span><span class="p">(</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"mobilenet"</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">kind</span><span class="o">=</span><span class="s2">"tvm"</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="o">.</span><span class="n">key</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="nb">format</span><span class="o">=</span><span class="s2">"onnx"</span><span class="p">,</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">build</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"build"</span><span class="p">,</span> <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">compile_run</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="s2">"compile"</span><span class="p">,</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">target_architecture</span><span class="o">=</span><span class="s2">"amd64"</span><span class="p">,</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="n">resources</span><span class="o">=</span><span class="p">{</span><span class="s2">"cpu"</span><span class="p">:</span> <span class="s2">"4"</span><span class="p">,</span> <span class="s2">"mem"</span><span class="p">:</span> <span class="s2">"8Gi"</span><span class="p">},</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="p">)</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="n">serve</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="s2">"serve"</span><span class="p">,</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="n">profile</span><span class="o">=</span><span class="s2">"my-amd64-profile"</span><span class="p">,</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">target_architecture</span><span class="o">=</span><span class="s2">"amd64"</span><span class="p">,</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="n">resources</span><span class="o">=</span><span class="p">{</span><span class="s2">"cpu"</span><span class="p">:</span> <span class="s2">"4"</span><span class="p">,</span> <span class="s2">"mem"</span><span class="p">:</span> <span class="s2">"2Gi"</span><span class="p">},</span>
 </span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 </span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="p">)</span>
-</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
-</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="n">serve</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
-</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>    <span class="n">action</span><span class="o">=</span><span class="s2">"serve"</span><span class="p">,</span>
-</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>    <span class="n">served_name</span><span class="o">=</span><span class="s2">"mobilenet"</span><span class="p">,</span>
-</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    <span class="n">replicas</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>    <span class="n">resources</span><span class="o">=</span><span class="p">{</span><span class="s2">"cpu"</span><span class="p">:</span> <span class="s2">"4"</span><span class="p">,</span> <span class="s2">"mem"</span><span class="p">:</span> <span class="s2">"2Gi"</span><span class="p">},</span>
-</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>    <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="p">)</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="nb">print</span><span class="p">(</span><span class="n">serve</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">so_model_path</span><span class="p">)</span>
 </span></code></pre></div>
-<p>CORE updates the function's <code>ir_model</code> and <code>so_model</code> after successful runs. The next
-action uses those references unless you explicitly set <code>model_path</code>.
-TVM options belong to the Run; Task settings cover resources, profiles and volumes.</p>
-<h2 id="explicit-cpu-target">Explicit CPU target</h2>
-<p>Profile names come from CORE's <code>runtime-tvm.yaml</code>. Instead of selecting a profile,
-an advanced run can provide the target directly:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">compile_run</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="s2">"compile"</span><span class="p">,</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">target</span><span class="o">=</span><span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"llvm"</span><span class="p">,</span> <span class="s2">"mtriple"</span><span class="p">:</span> <span class="s2">"aarch64-linux-gnu"</span><span class="p">,</span> <span class="s2">"mcpu"</span><span class="p">:</span> <span class="s2">"cortex-a72"</span><span class="p">},</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">optimization</span><span class="o">=</span><span class="p">{</span><span class="s2">"cross_cc"</span><span class="p">:</span> <span class="s2">"aarch64-linux-gnu-g++"</span><span class="p">},</span>
+<p>Compile uses the IR that Build saved on the Function. Serve selects a
+compatible library for that IR and target. The last line prints the version
+chosen for this service.</p>
+<h2 id="choose-the-exact-build-and-compile-results">Choose the exact Build and Compile results</h2>
+<p>In a script that starts several Runs, you may need to deploy the result of a
+particular Run. Use these calls <strong>in place of</strong> the Compile and Serve calls above.
+Both helpers expect a <code>COMPLETED</code> Run.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">compile_run</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">compile_from</span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">build</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">target_architecture</span><span class="o">=</span><span class="s2">"amd64"</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">resources</span><span class="o">=</span><span class="p">{</span><span class="s2">"cpu"</span><span class="p">:</span> <span class="s2">"4"</span><span class="p">,</span> <span class="s2">"mem"</span><span class="p">:</span> <span class="s2">"8Gi"</span><span class="p">},</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">serve</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">serve_from</span><span class="p">(</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">compile_run</span><span class="p">,</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">profile</span><span class="o">=</span><span class="s2">"my-amd64-profile"</span><span class="p">,</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">resources</span><span class="o">=</span><span class="p">{</span><span class="s2">"cpu"</span><span class="p">:</span> <span class="s2">"4"</span><span class="p">,</span> <span class="s2">"mem"</span><span class="p">:</span> <span class="s2">"2Gi"</span><span class="p">},</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="p">)</span>
 </span></code></pre></div>
-<p>Set the optional <code>profile</code> to choose a platform node, independently of this target.
-The compiler must exist in the selected compile image. See the
-<a href="../tvm-compile/run/">compile reference</a> for tuning and toolchain options.</p>
-<h2 id="tutorials">Tutorials</h2>
-<p>Find additional examples in the <a href="https://github.com/scc-digitalhub/digitalhub-tutorials">tutorial repository</a> of the DSLab GitHub organization.</p>
+<table>
+<thead>
+<tr>
+<th>Helper</th>
+<th>Key read from the completed Run</th>
+<th>Field set on the new Run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>compile_from(build, ...)</code></td>
+<td><code>status.outputs.ir_module</code></td>
+<td><code>ir_model_path</code></td>
+</tr>
+<tr>
+<td><code>serve_from(compile_run, ...)</code></td>
+<td><code>status.outputs.compiled_so</code></td>
+<td><code>so_model_path</code></td>
+</tr>
+</tbody>
+</table>
+<p>To see the two keys in a notebook, run these lines after Compile finishes.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">build</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()[</span><span class="s2">"outputs"</span><span class="p">][</span><span class="s2">"ir_module"</span><span class="p">])</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">compile_run</span><span class="o">.</span><span class="n">status</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()[</span><span class="s2">"outputs"</span><span class="p">][</span><span class="s2">"compiled_so"</span><span class="p">])</span>
+</span></code></pre></div>
+<p>If you have only the versioned <code>store://</code> key, pass it directly to
+<code>function.run("compile", ir_model_path=...)</code> or
+<code>function.run("serve", so_model_path=...)</code>. An existing service keeps its
+selected version when you compile again.</p>
+<h2 id="explicit-cpu-target">Explicit CPU target</h2>
+<p>The <code>target</code> below describes an ARM64 CPU. The <code>profile</code> option controls
+where the compiler runs. Select a compiler image that provides the linker
+for the target.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">compile_run</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">run</span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="s2">"compile"</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">target</span><span class="o">=</span><span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"llvm"</span><span class="p">,</span> <span class="s2">"mtriple"</span><span class="p">:</span> <span class="s2">"aarch64-linux-gnu"</span><span class="p">,</span> <span class="s2">"mcpu"</span><span class="p">:</span> <span class="s2">"cortex-a72"</span><span class="p">},</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">optimization</span><span class="o">=</span><span class="p">{</span><span class="s2">"cross_cc"</span><span class="p">:</span> <span class="s2">"aarch64-linux-gnu-g++"</span><span class="p">},</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>See the <a href="../tvm-compile/run/">Compile reference</a> for tuning and toolchain options.</p>
+<h2 id="compile-and-serve-on-jetson-orin">Compile and serve on Jetson Orin</h2>
+<p>Start with the completed <code>build</code> from the CPU example. Replace <code>jetson-orin</code>
+with your GPU profile name. The <code>jetson_orin_cuda</code> target selects an ARM64
+host with an NVIDIA <code>sm_87</code> GPU. Request one GPU for the benchmark and one
+for the service. Run these steps in sequence.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">resources</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"cpu"</span><span class="p">:</span> <span class="s2">"2"</span><span class="p">,</span> <span class="s2">"mem"</span><span class="p">:</span> <span class="s2">"3072Mi"</span><span class="p">,</span> <span class="s2">"gpu"</span><span class="p">:</span> <span class="s2">"1"</span><span class="p">}</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">compiled</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">compile_from</span><span class="p">(</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">build</span><span class="p">,</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">profile</span><span class="o">=</span><span class="s2">"jetson-orin"</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">resources</span><span class="o">=</span><span class="n">resources</span><span class="p">,</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">target_architecture</span><span class="o">=</span><span class="s2">"jetson_orin_cuda"</span><span class="p">,</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">tag</span><span class="o">=</span><span class="s2">"orin"</span><span class="p">,</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="n">optimization</span><span class="o">=</span><span class="p">{</span><span class="s2">"benchmark_runs"</span><span class="p">:</span> <span class="mi">10</span><span class="p">},</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="p">)</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="n">service</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">serve_from</span><span class="p">(</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="n">compiled</span><span class="p">,</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="n">profile</span><span class="o">=</span><span class="s2">"jetson-orin"</span><span class="p">,</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    <span class="n">resources</span><span class="o">=</span><span class="n">resources</span><span class="p">,</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>    <span class="n">workers</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="p">)</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="nb">print</span><span class="p">(</span><span class="n">service</span><span class="o">.</span><span class="n">spec</span><span class="o">.</span><span class="n">so_model_path</span><span class="p">)</span>
+</span></code></pre></div>
+<p>See <a href="https://scc-digitalhub.github.io/docs/0.17/tutorials/tvm/deploy/#xinet-on-jetson-orin">XiNet on Jetson Orin</a>
+for the console and CLI steps, including automatic model selection.</p>
+<h2 id="compile-offline-and-serve-on-another-cuda-device">Compile offline and serve on another CUDA device</h2>
+<p>This example targets an NVIDIA A40 on AMD64. Use a compiler profile with a
+CUDA toolkit configured for <a href="https://scc-digitalhub.github.io/docs/0.17/runtimes/tvm/#compile-without-a-gpu">offline compilation</a>.
+Replace both profile names with the ones available on your cluster.
+Setting <code>benchmark_runs</code> to zero skips measurement on the compiler node.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">target</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"cuda"</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="s2">"arch"</span><span class="p">:</span> <span class="s2">"sm_86"</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="s2">"host"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"llvm"</span><span class="p">,</span> <span class="s2">"mtriple"</span><span class="p">:</span> <span class="s2">"x86_64-linux-gnu"</span><span class="p">},</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">}</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">compiled</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">compile_from</span><span class="p">(</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">build</span><span class="p">,</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="n">target</span><span class="o">=</span><span class="n">target</span><span class="p">,</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="n">profile</span><span class="o">=</span><span class="s2">"my-compiler-profile"</span><span class="p">,</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="n">optimization</span><span class="o">=</span><span class="p">{</span><span class="s2">"benchmark_runs"</span><span class="p">:</span> <span class="mi">0</span><span class="p">},</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="p">)</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="n">service</span> <span class="o">=</span> <span class="n">function</span><span class="o">.</span><span class="n">serve_from</span><span class="p">(</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    <span class="n">compiled</span><span class="p">,</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    <span class="n">profile</span><span class="o">=</span><span class="s2">"my-a40-profile"</span><span class="p">,</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>    <span class="n">resources</span><span class="o">=</span><span class="p">{</span><span class="s2">"gpu"</span><span class="p">:</span> <span class="s2">"1"</span><span class="p">},</span>
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    <span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Find more examples in the <a href="https://github.com/scc-digitalhub/digitalhub-tutorials">tutorial repository</a>.</p>
 <div class="runtime-page-navigation">
 <p><a class="md-button" href="../overview/">Overview</a></p>
 </div>

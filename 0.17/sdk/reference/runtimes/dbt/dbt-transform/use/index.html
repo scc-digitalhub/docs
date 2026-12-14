@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -151,6 +151,12 @@
                 
               
               
+                
+              
+                
+                  <a href="https://scc-digitalhub.github.io/docs/0.16.1/sdk">0.16.1
+                    
+                  </a>
                 
               
                 
@@ -12286,7 +12292,7 @@
 <a id="digitalhub_runtime_dbt.entities.run.transform.entity.RunDbtRun.output"></a>
     <div class="doc doc-contents first">
 
-        <p>Get run's output by name.</p>
+        <p>Get a run output by name.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -12309,7 +12315,7 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Key of the result.</p>
+                <p>Name of the output.</p>
               </div>
             </td>
             <td>
@@ -12325,7 +12331,7 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If True, return result as key.</p>
+                <p>If True, return the key of the output.</p>
               </div>
             </td>
             <td>
@@ -12341,7 +12347,7 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If True, return result as dictionary.</p>
+                <p>If True, return the output as a dictionary.</p>
               </div>
             </td>
             <td>
@@ -12363,11 +12369,12 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                  <code>Entity | <span title="dict">dict</span> | <span title="str">str</span> | None</code>
+                  <code><span title="digitalhub.entities._base.context.entity.ContextEntity">ContextEntity</span> | <span title="dict">dict</span> | <span title="str">str</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Result.</p>
+                <p>Output entity, its dictionary or its key; None if the run has no
+output with that name.</p>
               </div>
             </td>
           </tr>
@@ -12389,7 +12396,7 @@
 <a id="digitalhub_runtime_dbt.entities.run.transform.entity.RunDbtRun.outputs"></a>
     <div class="doc doc-contents first">
 
-        <p>Get run's outputs.</p>
+        <p>Get the run outputs, by name.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -12412,7 +12419,7 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If True, return results as keys.</p>
+                <p>If True, return the keys of the outputs.</p>
               </div>
             </td>
             <td>
@@ -12428,7 +12435,7 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If True, return results as dictionaries.</p>
+                <p>If True, return outputs as dictionaries.</p>
               </div>
             </td>
             <td>
@@ -12454,7 +12461,7 @@
             </td>
             <td>
               <div class="doc-md-description">
-                <p>List of output objects.</p>
+                <p>Output entities, their dictionaries or their keys.</p>
               </div>
             </td>
           </tr>
