@@ -5,9 +5,10 @@ render_macros: true
 # Create a TVM Function for Compilation
 
 The compile action uses the same `tvm` Function as the [build action](../tvm-build/create.md).
-Create it with the source model and normally leave `ir_model` empty for Build to fill.
-Compile reads that IR, or the IR selected by its Run's `ir_model_path`. Its compiled
-Model key belongs to the Compile Run, not the Function.
+Build saves the current IR on the Function. Leave `ir_model_path` empty to
+compile that IR. The Compile Run returns the versioned library key in
+`status.outputs.compiled_so`. CORE also adds the key and target to the
+Function's `status.compiled_models`.
 
 ```python
 import digitalhub as dh

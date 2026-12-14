@@ -62,29 +62,20 @@ Users can view the API endpoints for their deployed services in the 'services' t
 
 ## TVM Compiled Model Serving
 
-The [**TVM runtime**](../runtimes/tvm.md) compiles ONNX and TFLite models for Linux
-CPUs, with an optional [CUDA FP32 path](../runtimes/tvm.md#cuda-fp32-optional), and serves
-them through Open Inference v2 over REST and gRPC. Compile the same IR for the target,
-then use a matching Go/Rust runtime. CPU AMD64, ARM64 and ARM32 remain supported.
-CUDA needs separate images and NVIDIA device access. Performance depends
-on the model, target and tuning; measure it on the intended device.
+The [TVM runtime](../runtimes/tvm.md) serves ONNX and TFLite models over
+Open Inference v2. You can use a Linux CPU (AMD64, ARM64 or ARM32) or a
+compatible NVIDIA GPU with the CUDA images.
 
 ### Example runtime tasks
 
-**Compile once, serve on CPU**
+1. Upload a model and create a TVM Function. Run **Build** to convert the model.
+2. Run **Compile** once for each target, such as `amd64` or `jetson_orin_cuda`.
+3. Run **Serve** on a compatible node. Supply the target if the profile only
+   chooses a node, or select a specific compiled Model using `so_model_path`.
 
-A model is converted, compiled for a target architecture and deployed, without writing code or building images.
-
-Example:
-
-- Upload YOLOv8n as ONNX, create a `tvm` Function, run `build`, then `compile` with
-  `target_architecture: amd64`, and deploy it with `serve`.
-
-TVM options belong to each Run. Compile groups advanced settings under
-`optimization` and `tuning`; the Task retains common Kubernetes settings.
-`profile` selects scheduling/resources and is separate from the model target.
-
-From the Core Manage UI, users can create the three runs from the `build`, `compile` and `serve` tabs of the function. The [TVM tutorial](../../tutorials/tvm/intro/) shows the whole flow, including how to test the service from a local computer with the CLI.
+See the [YOLO tutorial](../../tutorials/tvm/intro/) for a CPU deployment or
+[XiNet on Jetson Orin](../../tutorials/tvm/deploy/#xinet-on-jetson-orin)
+for GPU settings and a sample inference request.
 
 ---
 

@@ -1,14 +1,14 @@
 # Build, compile and serve the model
 
-In this part we upload the model, create a TVM function and run its three actions. Wait for build and compile Runs to become **COMPLETED** before the next step.
-A serve Run remains **RUNNING** while the service is available.
+Follow steps 1–5 to serve YOLO on an AMD64 CPU. To try the GPU example directly,
+jump to [XiNet on Jetson Orin](#xinet-on-jetson-orin).
 
-With the CLI, each run reads its fields from a small YAML file; the commands expect the files in the current folder.
+In the console, open your Function and select the action. In **Task**, choose
+the execution profile and resources. In **Run**, set the options for this
+execution. With `dhcli`, save the YAML files in your current folder.
 
-In the console, the **Task** step contains common settings such as resources and the
-run profile. The **Run** step contains the options for that execution: conversion flags,
-compile target/optimization/tuning, or serve model/image/workers. TVM options are no
-longer task settings; values stored in old tasks are not inherited by new runs.
+Wait for Build and Compile to reach `COMPLETED` before starting the next step.
+Serve stays `RUNNING` while the service is available.
 
 ## 1. Upload the model
 
@@ -85,7 +85,9 @@ The runtime recognizes the format by itself: from the kind `onnx` of the Model, 
     dhcli log <run-id> -p tvm-test
     ```
 
-When the run is **COMPLETED**, the Model `yolo-function-ir`, of kind `tvm-ir`, contains the IR, and the function field `ir_model` points to it.
+When Build reaches `COMPLETED`, open **Status → outputs → ir_module**.
+This key points to `yolo-function-ir`. Build also saves it in `function.spec.ir_model`.
+If you see `ir_model` in a later Build preview, it is the previous result. Leave it alone.
 
 !!! note "Leave `target_opset` empty"
 
@@ -135,14 +137,18 @@ object and compiler options, as described in the [target guide](../../../runtime
 
 When the run is **COMPLETED**, the Model `yolo-function-amd64`, of kind `tvm-so`,
 contains `model.so` and `metadata.json`. Its versioned key is in that Run's
-`status.outputs.compiled_so`; copy it to pin this build in the Serve step. CORE also records it in `function.status.compiled_models`.
+`status.outputs.compiled_so`. CORE records it in `function.status.compiled_models`.
+To reuse this exact version later, copy the full `store://` key.
 If the compile node can execute the target, `metadata.json` contains its synthetic
 CPU benchmark. Otherwise `benchmark.skipped` explains why it was not run. These
 are compile-node measurements, not timings on an ARM device or over HTTP.
 
 ## 5. Serve
 
-Choose an AMD64 execution profile. If it supplies the `amd64` serving target, CORE selects the latest compatible compilation for the current YOLO IR. For a placement-only profile, also set `target_architecture: amd64`. To deploy an exact version, enter its `so_model_path`. The service exposes REST on port `8080` and gRPC on `9000`.
+Choose a profile for an AMD64 node. If the profile already specifies the
+`amd64` target, leave the two model selection fields empty. Otherwise set
+`target_architecture` to `amd64`. To use a particular Compile, paste its
+`status.outputs.compiled_so` key into `so_model_path`.
 
 === "Console"
 
@@ -156,7 +162,7 @@ Choose an AMD64 execution profile. If it supplies the `amd64` serving target, CO
 
 === "CLI"
 
-    Create `serve.yaml`:
+    Save the automatic selection settings in `serve.yaml`.
 
     ```yaml
     spec:
@@ -173,6 +179,8 @@ Choose an AMD64 execution profile. If it supplies the `amd64` serving target, CO
     ```
 
     Replace `my-amd64-profile` with the name configured on your cluster.
+
+In the console, open the Serve Run and check **Spec → so_model_path**. This is the compiled Model version. The `model` field in the preview identifies the source file.
 
 When the service is **RUNNING**, `dhcli services` shows it:
 
@@ -267,9 +275,117 @@ The ARM64 and ARM32 Models can run on compatible devices, as shown in [Test the 
 
 ## 7. Compile and serve on a CUDA GPU (optional)
 
-Reuse the IR from step 3. In the Compile Run, set the CUDA architecture of the
-destination GPU and the LLVM host triple of its node. For example, an AMD64 node
-with an NVIDIA A40 uses the following settings:
+Reuse the YOLO IR from step 3 or follow the independent XiNet example below.
+The execution profile chooses the machine. The target describes the CPU
+and GPU that will run the library. Look for **Target profile** in Compile
+and **Serving target** in Serve. Both fields use `target_architecture` in YAML.
+
+### XiNet on Jetson Orin
+
+The example uses an ONNX model called `xinet` and a TVM Function called
+`xinet-orin` in project `tvm-test`. [Upload the model](#1-upload-the-model)
+and [create the Function](#2-create-the-function) with those names. Choose
+your uploaded Model as `model`, set `format` to `onnx` and leave `ir_model` empty.
+
+We used the `raspberrypi5` profile for Build and `jetson-orin` for the GPU
+steps. Replace these **profile names** with the ones available on your
+cluster. Keep **`jetson_orin_cuda`** as the target for Orin. It selects an
+ARM64 host and NVIDIA `sm_87`. The memory requests below worked for XiNet.
+Larger models may need more memory.
+
+The YAML files show the settings for `dhcli run`. In the console, enter
+`profile` and `resources` in **Task** and the remaining fields in **Run**.
+We include the image tags so you can reproduce the configuration. Leave
+`image` blank to use the platform defaults.
+
+**1. Build on a CPU**
+
+Save as `build-xinet.yaml`. Any supported CPU node can perform this step.
+
+```yaml
+spec:
+  profile: raspberrypi5
+  resources:
+    cpu: "1"
+    mem: 3072Mi
+  image: ghcr.io/scc-digitalhub/tvm-toolkit:0.16.3-tvm0.26.0
+```
+
+```sh
+dhcli run tvm+build -p tvm-test -n xinet-orin -f build-xinet.yaml
+```
+
+Wait for `COMPLETED`. The Build Run's `status.outputs.ir_module` now
+identifies the IR that Compile will use.
+
+**2. Compile and measure on Orin**
+
+Save as `compile-orin.yaml`. Request one GPU so TVM can time ten inferences
+on the device. Leave tuning off for this first measurement.
+
+```yaml
+spec:
+  profile: jetson-orin
+  resources:
+    cpu: "2"
+    mem: 3072Mi
+    gpu: "1"
+  image: ghcr.io/scc-digitalhub/tvm-toolkit:0.16.3-tvm0.26.0-cuda13.2.1
+  target_architecture: jetson_orin_cuda
+  tag: orin
+  optimization:
+    benchmark_runs: 10
+    exec_mode: bytecode
+    opt_level: 3
+  tuning:
+    tuning_mode: "off"
+```
+
+```sh
+dhcli run tvm+compile -p tvm-test -n xinet-orin -f compile-orin.yaml
+```
+
+We supplied the Build output as `ir_model_path` in our first run. The example
+omits it to reuse the current IR automatically. To reproduce a particular
+Build, set `spec.ir_model_path` to that Build's full `status.outputs.ir_module` key.
+
+Wait for `COMPLETED`. Check the Compile logs for `cuda:0` and benchmark
+timings. Copy `status.outputs.compiled_so` if you want to compare it with
+the library selected in the next step.
+
+**3. Serve on Orin**
+
+Save as `serve-orin.yaml`. Start with one replica and one worker. Each worker
+loads a copy of the model into memory.
+
+```yaml
+spec:
+  profile: jetson-orin
+  resources:
+    cpu: "2"
+    mem: 3072Mi
+    gpu: "1"
+  image: ghcr.io/scc-digitalhub/tvm-runtime-go-cuda:0.16.3-tvm0.26.0-cuda13.2.1
+  target_architecture: jetson_orin_cuda
+  served_name: xinet-orin
+  service_type: ClusterIP
+  replicas: 1
+  workers: 1
+```
+
+```sh
+dhcli run tvm+serve -p tvm-test -n xinet-orin -f serve-orin.yaml
+```
+
+When Serve reaches `RUNNING`, open **Run → Spec → so_model_path**.
+For a first deployment it should match the Compile output you just copied.
+To serve a specific version, add that key as `spec.so_model_path`.
+[Check the service and send a request](test.md#check-xinet-on-jetson-orin).
+
+### Other NVIDIA GPUs
+
+Choose the GPU architecture and the host CPU for your device. For example,
+an NVIDIA A40 on an AMD64 host uses the following Compile settings.
 
 ```yaml
 spec:
@@ -280,14 +396,13 @@ spec:
   optimization: {benchmark_runs: 0}
 ```
 
-With zero benchmark runs and tuning off, compilation can run on a CPU node.
-For Jetson Orin, use the existing `target_architecture: jetson_orin_cuda`
-preset in place of the explicit target. It selects `sm_87` and an ARM64 host.
+To compile offline, use a CPU node with the
+[CUDA toolkit and offline configuration](../../../runtimes/tvm/#compile-without-a-gpu).
+With the benchmark disabled and tuning off, Compile generates the library
+without measuring it on a GPU.
 
-Select the GPU execution profile and request its GPU resource. If the profile supplies a matching serving target, CORE selects the compiled YOLO automatically. With a placement-only profile, set `target_architecture` to the matching preset. Orin has a bundled preset. For A40 on AMD64, the deployment can configure a preset with the `sm_86` target above.
-
-To pin an exact CUDA compilation, set `so_model_path` to its `status.outputs.compiled_so` or call `function.serve_from(compile_run, profile=...)`. CORE selects the CUDA serving image from the chosen Model.
-Check inference output against the original ONNX model on the serving device.
-
-See the [CUDA guide](../../../runtimes/tvm/#cuda-fp32-optional) for GPU
-measurements, image overrides and driver requirements.
+For Serve, select a compatible GPU profile and request one GPU. If your
+installation has a matching target preset, use it for automatic selection.
+Otherwise set `so_model_path` to this Compile Run's `status.outputs.compiled_so`.
+See the [CUDA guide](../../../runtimes/tvm/#cuda-fp32-optional) for driver
+requirements and tuning on a device.
