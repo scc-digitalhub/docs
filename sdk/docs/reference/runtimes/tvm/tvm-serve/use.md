@@ -8,7 +8,8 @@ Refresh the Run and inspect its status until the service is ready.
 
 ```python
 run.refresh()
-run.status
+print(run.spec.so_model_path)
+print(run.status)
 ```
 
 `run.status.service` describes the Kubernetes service. `run.status.inference_v2`
@@ -17,8 +18,8 @@ contains `model`, `baseUrl`, `inferenceUrl`, `modelMetadataUrl`, `modelReadiness
 Function name. Read metadata before constructing an inference tensor.
 
 Use the metadata datatype and a concrete shape consistent with its rank and static
-dimensions; send exactly the number of values implied by that shape. Go `0.26.0-r3`
-and Rust `0.26.0-r2` reject incompatible tensors with HTTP `400` or gRPC
+dimensions. Send exactly the number of values implied by that shape.
+The Go and Rust runtimes reject incompatible tensors with HTTP `400` or gRPC
 `INVALID_ARGUMENT`, while preserving positional input matching when names do not
 all match. Older images may behave differently; see the
 [input validation guide](https://scc-digitalhub.github.io/docs/0.16.1/runtimes/tvm/#input-validation)

@@ -4,7 +4,10 @@ render_macros: true
 
 # Serve a TVM Model
 
-With a target-aware profile, call `function.run("serve", profile="my-profile")`. For a placement-only profile, also set a concrete `target_architecture`. To pin a particular version, pass `so_model_path`.
+Choose a `profile` for the machine that will run your model. If the profile
+includes a TVM target, `function.run("serve", profile="my-profile")` is enough.
+Otherwise, also set `target_architecture` to the preset used for Compile.
+To deploy a particular compilation, pass its key in `so_model_path`.
 
 ## Parameters
 
@@ -32,19 +35,17 @@ settings, for example:
 task = function.new_task(action="serve", resources={"cpu": "2", "mem": "2Gi"})
 ```
 
-The Run keeps its selected version as `so_model_path`. Older Models can be selected explicitly by key.
-`profile` must select a node compatible with the Model's architecture and CPU.
-For a CUDA artifact, CORE selects the configured CUDA runtime image. Provide the
-existing `resources={"gpu": "1"}`/GPU profile settings. The backend comes from Model
-metadata; there is no new device option and no CPU fallback. See the
-[CUDA guide](https://scc-digitalhub.github.io/docs/0.16.1/runtimes/tvm/#serve-on-a-gpu-node).
+Once Serve starts, check `run.spec.so_model_path` on the refreshed Run.
+The `model` field in the preview identifies the source file.
 
-These parameters configure the service; inference tensors are sent directly to its
-REST or gRPC endpoint. Request validation is implemented by the Go/Rust serving
-image and does not require new SDK parameters. Go `0.26.0-r3` and Rust `0.26.0-r2`
-include these checks. Set `image` to the desired version if the platform default
-still uses an older runtime. See the
-[input validation guide](https://scc-digitalhub.github.io/docs/0.16.1/runtimes/tvm/#input-validation).
+For a CUDA library, choose a compatible GPU profile and request a GPU with
+`resources={"gpu": "1"}` if the profile does not already provide one.
+CORE selects the CUDA serving image from the compiled Model.
+See the [CUDA guide](https://scc-digitalhub.github.io/docs/0.16.1/runtimes/tvm/#serve-on-a-gpu-node).
+
+Send prediction inputs to the running service's REST or gRPC endpoint.
+See [input validation](https://scc-digitalhub.github.io/docs/0.16.1/runtimes/tvm/#input-validation)
+for supported tensor types and shapes.
 
 ## Example
 
