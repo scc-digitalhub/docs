@@ -14,11 +14,15 @@ nav:
   - "quickstart.md"
   - "installation.md"
   #- "core.md"
+  - "concepts.md"
   - "entities.md"
+  - "faq.md"
   - Tasks:
       - Common Tasks:
           - "tasks/projects.md"
           - "tasks/functions.md"
+          - "tasks/run-execution.md"
+          - "tasks/observability.md"
           - "tasks/services.md"
           - "tasks/workflows.md"
           - "tasks/triggers.md"
@@ -31,6 +35,7 @@ nav:
           - "tasks/mcp.md"
           #   - "tasks/git.md"
       - Data-related Tasks:
+          - "data-tasks/storing-data.md"
           - "data-tasks/data.md"
           - "data-tasks/files.md"
       - ML-related Tasks:
