@@ -51,11 +51,11 @@
       
     
     
-      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
-    
       <link rel="stylesheet" href="../../../../../stylesheets/cards.css">
     
       <link rel="stylesheet" href="../../../../../stylesheets/tables.css">
+    
+      <link rel="stylesheet" href="../../../../../stylesheets/sdk-reference.css">
     
       <link rel="stylesheet" href="../../../../../../../stylesheets/portal_selection.css">
     
@@ -152,12 +152,6 @@
               
               
                 
-                  <a href="https://scc-digitalhub.github.io/docs/0.17/sdk">0.17
-                    
-                  </a>
-                
-              
-                
               
                 
                   <a href="https://scc-digitalhub.github.io/docs/0.16/sdk">0.16
@@ -175,6 +169,12 @@
               
                 
                   <a href="https://scc-digitalhub.github.io/docs/0.14/sdk">0.14
+                    
+                  </a>
+                
+              
+                
+                  <a href="https://scc-digitalhub.github.io/docs/0.13/sdk">0.13
                     
                   </a>
                 
@@ -12395,352 +12395,158 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Function documentation</label><label for="__tabbed_1_2">Example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>Log a dataitem table to the project.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>project</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project name.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>name</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity name.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>source</code>
-            </td>
-            <td>
-                  <code><span title="digitalhub.utils.types.SourcesOrListOfSources">SourcesOrListOfSources</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Dataitem location on local path. Alternative to data or sql.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>data</code>
-            </td>
-            <td>
-                  <code><span title="digitalhub.utils.types.Dataframe">Dataframe</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Dataframe to log. Alternative to source or sql.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>sql</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>SQL query to log. Alternative to source or data.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>drop_existing</code>
-            </td>
-            <td>
-                  <code><span title="bool">bool</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Whether to drop existing entity with the same name.</p>
-              </div>
-            </td>
-            <td>
-                  <code>False</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>path</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Destination path. If omitted, it is generated: with <code>sql</code>, it is a
-table named after the entity in the project schema. A table in the
-project schema can be given as <code>sql://&lt;table&gt;</code>, the only form
-accepted with <code>sql</code>.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>description</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Human-readable entity description.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>labels</code>
-            </td>
-            <td>
-                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity labels.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>file_format</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Extension of the file source (parquet, csv, json, xlsx, txt).</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>read_df_params</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Parameters to pass to the dataframe reader.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>engine</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span> | None</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Dataframe engine (pandas, polars, etc.). If omitted, the default
-available reader is used.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>version</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity version.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>schema</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Table schema. If omitted, it is inferred from the data.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>**kwargs</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Additional dataitem specification parameters.</p>
-              </div>
-            </td>
-            <td>
-                  <code>{}</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="digitalhub.entities.dataitem.table.entity.DataitemTable">DataitemTable</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Created table dataitem entity with uploaded files.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc-no-examples digitalhub.entities.log_table -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.log_table"></a></p>
+<p>Log a dataitem table to the project.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project</code></td>
+<td><code>str</code></td>
+<td>Project name.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>str</code></td>
+<td>Entity name.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td><code>SourcesOrListOfSources</code></td>
+<td>Dataitem location on local path. Alternative to data or sql.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>Dataframe</code></td>
+<td>Dataframe to log. Alternative to source or sql.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>sql</code></td>
+<td><code>str</code></td>
+<td>SQL query to log. Alternative to source or data.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>drop_existing</code></td>
+<td><code>bool</code></td>
+<td>Whether to drop existing entity with the same name.</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td><code>str</code></td>
+<td>Destination path. If omitted, it is generated.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>str</code></td>
+<td>Human-readable entity description.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>labels</code></td>
+<td><code>list[str]</code></td>
+<td>Entity labels.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>file_format</code></td>
+<td><code>str</code></td>
+<td>Extension of the file source (parquet, csv, json, xlsx, txt).</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>read_df_params</code></td>
+<td><code>dict</code></td>
+<td>Parameters to pass to the dataframe reader.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>engine</code></td>
+<td><code>str | None</code></td>
+<td>Dataframe engine (pandas, polars, etc.). If omitted, the default available reader is used.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td><code>str</code></td>
+<td>Entity version.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>schema</code></td>
+<td><code>dict</code></td>
+<td>Table schema. If omitted, it is inferred from the data.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>**kwargs</code></td>
+<td><code>dict</code></td>
+<td>Additional dataitem specification parameters.</td>
+<td><code>{}</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DataitemTable</code></td>
+<td>Created table dataitem entity with uploaded files.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc-no-examples digitalhub.entities.log_table -->
+</div>
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-
-
-<p><span class="doc-section-title">Examples:</span></p>
-    <p>Create a table from a local file or dataframe:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.log_table--__span-0-1"><a id="digitalhub.entities.log_table--__codelineno-0-1" name="digitalhub.entities.log_table--__codelineno-0-1" href="#digitalhub.entities.log_table--__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="digitalhub.entities.log_table--__span-0-2"><a id="digitalhub.entities.log_table--__codelineno-0-2" name="digitalhub.entities.log_table--__codelineno-0-2" href="#digitalhub.entities.log_table--__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-</span><span id="digitalhub.entities.log_table--__span-0-3"><a id="digitalhub.entities.log_table--__codelineno-0-3" name="digitalhub.entities.log_table--__codelineno-0-3" href="#digitalhub.entities.log_table--__codelineno-0-3"></a>
-</span><span id="digitalhub.entities.log_table--__span-0-4"><a id="digitalhub.entities.log_table--__codelineno-0-4" name="digitalhub.entities.log_table--__codelineno-0-4" href="#digitalhub.entities.log_table--__codelineno-0-4"></a><span class="n">table_from_source</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">log_table</span><span class="p">(</span>
-</span><span id="digitalhub.entities.log_table--__span-0-5"><a id="digitalhub.entities.log_table--__codelineno-0-5" name="digitalhub.entities.log_table--__codelineno-0-5" href="#digitalhub.entities.log_table--__codelineno-0-5"></a>    <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.log_table--__span-0-6"><a id="digitalhub.entities.log_table--__codelineno-0-6" name="digitalhub.entities.log_table--__codelineno-0-6" href="#digitalhub.entities.log_table--__codelineno-0-6"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"sales-from-file"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.log_table--__span-0-7"><a id="digitalhub.entities.log_table--__codelineno-0-7" name="digitalhub.entities.log_table--__codelineno-0-7" href="#digitalhub.entities.log_table--__codelineno-0-7"></a>    <span class="n">source</span><span class="o">=</span><span class="s2">"./data/sales.csv"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.log_table--__span-0-8"><a id="digitalhub.entities.log_table--__codelineno-0-8" name="digitalhub.entities.log_table--__codelineno-0-8" href="#digitalhub.entities.log_table--__codelineno-0-8"></a>    <span class="n">file_format</span><span class="o">=</span><span class="s2">"csv"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.log_table--__span-0-9"><a id="digitalhub.entities.log_table--__codelineno-0-9" name="digitalhub.entities.log_table--__codelineno-0-9" href="#digitalhub.entities.log_table--__codelineno-0-9"></a><span class="p">)</span>
-</span><span id="digitalhub.entities.log_table--__span-0-10"><a id="digitalhub.entities.log_table--__codelineno-0-10" name="digitalhub.entities.log_table--__codelineno-0-10" href="#digitalhub.entities.log_table--__codelineno-0-10"></a>
-</span><span id="digitalhub.entities.log_table--__span-0-11"><a id="digitalhub.entities.log_table--__codelineno-0-11" name="digitalhub.entities.log_table--__codelineno-0-11" href="#digitalhub.entities.log_table--__codelineno-0-11"></a><span class="n">table_from_data</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">log_table</span><span class="p">(</span>
-</span><span id="digitalhub.entities.log_table--__span-0-12"><a id="digitalhub.entities.log_table--__codelineno-0-12" name="digitalhub.entities.log_table--__codelineno-0-12" href="#digitalhub.entities.log_table--__codelineno-0-12"></a>    <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.log_table--__span-0-13"><a id="digitalhub.entities.log_table--__codelineno-0-13" name="digitalhub.entities.log_table--__codelineno-0-13" href="#digitalhub.entities.log_table--__codelineno-0-13"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"sales-from-dataframe"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.log_table--__span-0-14"><a id="digitalhub.entities.log_table--__codelineno-0-14" name="digitalhub.entities.log_table--__codelineno-0-14" href="#digitalhub.entities.log_table--__codelineno-0-14"></a>    <span class="n">data</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-</span><span id="digitalhub.entities.log_table--__span-0-15"><a id="digitalhub.entities.log_table--__codelineno-0-15" name="digitalhub.entities.log_table--__codelineno-0-15" href="#digitalhub.entities.log_table--__codelineno-0-15"></a>        <span class="p">{</span>
-</span><span id="digitalhub.entities.log_table--__span-0-16"><a id="digitalhub.entities.log_table--__codelineno-0-16" name="digitalhub.entities.log_table--__codelineno-0-16" href="#digitalhub.entities.log_table--__codelineno-0-16"></a>            <span class="s2">"customer_id"</span><span class="p">:</span> <span class="p">[</span><span class="mi">101</span><span class="p">,</span> <span class="mi">102</span><span class="p">],</span>
-</span><span id="digitalhub.entities.log_table--__span-0-17"><a id="digitalhub.entities.log_table--__codelineno-0-17" name="digitalhub.entities.log_table--__codelineno-0-17" href="#digitalhub.entities.log_table--__codelineno-0-17"></a>            <span class="s2">"amount"</span><span class="p">:</span> <span class="p">[</span><span class="mf">12.50</span><span class="p">,</span> <span class="mf">8.75</span><span class="p">],</span>
-</span><span id="digitalhub.entities.log_table--__span-0-18"><a id="digitalhub.entities.log_table--__codelineno-0-18" name="digitalhub.entities.log_table--__codelineno-0-18" href="#digitalhub.entities.log_table--__codelineno-0-18"></a>        <span class="p">}</span>
-</span><span id="digitalhub.entities.log_table--__span-0-19"><a id="digitalhub.entities.log_table--__codelineno-0-19" name="digitalhub.entities.log_table--__codelineno-0-19" href="#digitalhub.entities.log_table--__codelineno-0-19"></a>    <span class="p">),</span>
-</span><span id="digitalhub.entities.log_table--__span-0-20"><a id="digitalhub.entities.log_table--__codelineno-0-20" name="digitalhub.entities.log_table--__codelineno-0-20" href="#digitalhub.entities.log_table--__codelineno-0-20"></a><span class="p">)</span>
+<p><!-- BEGIN GENERATED: sdk-examples digitalhub.entities.log_table -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><strong>Examples:</strong></p>
+<p>Create a table from a local file or dataframe:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">table_from_source</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">log_table</span><span class="p">(</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"sales-from-file"</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">source</span><span class="o">=</span><span class="s2">"./data/sales.csv"</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">file_format</span><span class="o">=</span><span class="s2">"csv"</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">table_from_data</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">log_table</span><span class="p">(</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"sales-from-dataframe"</span><span class="p">,</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">data</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        <span class="p">{</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>            <span class="s2">"customer_id"</span><span class="p">:</span> <span class="p">[</span><span class="mi">101</span><span class="p">,</span> <span class="mi">102</span><span class="p">],</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>            <span class="s2">"amount"</span><span class="p">:</span> <span class="p">[</span><span class="mf">12.50</span><span class="p">,</span> <span class="mf">8.75</span><span class="p">],</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        <span class="p">}</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="p">),</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="p">)</span>
 </span></code></pre></div>
-<p>Write a dataframe as the table <code>sales</code> of the project schema in the
-database:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.log_table--__span-1-1"><a id="digitalhub.entities.log_table--__codelineno-1-1" name="digitalhub.entities.log_table--__codelineno-1-1" href="#digitalhub.entities.log_table--__codelineno-1-1"></a><span class="n">table_in_database</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">log_table</span><span class="p">(</span>
-</span><span id="digitalhub.entities.log_table--__span-1-2"><a id="digitalhub.entities.log_table--__codelineno-1-2" name="digitalhub.entities.log_table--__codelineno-1-2" href="#digitalhub.entities.log_table--__codelineno-1-2"></a>    <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.log_table--__span-1-3"><a id="digitalhub.entities.log_table--__codelineno-1-3" name="digitalhub.entities.log_table--__codelineno-1-3" href="#digitalhub.entities.log_table--__codelineno-1-3"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"sales"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.log_table--__span-1-4"><a id="digitalhub.entities.log_table--__codelineno-1-4" name="digitalhub.entities.log_table--__codelineno-1-4" href="#digitalhub.entities.log_table--__codelineno-1-4"></a>    <span class="n">data</span><span class="o">=</span><span class="n">df</span><span class="p">,</span>
-</span><span id="digitalhub.entities.log_table--__span-1-5"><a id="digitalhub.entities.log_table--__codelineno-1-5" name="digitalhub.entities.log_table--__codelineno-1-5" href="#digitalhub.entities.log_table--__codelineno-1-5"></a>    <span class="n">path</span><span class="o">=</span><span class="s2">"sql://sales"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.log_table--__span-1-6"><a id="digitalhub.entities.log_table--__codelineno-1-6" name="digitalhub.entities.log_table--__codelineno-1-6" href="#digitalhub.entities.log_table--__codelineno-1-6"></a><span class="p">)</span>
-</span></code></pre></div>
-
-
-    </div>
-
-</div></div>
+<!-- END GENERATED: sdk-examples digitalhub.entities.log_table -->
+</div>
 </div>
 </div>
 </details>
@@ -12750,270 +12556,127 @@ database:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Function documentation</label><label for="__tabbed_2_2">Example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>Register a table dataitem entity for an existing source.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>project</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project name.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>source</code>
-            </td>
-            <td>
-                  <code><span title="digitalhub.utils.types.SourcesOrListOfSources">SourcesOrListOfSources</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Path or URI of the existing table dataitem. A table in the project
-schema can be given as <code>sql://&lt;table&gt;</code>.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>name</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity name. If omitted, it is inferred from <code>source</code>.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>uuid</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity identifier.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>version</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity version.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>description</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Human-readable entity description.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>labels</code>
-            </td>
-            <td>
-                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity labels.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>embedded</code>
-            </td>
-            <td>
-                  <code><span title="bool">bool</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Whether to embed the entity specification in the project specification.</p>
-              </div>
-            </td>
-            <td>
-                  <code>False</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>extensions</code>
-            </td>
-            <td>
-                  <code><span title="list">list</span>[<span title="dict">dict</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Extensions that Core creates with the entity, as <code>{name, kind, **spec}</code>:
-the name is optional and every other field goes in the spec.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>schema</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Table schema.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>**kwargs</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Additional dataitem specification parameters.</p>
-              </div>
-            </td>
-            <td>
-                  <code>{}</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="digitalhub.entities.dataitem.table.entity.DataitemTable">DataitemTable</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Registered table dataitem entity.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc-no-examples digitalhub.entities.register_table -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.register_table"></a></p>
+<p>Register a table dataitem entity for an existing source.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project</code></td>
+<td><code>str</code></td>
+<td>Project name.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td><code>SourcesOrListOfSources</code></td>
+<td>Path or URI of the existing table dataitem.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>str</code></td>
+<td>Entity name. If omitted, it is inferred from <code>source</code>.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>uuid</code></td>
+<td><code>str</code></td>
+<td>Entity identifier.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td><code>str</code></td>
+<td>Entity version.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>str</code></td>
+<td>Human-readable entity description.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>labels</code></td>
+<td><code>list[str]</code></td>
+<td>Entity labels.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>embedded</code></td>
+<td><code>bool</code></td>
+<td>Whether to embed the entity specification in the project specification.</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>extensions</code></td>
+<td><code>list[dict]</code></td>
+<td>Entity extensions.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>schema</code></td>
+<td><code>dict</code></td>
+<td>Table schema.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>**kwargs</code></td>
+<td><code>dict</code></td>
+<td>Additional dataitem specification parameters.</td>
+<td><code>{}</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DataitemTable</code></td>
+<td>Registered table dataitem entity.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc-no-examples digitalhub.entities.register_table -->
+</div>
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-
-
-<p><span class="doc-section-title">Examples:</span></p>
-    <p>Register a table that already exists in remote storage:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.register_table--__span-0-1"><a id="digitalhub.entities.register_table--__codelineno-0-1" name="digitalhub.entities.register_table--__codelineno-0-1" href="#digitalhub.entities.register_table--__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="digitalhub.entities.register_table--__span-0-2"><a id="digitalhub.entities.register_table--__codelineno-0-2" name="digitalhub.entities.register_table--__codelineno-0-2" href="#digitalhub.entities.register_table--__codelineno-0-2"></a>
-</span><span id="digitalhub.entities.register_table--__span-0-3"><a id="digitalhub.entities.register_table--__codelineno-0-3" name="digitalhub.entities.register_table--__codelineno-0-3" href="#digitalhub.entities.register_table--__codelineno-0-3"></a><span class="n">dataitem</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">register_table</span><span class="p">(</span>
-</span><span id="digitalhub.entities.register_table--__span-0-4"><a id="digitalhub.entities.register_table--__codelineno-0-4" name="digitalhub.entities.register_table--__codelineno-0-4" href="#digitalhub.entities.register_table--__codelineno-0-4"></a>    <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.register_table--__span-0-5"><a id="digitalhub.entities.register_table--__codelineno-0-5" name="digitalhub.entities.register_table--__codelineno-0-5" href="#digitalhub.entities.register_table--__codelineno-0-5"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"registered-sales"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.register_table--__span-0-6"><a id="digitalhub.entities.register_table--__codelineno-0-6" name="digitalhub.entities.register_table--__codelineno-0-6" href="#digitalhub.entities.register_table--__codelineno-0-6"></a>    <span class="n">source</span><span class="o">=</span><span class="s2">"s3://my-bucket/data/sales.parquet"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.register_table--__span-0-7"><a id="digitalhub.entities.register_table--__codelineno-0-7" name="digitalhub.entities.register_table--__codelineno-0-7" href="#digitalhub.entities.register_table--__codelineno-0-7"></a>    <span class="n">schema</span><span class="o">=</span><span class="p">{</span>
-</span><span id="digitalhub.entities.register_table--__span-0-8"><a id="digitalhub.entities.register_table--__codelineno-0-8" name="digitalhub.entities.register_table--__codelineno-0-8" href="#digitalhub.entities.register_table--__codelineno-0-8"></a>        <span class="s2">"fields"</span><span class="p">:</span> <span class="p">[</span>
-</span><span id="digitalhub.entities.register_table--__span-0-9"><a id="digitalhub.entities.register_table--__codelineno-0-9" name="digitalhub.entities.register_table--__codelineno-0-9" href="#digitalhub.entities.register_table--__codelineno-0-9"></a>            <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"customer_id"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"integer"</span><span class="p">},</span>
-</span><span id="digitalhub.entities.register_table--__span-0-10"><a id="digitalhub.entities.register_table--__codelineno-0-10" name="digitalhub.entities.register_table--__codelineno-0-10" href="#digitalhub.entities.register_table--__codelineno-0-10"></a>            <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"amount"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"float"</span><span class="p">},</span>
-</span><span id="digitalhub.entities.register_table--__span-0-11"><a id="digitalhub.entities.register_table--__codelineno-0-11" name="digitalhub.entities.register_table--__codelineno-0-11" href="#digitalhub.entities.register_table--__codelineno-0-11"></a>        <span class="p">]</span>
-</span><span id="digitalhub.entities.register_table--__span-0-12"><a id="digitalhub.entities.register_table--__codelineno-0-12" name="digitalhub.entities.register_table--__codelineno-0-12" href="#digitalhub.entities.register_table--__codelineno-0-12"></a>    <span class="p">},</span>
-</span><span id="digitalhub.entities.register_table--__span-0-13"><a id="digitalhub.entities.register_table--__codelineno-0-13" name="digitalhub.entities.register_table--__codelineno-0-13" href="#digitalhub.entities.register_table--__codelineno-0-13"></a><span class="p">)</span>
+<p><!-- BEGIN GENERATED: sdk-examples digitalhub.entities.register_table -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><strong>Examples:</strong></p>
+<p>Register a table that already exists in remote storage:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">dataitem</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">register_table</span><span class="p">(</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"registered-sales"</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">source</span><span class="o">=</span><span class="s2">"s3://my-bucket/data/sales.parquet"</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">schema</span><span class="o">=</span><span class="p">{</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>        <span class="s2">"fields"</span><span class="p">:</span> <span class="p">[</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>            <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"customer_id"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"integer"</span><span class="p">},</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>            <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"amount"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"float"</span><span class="p">},</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        <span class="p">]</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="p">},</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="p">)</span>
 </span></code></pre></div>
-
-
-    </div>
-
-</div></div>
+<!-- END GENERATED: sdk-examples digitalhub.entities.register_table -->
+</div>
 </div>
 </div>
 </details>
@@ -13023,246 +12686,115 @@ the name is optional and every other field goes in the spec.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Function documentation</label><label for="__tabbed_3_2">Creation example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>Create a new dataitem entity in the backend.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>project</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project name.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>name</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity name.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>kind</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity kind.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>uuid</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity identifier.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>version</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity version.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>description</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Human-readable entity description.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>labels</code>
-            </td>
-            <td>
-                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity labels.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>embedded</code>
-            </td>
-            <td>
-                  <code><span title="bool">bool</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Whether to embed the entity specification in the project specification.</p>
-              </div>
-            </td>
-            <td>
-                  <code>False</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>path</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity path on the local file system or remote storage. It is also the
-destination path for uploads.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>extensions</code>
-            </td>
-            <td>
-                  <code><span title="list">list</span>[<span title="dict">dict</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Extensions that Core creates with the entity, as <code>{name, kind, **spec}</code>:
-the name is optional and every other field goes in the spec.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>**kwargs</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Additional entity specification parameters.</p>
-              </div>
-            </td>
-            <td>
-                  <code>{}</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="digitalhub.entities.dataitem._base.entity.Dataitem">Dataitem</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Created dataitem entity.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc digitalhub.entities.new_dataitem -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.new_dataitem"></a></p>
+<p>Create a new dataitem entity in the backend.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project</code></td>
+<td><code>str</code></td>
+<td>Project name.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>str</code></td>
+<td>Entity name.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>str</code></td>
+<td>Entity kind.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>uuid</code></td>
+<td><code>str</code></td>
+<td>Entity identifier.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td><code>str</code></td>
+<td>Entity version.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>str</code></td>
+<td>Human-readable entity description.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>labels</code></td>
+<td><code>list[str]</code></td>
+<td>Entity labels.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>embedded</code></td>
+<td><code>bool</code></td>
+<td>Whether to embed the entity specification in the project specification.</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td><code>str</code></td>
+<td>Entity path on the local file system or remote storage. It is also the destination path for uploads.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>extensions</code></td>
+<td><code>list[dict]</code></td>
+<td>Entity extensions.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>**kwargs</code></td>
+<td><code>dict</code></td>
+<td>Additional entity specification parameters.</td>
+<td><code>{}</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Dataitem</code></td>
+<td>Created dataitem entity.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc digitalhub.entities.new_dataitem -->
+</div>
 <div class="tabbed-block">
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">dataitem</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">new_dataitem</span><span class="p">(</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">,</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"sales"</span><span class="p">,</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">kind</span><span class="o">=</span><span class="s2">"table"</span><span class="p">,</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">path</span><span class="o">=</span><span class="s2">"s3://my-bucket/data/sales.parquet"</span><span class="p">,</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">dataitem</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">new_dataitem</span><span class="p">(</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">,</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">name</span><span class="o">=</span><span class="s2">"sales"</span><span class="p">,</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">kind</span><span class="o">=</span><span class="s2">"table"</span><span class="p">,</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">path</span><span class="o">=</span><span class="s2">"s3://my-bucket/data/sales.parquet"</span><span class="p">,</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">)</span>
 </span></code></pre></div>
 </div>
 </div>
@@ -13272,266 +12804,139 @@ the name is optional and every other field goes in the spec.</p>
 <p>The <code>table</code> kind adds dataframe operations to the <a href="../../use/">common Dataitem methods</a>.</p>
 <details class="example">
 <summary>as_df</summary>
-
-
-<div class="doc doc-object doc-function">
-
-
-
-<a id="digitalhub.entities.dataitem.table.entity.DataitemTable.as_df"></a>
-    <div class="doc doc-contents first">
-
-        <p>Read dataitem file (csv or parquet) as a DataFrame from spec.path.
+<p><!-- BEGIN GENERATED: sdk-member digitalhub.entities.dataitem.table.entity.DataitemTable.as_df -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<h6 class="sdk-toc-entry" id="digitalhub.entities.dataitem.table.entity.DataitemTable.as_df">as_df</h6>
+<p>Read dataitem file (csv or parquet) as a DataFrame from spec.path.
 It's possible to pass additional arguments to the this function. These
 keyword arguments will be passed to the DataFrame reader function such as
 pandas's read_csv or read_parquet.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>file_format</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Format of the file to read. By default, it will be inferred from
-the extension of the file.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>engine</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span> | None</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Dataframe framework. If omitted, the default available reader is used.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>**kwargs</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Keyword arguments passed to the read_df function.</p>
-              </div>
-            </td>
-            <td>
-                  <code>{}</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="typing.Any">Any</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>DataFrame.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></details>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file_format</code></td>
+<td><code>str</code></td>
+<td>Format of the file to read. By default, it will be inferred from the extension of the file.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>engine</code></td>
+<td><code>str | None</code></td>
+<td>Dataframe framework. If omitted, the default available reader is used.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>**kwargs</code></td>
+<td><code>dict</code></td>
+<td>Keyword arguments passed to the read_df function.</td>
+<td><code>{}</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Any</code></td>
+<td>DataFrame.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-member digitalhub.entities.dataitem.table.entity.DataitemTable.as_df -->
+</details>
 <details class="example">
 <summary>write_df</summary>
-
-
-<div class="doc doc-object doc-function">
-
-
-
-<a id="digitalhub.entities.dataitem.table.entity.DataitemTable.write_df"></a>
-    <div class="doc doc-contents first">
-
-        <p>Write DataFrame as parquet/csv/table into dataitem spec.path.
+<p><!-- BEGIN GENERATED: sdk-member digitalhub.entities.dataitem.table.entity.DataitemTable.write_df -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<h6 class="sdk-toc-entry" id="digitalhub.entities.dataitem.table.entity.DataitemTable.write_df">write_df</h6>
+<p>Write DataFrame as parquet/csv/table into dataitem spec.path.
 keyword arguments will be passed to the DataFrame reader function such as
 pandas's to_csv or to_parquet.
 Note that by default the index is dropped when writing the dataframe. To
 keep the index, you can pass index=True as a keyword argument.
 If the dataitem path is a SQL scheme, the dataframe will be written to the
-table specified in the path (sql://<database>/<schema>/<table>).
-As with upload(), the dataitem is UPLOADING while the dataframe is
-written, then READY with the written file in its status, or ERROR if
-the write fails.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>df</code>
-            </td>
-            <td>
-                  <code><span title="typing.Any">Any</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>DataFrame to write.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>extension</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Extension of the file (supported parquet and csv). Defaults to parquet.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>**kwargs</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Keyword arguments passed to the write_df function.</p>
-              </div>
-            </td>
-            <td>
-                  <code>{}</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Path to the written dataframe.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-<p><span class="doc-section-title">Raises:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code>EntityError</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>If the dataframe cannot be written.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-<p><span class="doc-section-title">Examples:</span></p>
-    <div class="language-pycon highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">&gt;&gt;&gt;</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_project</span><span class="p">(</span><span class="s2">"my_project"</span><span class="p">)</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_df</span><span class="p">(</span><span class="s2">"data/my_data.csv"</span><span class="p">)</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">di</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">new_dataitem</span><span class="p">(</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="gp">... </span>    <span class="n">name</span><span class="o">=</span><span class="s2">"my_dataitem"</span><span class="p">,</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="gp">... </span>    <span class="n">kind</span><span class="o">=</span><span class="s2">"table"</span><span class="p">,</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="gp">... </span>    <span class="n">path</span><span class="o">=</span><span class="s2">"s3://my-bucket/my-data.parquet"</span><span class="p">,</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="gp">... </span><span class="p">)</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">di</span><span class="o">.</span><span class="n">write_df</span><span class="p">(</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="gp">... </span>    <span class="n">df</span><span class="p">,</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="gp">... </span>    <span class="n">extension</span><span class="o">=</span><span class="s2">"parquet"</span><span class="p">,</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="gp">... </span>    <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="gp">... </span><span class="p">)</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="go">'s3://my-bucket/my-data.parquet'</span>
+table specified in the path (sql://<database_name>(/<schema_name>)/<table_name>).</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>df</code></td>
+<td><code>Any</code></td>
+<td>DataFrame to write.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>extension</code></td>
+<td><code>str</code></td>
+<td>Extension of the file (supported parquet and csv). Defaults to parquet.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>**kwargs</code></td>
+<td><code>dict</code></td>
+<td>Keyword arguments passed to the write_df function.</td>
+<td><code>{}</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>str</code></td>
+<td>Path to the written dataframe.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Examples:</strong></p>
+<div class="language-pycon highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="gp">&gt;&gt;&gt;</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">p</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_project</span><span class="p">(</span><span class="s2">"my_project"</span><span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_df</span><span class="p">(</span><span class="s2">"data/my_data.csv"</span><span class="p">)</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">di</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">new_dataitem</span><span class="p">(</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="gp">... </span>    <span class="n">name</span><span class="o">=</span><span class="s2">"my_dataitem"</span><span class="p">,</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="gp">... </span>    <span class="n">kind</span><span class="o">=</span><span class="s2">"table"</span><span class="p">,</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="gp">... </span>    <span class="n">path</span><span class="o">=</span><span class="s2">"s3://my-bucket/my-data.parquet"</span><span class="p">,</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="gp">... </span><span class="p">)</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="gp">&gt;&gt;&gt; </span><span class="n">di</span><span class="o">.</span><span class="n">write_df</span><span class="p">(</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="gp">... </span>    <span class="n">df</span><span class="p">,</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="gp">... </span>    <span class="n">extension</span><span class="o">=</span><span class="s2">"parquet"</span><span class="p">,</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="gp">... </span>    <span class="n">index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="gp">... </span><span class="p">)</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="go">'s3://my-bucket/my-data.parquet'</span>
 </span></code></pre></div>
-
-
-    </div>
-
-</div></details>
+<!-- END GENERATED: sdk-member digitalhub.entities.dataitem.table.entity.DataitemTable.write_df -->
+</details>
 <div class="runtime-page-navigation">
 <p><a class="md-button" href="../../create/">Create</a></p>
 </div>

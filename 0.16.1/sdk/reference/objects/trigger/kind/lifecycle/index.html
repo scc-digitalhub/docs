@@ -51,11 +51,11 @@
       
     
     
-      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
-    
       <link rel="stylesheet" href="../../../../../stylesheets/cards.css">
     
       <link rel="stylesheet" href="../../../../../stylesheets/tables.css">
+    
+      <link rel="stylesheet" href="../../../../../stylesheets/sdk-reference.css">
     
       <link rel="stylesheet" href="../../../../../../../stylesheets/portal_selection.css">
     
@@ -152,12 +152,6 @@
               
               
                 
-                  <a href="https://scc-digitalhub.github.io/docs/0.17/sdk">0.17
-                    
-                  </a>
-                
-              
-                
               
                 
                   <a href="https://scc-digitalhub.github.io/docs/0.16/sdk">0.16
@@ -175,6 +169,12 @@
               
                 
                   <a href="https://scc-digitalhub.github.io/docs/0.14/sdk">0.14
+                    
+                  </a>
+                
+              
+                
+                  <a href="https://scc-digitalhub.github.io/docs/0.13/sdk">0.13
                     
                   </a>
                 
@@ -12366,255 +12366,112 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Function documentation</label><label for="__tabbed_1_2">Creation example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>Create a new trigger entity in the backend.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>project</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project name.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>name</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity name.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>kind</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity kind.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>task</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Task reference.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>function</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Function reference. Provide either <code>function</code> or <code>workflow</code>.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>workflow</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Workflow reference. Provide either <code>workflow</code> or <code>function</code>. If
-both are provided, the workflow is used.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>uuid</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity identifier.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>description</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Human-readable entity description.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>labels</code>
-            </td>
-            <td>
-                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity labels.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>embedded</code>
-            </td>
-            <td>
-                  <code><span title="bool">bool</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Whether to embed the entity specification in the project specification.</p>
-              </div>
-            </td>
-            <td>
-                  <code>False</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>template</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Template of the runs the trigger creates, with <code>task</code> and the
-executable reference added. It is saved without validation;
-<code>Function.trigger()</code> and <code>Workflow.trigger()</code> check it against
-the run spec.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>**kwargs</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Additional entity specification parameters.</p>
-              </div>
-            </td>
-            <td>
-                  <code>{}</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="digitalhub.entities.trigger._base.entity.Trigger">Trigger</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Created trigger entity.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc digitalhub.entities.new_trigger -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.new_trigger"></a></p>
+<p>Create a new trigger entity in the backend.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project</code></td>
+<td><code>str</code></td>
+<td>Project name.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>str</code></td>
+<td>Entity name.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>str</code></td>
+<td>Entity kind.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>task</code></td>
+<td><code>str</code></td>
+<td>Task reference.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td><code>str</code></td>
+<td>Function reference. Provide either <code>function</code> or <code>workflow</code>.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>workflow</code></td>
+<td><code>str</code></td>
+<td>Workflow reference. Provide either <code>workflow</code> or <code>function</code>. If both are provided, the workflow is used.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>uuid</code></td>
+<td><code>str</code></td>
+<td>Entity identifier.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>str</code></td>
+<td>Human-readable entity description.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>labels</code></td>
+<td><code>list[str]</code></td>
+<td>Entity labels.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>embedded</code></td>
+<td><code>bool</code></td>
+<td>Whether to embed the entity specification in the project specification.</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>template</code></td>
+<td><code>dict</code></td>
+<td>Template of the runs the trigger creates, with <code>task</code> and the executable reference added. It is saved without validation; <code>Function.trigger()</code> and <code>Workflow.trigger()</code> check it against the run spec.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>**kwargs</code></td>
+<td><code>dict</code></td>
+<td>Additional entity specification parameters.</td>
+<td><code>{}</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Trigger</code></td>
+<td>Created trigger entity.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc digitalhub.entities.new_trigger -->
+</div>
 <div class="tabbed-block">
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>

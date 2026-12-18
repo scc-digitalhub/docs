@@ -1,0 +1,10 @@
+/* Generated SDK reference (scripts/generate_sdk_reference.py).
+   A method's entry starts with a heading that only lists it in the page's
+   table of contents and gives it an anchor: keep it out of sight. */
+.md-typeset .sdk-toc-entry {
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  visibility: hidden;
+}

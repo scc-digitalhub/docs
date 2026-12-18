@@ -51,11 +51,11 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
-    
       <link rel="stylesheet" href="../../../../stylesheets/cards.css">
     
       <link rel="stylesheet" href="../../../../stylesheets/tables.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/sdk-reference.css">
     
       <link rel="stylesheet" href="../../../../../../stylesheets/portal_selection.css">
     
@@ -152,12 +152,6 @@
               
               
                 
-                  <a href="https://scc-digitalhub.github.io/docs/0.17/sdk">0.17
-                    
-                  </a>
-                
-              
-                
               
                 
                   <a href="https://scc-digitalhub.github.io/docs/0.16/sdk">0.16
@@ -175,6 +169,12 @@
               
                 
                   <a href="https://scc-digitalhub.github.io/docs/0.14/sdk">0.14
+                    
+                  </a>
+                
+              
+                
+                  <a href="https://scc-digitalhub.github.io/docs/0.13/sdk">0.13
                     
                   </a>
                 
@@ -12262,114 +12262,63 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Function documentation</label><label for="__tabbed_1_2">Example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>Get a project entity from the backend.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>name</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project name.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>setup_kwargs</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Keyword arguments passed to <code>setup_project</code>.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="digitalhub.entities.project._base.entity.Project">Project</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Retrieved project entity.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc-no-examples digitalhub.entities.get_project -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.get_project"></a></p>
+<p>Get a project entity from the backend.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>str</code></td>
+<td>Project name.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>setup_kwargs</code></td>
+<td><code>dict</code></td>
+<td>Keyword arguments passed to <code>setup_project</code>.</td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Project</code></td>
+<td>Retrieved project entity.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc-no-examples digitalhub.entities.get_project -->
+</div>
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-
-
-<p><span class="doc-section-title">Examples:</span></p>
-    <p>Retrieve a project by name:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.get_project--__span-0-1"><a id="digitalhub.entities.get_project--__codelineno-0-1" name="digitalhub.entities.get_project--__codelineno-0-1" href="#digitalhub.entities.get_project--__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="digitalhub.entities.get_project--__span-0-2"><a id="digitalhub.entities.get_project--__codelineno-0-2" name="digitalhub.entities.get_project--__codelineno-0-2" href="#digitalhub.entities.get_project--__codelineno-0-2"></a>
-</span><span id="digitalhub.entities.get_project--__span-0-3"><a id="digitalhub.entities.get_project--__codelineno-0-3" name="digitalhub.entities.get_project--__codelineno-0-3" href="#digitalhub.entities.get_project--__codelineno-0-3"></a><span class="n">project</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_project</span><span class="p">(</span><span class="s2">"my-project"</span><span class="p">)</span>
+<p><!-- BEGIN GENERATED: sdk-examples digitalhub.entities.get_project -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><strong>Examples:</strong></p>
+<p>Retrieve a project by name:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">project</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_project</span><span class="p">(</span><span class="s2">"my-project"</span><span class="p">)</span>
 </span></code></pre></div>
-
-
-    </div>
-
-</div></div>
+<!-- END GENERATED: sdk-examples digitalhub.entities.get_project -->
+</div>
 </div>
 </div>
 </details>
@@ -12378,131 +12327,69 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Function documentation</label><label for="__tabbed_2_2">Example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>Import a project entity from a YAML file.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>file</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Path to a YAML file containing the project descriptor.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>setup_kwargs</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Keyword arguments passed to <code>setup_project</code>.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>reset_id</code>
-            </td>
-            <td>
-                  <code><span title="bool">bool</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Whether to generate a new entity identifier instead of preserving the
-identifier from the imported project.</p>
-              </div>
-            </td>
-            <td>
-                  <code>False</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="digitalhub.entities.project._base.entity.Project">Project</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Imported project entity.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc-no-examples digitalhub.entities.import_project -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.import_project"></a></p>
+<p>Import a project entity from a YAML file.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td><code>str</code></td>
+<td>Path to a YAML file containing the project descriptor.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>setup_kwargs</code></td>
+<td><code>dict</code></td>
+<td>Keyword arguments passed to <code>setup_project</code>.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>reset_id</code></td>
+<td><code>bool</code></td>
+<td>Whether to generate a new entity identifier instead of preserving the identifier from the imported project.</td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Project</code></td>
+<td>Imported project entity.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc-no-examples digitalhub.entities.import_project -->
+</div>
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-
-
-<p><span class="doc-section-title">Examples:</span></p>
-    <p>Import a project from a YAML descriptor:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.import_project--__span-0-1"><a id="digitalhub.entities.import_project--__codelineno-0-1" name="digitalhub.entities.import_project--__codelineno-0-1" href="#digitalhub.entities.import_project--__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="digitalhub.entities.import_project--__span-0-2"><a id="digitalhub.entities.import_project--__codelineno-0-2" name="digitalhub.entities.import_project--__codelineno-0-2" href="#digitalhub.entities.import_project--__codelineno-0-2"></a>
-</span><span id="digitalhub.entities.import_project--__span-0-3"><a id="digitalhub.entities.import_project--__codelineno-0-3" name="digitalhub.entities.import_project--__codelineno-0-3" href="#digitalhub.entities.import_project--__codelineno-0-3"></a><span class="n">project</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">import_project</span><span class="p">(</span><span class="s2">"my-project.yaml"</span><span class="p">)</span>
+<p><!-- BEGIN GENERATED: sdk-examples digitalhub.entities.import_project -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><strong>Examples:</strong></p>
+<p>Import a project from a YAML descriptor:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">project</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">import_project</span><span class="p">(</span><span class="s2">"my-project.yaml"</span><span class="p">)</span>
 </span></code></pre></div>
-
-
-    </div>
-
-</div></div>
+<!-- END GENERATED: sdk-examples digitalhub.entities.import_project -->
+</div>
 </div>
 </div>
 </details>
@@ -12511,114 +12398,63 @@ identifier from the imported project.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Function documentation</label><label for="__tabbed_3_2">Example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>Load a project entity from a YAML file.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>file</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Path to a YAML file containing the project descriptor.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>setup_kwargs</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Keyword arguments passed to <code>setup_project</code>.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="digitalhub.entities.project._base.entity.Project">Project</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Loaded project entity.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc-no-examples digitalhub.entities.load_project -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.load_project"></a></p>
+<p>Load a project entity from a YAML file.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td><code>str</code></td>
+<td>Path to a YAML file containing the project descriptor.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>setup_kwargs</code></td>
+<td><code>dict</code></td>
+<td>Keyword arguments passed to <code>setup_project</code>.</td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Project</code></td>
+<td>Loaded project entity.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc-no-examples digitalhub.entities.load_project -->
+</div>
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-
-
-<p><span class="doc-section-title">Examples:</span></p>
-    <p>Load a project descriptor from a YAML file:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.load_project--__span-0-1"><a id="digitalhub.entities.load_project--__codelineno-0-1" name="digitalhub.entities.load_project--__codelineno-0-1" href="#digitalhub.entities.load_project--__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="digitalhub.entities.load_project--__span-0-2"><a id="digitalhub.entities.load_project--__codelineno-0-2" name="digitalhub.entities.load_project--__codelineno-0-2" href="#digitalhub.entities.load_project--__codelineno-0-2"></a>
-</span><span id="digitalhub.entities.load_project--__span-0-3"><a id="digitalhub.entities.load_project--__codelineno-0-3" name="digitalhub.entities.load_project--__codelineno-0-3" href="#digitalhub.entities.load_project--__codelineno-0-3"></a><span class="n">project</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">load_project</span><span class="p">(</span><span class="s2">"my-project.yaml"</span><span class="p">)</span>
+<p><!-- BEGIN GENERATED: sdk-examples digitalhub.entities.load_project -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><strong>Examples:</strong></p>
+<p>Load a project descriptor from a YAML file:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">project</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">load_project</span><span class="p">(</span><span class="s2">"my-project.yaml"</span><span class="p">)</span>
 </span></code></pre></div>
-
-
-    </div>
-
-</div></div>
+<!-- END GENERATED: sdk-examples digitalhub.entities.load_project -->
+</div>
 </div>
 </div>
 </details>
@@ -12629,100 +12465,59 @@ identifier from the imported project.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Function documentation</label><label for="__tabbed_4_2">Example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>Update a project entity.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>entity</code>
-            </td>
-            <td>
-                  <code><span title="digitalhub.entities.project._base.entity.Project">Project</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity to update. The entity specification is immutable.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="digitalhub.entities.project._base.entity.Project">Project</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Updated project entity.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc-no-examples digitalhub.entities.update_project -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.update_project"></a></p>
+<p>Update a project entity.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity</code></td>
+<td><code>Project</code></td>
+<td>Entity to update. The entity specification is immutable.</td>
+<td><em>required</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Project</code></td>
+<td>Updated project entity.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc-no-examples digitalhub.entities.update_project -->
+</div>
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-
-
-<p><span class="doc-section-title">Examples:</span></p>
-    <p>Update a project after changing its mutable metadata:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.update_project--__span-0-1"><a id="digitalhub.entities.update_project--__codelineno-0-1" name="digitalhub.entities.update_project--__codelineno-0-1" href="#digitalhub.entities.update_project--__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="digitalhub.entities.update_project--__span-0-2"><a id="digitalhub.entities.update_project--__codelineno-0-2" name="digitalhub.entities.update_project--__codelineno-0-2" href="#digitalhub.entities.update_project--__codelineno-0-2"></a>
-</span><span id="digitalhub.entities.update_project--__span-0-3"><a id="digitalhub.entities.update_project--__codelineno-0-3" name="digitalhub.entities.update_project--__codelineno-0-3" href="#digitalhub.entities.update_project--__codelineno-0-3"></a><span class="n">project</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_project</span><span class="p">(</span><span class="s2">"my-project"</span><span class="p">)</span>
-</span><span id="digitalhub.entities.update_project--__span-0-4"><a id="digitalhub.entities.update_project--__codelineno-0-4" name="digitalhub.entities.update_project--__codelineno-0-4" href="#digitalhub.entities.update_project--__codelineno-0-4"></a><span class="n">project</span><span class="o">.</span><span class="n">set_description</span><span class="p">(</span><span class="s2">"Updated project"</span><span class="p">)</span>
-</span><span id="digitalhub.entities.update_project--__span-0-5"><a id="digitalhub.entities.update_project--__codelineno-0-5" name="digitalhub.entities.update_project--__codelineno-0-5" href="#digitalhub.entities.update_project--__codelineno-0-5"></a><span class="n">project</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">update_project</span><span class="p">(</span><span class="n">project</span><span class="p">)</span>
+<p><!-- BEGIN GENERATED: sdk-examples digitalhub.entities.update_project -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><strong>Examples:</strong></p>
+<p>Update a project after changing its mutable metadata:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">project</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_project</span><span class="p">(</span><span class="s2">"my-project"</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">project</span><span class="o">.</span><span class="n">set_description</span><span class="p">(</span><span class="s2">"Updated project"</span><span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">project</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">update_project</span><span class="p">(</span><span class="n">project</span><span class="p">)</span>
 </span></code></pre></div>
-
-
-    </div>
-
-</div></div>
+<!-- END GENERATED: sdk-examples digitalhub.entities.update_project -->
+</div>
 </div>
 </div>
 </details>
@@ -12733,130 +12528,69 @@ identifier from the imported project.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Function documentation</label><label for="__tabbed_5_2">Example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>Delete a project entity.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>name</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project name.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>cascade</code>
-            </td>
-            <td>
-                  <code><span title="bool">bool</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Whether to request cascade deletion from the backend.</p>
-              </div>
-            </td>
-            <td>
-                  <code>True</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>clean_context</code>
-            </td>
-            <td>
-                  <code><span title="bool">bool</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Whether to delete the project's local context.</p>
-              </div>
-            </td>
-            <td>
-                  <code>True</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Response data from the backend.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc-no-examples digitalhub.entities.delete_project -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.delete_project"></a></p>
+<p>Delete a project entity.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>str</code></td>
+<td>Project name.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>cascade</code></td>
+<td><code>bool</code></td>
+<td>Whether to request cascade deletion from the backend.</td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>clean_context</code></td>
+<td><code>bool</code></td>
+<td>Whether to delete the project's local context.</td>
+<td><code>True</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dict</code></td>
+<td>Response data from the backend.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc-no-examples digitalhub.entities.delete_project -->
+</div>
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-
-
-<p><span class="doc-section-title">Examples:</span></p>
-    <p>Delete a project:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.delete_project--__span-0-1"><a id="digitalhub.entities.delete_project--__codelineno-0-1" name="digitalhub.entities.delete_project--__codelineno-0-1" href="#digitalhub.entities.delete_project--__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="digitalhub.entities.delete_project--__span-0-2"><a id="digitalhub.entities.delete_project--__codelineno-0-2" name="digitalhub.entities.delete_project--__codelineno-0-2" href="#digitalhub.entities.delete_project--__codelineno-0-2"></a>
-</span><span id="digitalhub.entities.delete_project--__span-0-3"><a id="digitalhub.entities.delete_project--__codelineno-0-3" name="digitalhub.entities.delete_project--__codelineno-0-3" href="#digitalhub.entities.delete_project--__codelineno-0-3"></a><span class="n">dh</span><span class="o">.</span><span class="n">delete_project</span><span class="p">(</span><span class="s2">"my-project"</span><span class="p">)</span>
+<p><!-- BEGIN GENERATED: sdk-examples digitalhub.entities.delete_project -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><strong>Examples:</strong></p>
+<p>Delete a project:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">dh</span><span class="o">.</span><span class="n">delete_project</span><span class="p">(</span><span class="s2">"my-project"</span><span class="p">)</span>
 </span></code></pre></div>
-
-
-    </div>
-
-</div></div>
+<!-- END GENERATED: sdk-examples digitalhub.entities.delete_project -->
+</div>
 </div>
 </div>
 </details>

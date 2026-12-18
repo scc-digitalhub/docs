@@ -51,11 +51,11 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
-    
       <link rel="stylesheet" href="../../../../stylesheets/cards.css">
     
       <link rel="stylesheet" href="../../../../stylesheets/tables.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/sdk-reference.css">
     
       <link rel="stylesheet" href="../../../../../../stylesheets/portal_selection.css">
     
@@ -152,12 +152,6 @@
               
               
                 
-                  <a href="https://scc-digitalhub.github.io/docs/0.17/sdk">0.17
-                    
-                  </a>
-                
-              
-                
               
                 
                   <a href="https://scc-digitalhub.github.io/docs/0.16/sdk">0.16
@@ -175,6 +169,12 @@
               
                 
                   <a href="https://scc-digitalhub.github.io/docs/0.14/sdk">0.14
+                    
+                  </a>
+                
+              
+                
+                  <a href="https://scc-digitalhub.github.io/docs/0.13/sdk">0.13
                     
                   </a>
                 
@@ -12262,135 +12262,74 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Function documentation</label><label for="__tabbed_1_2">Example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>Get a container image entity from the backend.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>identifier</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity name or entity key (<code>store://&lt;project&gt;/&lt;entity_type&gt;/&lt;kind&gt;/&lt;(name&gt;:)&lt;uuid&gt;</code>).</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>project</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project name. Required when <code>identifier</code> is an entity name.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>entity_id</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity identifier. If omitted, the latest version is returned.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="digitalhub.entities.containerimage._base.entity.Containerimage">Containerimage</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Retrieved container image entity.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc-no-examples digitalhub.entities.get_containerimage -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.get_containerimage"></a></p>
+<p>Get a container image entity from the backend.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>identifier</code></td>
+<td><code>str</code></td>
+<td>Entity name or entity key (<code>store://&lt;project&gt;/&lt;entity_type&gt;/&lt;kind&gt;/&lt;(name&gt;:)&lt;uuid&gt;</code>).</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td><code>str</code></td>
+<td>Project name. Required when <code>identifier</code> is an entity name.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>entity_id</code></td>
+<td><code>str</code></td>
+<td>Entity identifier. If omitted, the latest version is returned.</td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Containerimage</code></td>
+<td>Retrieved container image entity.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc-no-examples digitalhub.entities.get_containerimage -->
+</div>
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-
-
-<p><span class="doc-section-title">Examples:</span></p>
-    <p>Get the latest version by name and project:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.get_containerimage--__span-0-1"><a id="digitalhub.entities.get_containerimage--__codelineno-0-1" name="digitalhub.entities.get_containerimage--__codelineno-0-1" href="#digitalhub.entities.get_containerimage--__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="digitalhub.entities.get_containerimage--__span-0-2"><a id="digitalhub.entities.get_containerimage--__codelineno-0-2" name="digitalhub.entities.get_containerimage--__codelineno-0-2" href="#digitalhub.entities.get_containerimage--__codelineno-0-2"></a>
-</span><span id="digitalhub.entities.get_containerimage--__span-0-3"><a id="digitalhub.entities.get_containerimage--__codelineno-0-3" name="digitalhub.entities.get_containerimage--__codelineno-0-3" href="#digitalhub.entities.get_containerimage--__codelineno-0-3"></a><span class="n">image</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_containerimage</span><span class="p">(</span><span class="s2">"my-image"</span><span class="p">,</span> <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">)</span>
+<p><!-- BEGIN GENERATED: sdk-examples digitalhub.entities.get_containerimage -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><strong>Examples:</strong></p>
+<p>Get the latest version by name and project:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">image</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_containerimage</span><span class="p">(</span><span class="s2">"my-image"</span><span class="p">,</span> <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Get a specific version by key:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.get_containerimage--__span-1-1"><a id="digitalhub.entities.get_containerimage--__codelineno-1-1" name="digitalhub.entities.get_containerimage--__codelineno-1-1" href="#digitalhub.entities.get_containerimage--__codelineno-1-1"></a><span class="n">image</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_containerimage</span><span class="p">(</span>
-</span><span id="digitalhub.entities.get_containerimage--__span-1-2"><a id="digitalhub.entities.get_containerimage--__codelineno-1-2" name="digitalhub.entities.get_containerimage--__codelineno-1-2" href="#digitalhub.entities.get_containerimage--__codelineno-1-2"></a>    <span class="s2">"store://my-project/containerimage/container-image/my-image:123e4567-e89b-42d3-a456-426614174000"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.get_containerimage--__span-1-3"><a id="digitalhub.entities.get_containerimage--__codelineno-1-3" name="digitalhub.entities.get_containerimage--__codelineno-1-3" href="#digitalhub.entities.get_containerimage--__codelineno-1-3"></a><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">image</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_containerimage</span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="s2">"store://my-project/containerimage/container-image/my-image:123e4567-e89b-42d3-a456-426614174000"</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span>
 </span></code></pre></div>
-
-
-    </div>
-
-</div></div>
+<!-- END GENERATED: sdk-examples digitalhub.entities.get_containerimage -->
+</div>
 </div>
 </div>
 </details>
@@ -12399,119 +12338,68 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Function documentation</label><label for="__tabbed_2_2">Example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>Get all versions of a container image entity from the backend.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>identifier</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity name or entity key (<code>store://&lt;project&gt;/&lt;entity_type&gt;/&lt;kind&gt;/&lt;(name&gt;:)&lt;uuid&gt;</code>).</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>project</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project name. Required when <code>identifier</code> is an entity name.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<span title="digitalhub.entities.containerimage._base.entity.Containerimage">Containerimage</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>All versions of the container image entity.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc-no-examples digitalhub.entities.get_containerimage_versions -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.get_containerimage_versions"></a></p>
+<p>Get all versions of a container image entity from the backend.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>identifier</code></td>
+<td><code>str</code></td>
+<td>Entity name or entity key (<code>store://&lt;project&gt;/&lt;entity_type&gt;/&lt;kind&gt;/&lt;(name&gt;:)&lt;uuid&gt;</code>).</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td><code>str</code></td>
+<td>Project name. Required when <code>identifier</code> is an entity name.</td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list[Containerimage]</code></td>
+<td>All versions of the container image entity.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc-no-examples digitalhub.entities.get_containerimage_versions -->
+</div>
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-
-
-<p><span class="doc-section-title">Examples:</span></p>
-    <p>Get all versions by name and project:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.get_containerimage_versions--__span-0-1"><a id="digitalhub.entities.get_containerimage_versions--__codelineno-0-1" name="digitalhub.entities.get_containerimage_versions--__codelineno-0-1" href="#digitalhub.entities.get_containerimage_versions--__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="digitalhub.entities.get_containerimage_versions--__span-0-2"><a id="digitalhub.entities.get_containerimage_versions--__codelineno-0-2" name="digitalhub.entities.get_containerimage_versions--__codelineno-0-2" href="#digitalhub.entities.get_containerimage_versions--__codelineno-0-2"></a>
-</span><span id="digitalhub.entities.get_containerimage_versions--__span-0-3"><a id="digitalhub.entities.get_containerimage_versions--__codelineno-0-3" name="digitalhub.entities.get_containerimage_versions--__codelineno-0-3" href="#digitalhub.entities.get_containerimage_versions--__codelineno-0-3"></a><span class="n">images</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_containerimage_versions</span><span class="p">(</span><span class="s2">"my-image"</span><span class="p">,</span> <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">)</span>
+<p><!-- BEGIN GENERATED: sdk-examples digitalhub.entities.get_containerimage_versions -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><strong>Examples:</strong></p>
+<p>Get all versions by name and project:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">images</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_containerimage_versions</span><span class="p">(</span><span class="s2">"my-image"</span><span class="p">,</span> <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Get all versions of the image referenced by its key:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.get_containerimage_versions--__span-1-1"><a id="digitalhub.entities.get_containerimage_versions--__codelineno-1-1" name="digitalhub.entities.get_containerimage_versions--__codelineno-1-1" href="#digitalhub.entities.get_containerimage_versions--__codelineno-1-1"></a><span class="n">images</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_containerimage_versions</span><span class="p">(</span>
-</span><span id="digitalhub.entities.get_containerimage_versions--__span-1-2"><a id="digitalhub.entities.get_containerimage_versions--__codelineno-1-2" name="digitalhub.entities.get_containerimage_versions--__codelineno-1-2" href="#digitalhub.entities.get_containerimage_versions--__codelineno-1-2"></a>    <span class="s2">"store://my-project/containerimage/container-image/my-image:123e4567-e89b-42d3-a456-426614174000"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.get_containerimage_versions--__span-1-3"><a id="digitalhub.entities.get_containerimage_versions--__codelineno-1-3" name="digitalhub.entities.get_containerimage_versions--__codelineno-1-3" href="#digitalhub.entities.get_containerimage_versions--__codelineno-1-3"></a><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">images</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_containerimage_versions</span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="s2">"store://my-project/containerimage/container-image/my-image:123e4567-e89b-42d3-a456-426614174000"</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span>
 </span></code></pre></div>
-
-
-    </div>
-
-</div></div>
+<!-- END GENERATED: sdk-examples digitalhub.entities.get_containerimage_versions -->
+</div>
 </div>
 </div>
 </details>
@@ -12520,242 +12408,111 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Function documentation</label><label for="__tabbed_3_2">Example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>List container image entities in a project.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>project</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project name.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>q</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Query string used to filter entities.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>name</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity name used to filter results.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>kind</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity kind used to filter results.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>labels</code>
-            </td>
-            <td>
-                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Labels used to filter results.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>user</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>User who created the entity.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>state</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity state used to filter results.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>created</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Creation date filter.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>updated</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Update date filter.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>versions</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Version filter. Defaults to the latest version.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="list">list</span>[<span title="digitalhub.entities.containerimage._base.entity.Containerimage">Containerimage</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Container image entities matching the filters.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc-no-examples digitalhub.entities.list_containerimages -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.list_containerimages"></a></p>
+<p>List container image entities in a project.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project</code></td>
+<td><code>str</code></td>
+<td>Project name.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>q</code></td>
+<td><code>str</code></td>
+<td>Query string used to filter entities.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>str</code></td>
+<td>Entity name used to filter results.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>str</code></td>
+<td>Entity kind used to filter results.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>labels</code></td>
+<td><code>list[str]</code></td>
+<td>Labels used to filter results.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td><code>str</code></td>
+<td>User who created the entity.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>str</code></td>
+<td>Entity state used to filter results.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>created</code></td>
+<td><code>str</code></td>
+<td>Creation date filter.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>updated</code></td>
+<td><code>str</code></td>
+<td>Update date filter.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>versions</code></td>
+<td><code>str</code></td>
+<td>Version filter. Defaults to the latest version.</td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list[Containerimage]</code></td>
+<td>Container image entities matching the filters.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc-no-examples digitalhub.entities.list_containerimages -->
+</div>
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-
-
-<p><span class="doc-section-title">Examples:</span></p>
-    <p>List container images in a project:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.list_containerimages--__span-0-1"><a id="digitalhub.entities.list_containerimages--__codelineno-0-1" name="digitalhub.entities.list_containerimages--__codelineno-0-1" href="#digitalhub.entities.list_containerimages--__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="digitalhub.entities.list_containerimages--__span-0-2"><a id="digitalhub.entities.list_containerimages--__codelineno-0-2" name="digitalhub.entities.list_containerimages--__codelineno-0-2" href="#digitalhub.entities.list_containerimages--__codelineno-0-2"></a>
-</span><span id="digitalhub.entities.list_containerimages--__span-0-3"><a id="digitalhub.entities.list_containerimages--__codelineno-0-3" name="digitalhub.entities.list_containerimages--__codelineno-0-3" href="#digitalhub.entities.list_containerimages--__codelineno-0-3"></a><span class="n">images</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">list_containerimages</span><span class="p">(</span><span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">)</span>
+<p><!-- BEGIN GENERATED: sdk-examples digitalhub.entities.list_containerimages -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><strong>Examples:</strong></p>
+<p>List container images in a project:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">images</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">list_containerimages</span><span class="p">(</span><span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">)</span>
 </span></code></pre></div>
-
-
-    </div>
-
-</div></div>
+<!-- END GENERATED: sdk-examples digitalhub.entities.list_containerimages -->
+</div>
 </div>
 </div>
 </details>
@@ -12764,150 +12521,75 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Function documentation</label><label for="__tabbed_4_2">Example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>Import a container image entity from a YAML file or entity key.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>file</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Path to a YAML file containing the entity descriptor. Provide either
-<code>file</code> or <code>key</code>.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>key</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity key (<code>store://&lt;project&gt;/&lt;entity_type&gt;/&lt;kind&gt;/&lt;(name&gt;:)&lt;uuid&gt;</code>). Provide either
-<code>file</code> or <code>key</code>.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>reset_id</code>
-            </td>
-            <td>
-                  <code><span title="bool">bool</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Whether to generate a new entity identifier instead of preserving the
-identifier from the imported entity.</p>
-              </div>
-            </td>
-            <td>
-                  <code>False</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>context</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project name used for context resolution. If omitted, the project from
-the entity descriptor is used.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="digitalhub.entities.containerimage._base.entity.Containerimage">Containerimage</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Imported container image entity.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc-no-examples digitalhub.entities.import_containerimage -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.import_containerimage"></a></p>
+<p>Import a container image entity from a YAML file or entity key.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td><code>str</code></td>
+<td>Path to a YAML file containing the entity descriptor. Provide either <code>file</code> or <code>key</code>.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>key</code></td>
+<td><code>str</code></td>
+<td>Entity key (<code>store://&lt;project&gt;/&lt;entity_type&gt;/&lt;kind&gt;/&lt;(name&gt;:)&lt;uuid&gt;</code>). Provide either <code>file</code> or <code>key</code>.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>reset_id</code></td>
+<td><code>bool</code></td>
+<td>Whether to generate a new entity identifier instead of preserving the identifier from the imported entity.</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td><code>str</code></td>
+<td>Project name used for context resolution. If omitted, the project from the entity descriptor is used.</td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Containerimage</code></td>
+<td>Imported container image entity.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc-no-examples digitalhub.entities.import_containerimage -->
+</div>
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-
-
-<p><span class="doc-section-title">Examples:</span></p>
-    <p>Import an entity from a YAML file:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.import_containerimage--__span-0-1"><a id="digitalhub.entities.import_containerimage--__codelineno-0-1" name="digitalhub.entities.import_containerimage--__codelineno-0-1" href="#digitalhub.entities.import_containerimage--__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="digitalhub.entities.import_containerimage--__span-0-2"><a id="digitalhub.entities.import_containerimage--__codelineno-0-2" name="digitalhub.entities.import_containerimage--__codelineno-0-2" href="#digitalhub.entities.import_containerimage--__codelineno-0-2"></a>
-</span><span id="digitalhub.entities.import_containerimage--__span-0-3"><a id="digitalhub.entities.import_containerimage--__codelineno-0-3" name="digitalhub.entities.import_containerimage--__codelineno-0-3" href="#digitalhub.entities.import_containerimage--__codelineno-0-3"></a><span class="n">image</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">import_containerimage</span><span class="p">(</span><span class="s2">"my-image.yaml"</span><span class="p">)</span>
+<p><!-- BEGIN GENERATED: sdk-examples digitalhub.entities.import_containerimage -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><strong>Examples:</strong></p>
+<p>Import an entity from a YAML file:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">image</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">import_containerimage</span><span class="p">(</span><span class="s2">"my-image.yaml"</span><span class="p">)</span>
 </span></code></pre></div>
-
-
-    </div>
-
-</div></div>
+<!-- END GENERATED: sdk-examples digitalhub.entities.import_containerimage -->
+</div>
 </div>
 </div>
 </details>
@@ -12916,116 +12598,57 @@ the entity descriptor is used.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Function documentation</label><label for="__tabbed_5_2">Example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>Load a container image entity from a YAML file.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>file</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Path to a YAML file containing the entity descriptor.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>context</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project name used for context resolution. If omitted, the project from
-the entity descriptor is used.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="digitalhub.entities.containerimage._base.entity.Containerimage">Containerimage</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Loaded container image entity. An existing entity is updated when it
-can be identified; otherwise, a new entity is created.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc-no-examples digitalhub.entities.load_containerimage -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.load_containerimage"></a></p>
+<p>Load a container image entity from a YAML file.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td><code>str</code></td>
+<td>Path to a YAML file containing the entity descriptor.</td>
+<td><em>required</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Containerimage</code></td>
+<td>Loaded container image entity. An existing entity is updated when it can be identified; otherwise, a new entity is created.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc-no-examples digitalhub.entities.load_containerimage -->
+</div>
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-
-
-<p><span class="doc-section-title">Examples:</span></p>
-    <p>Load an entity from a YAML file:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.load_containerimage--__span-0-1"><a id="digitalhub.entities.load_containerimage--__codelineno-0-1" name="digitalhub.entities.load_containerimage--__codelineno-0-1" href="#digitalhub.entities.load_containerimage--__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="digitalhub.entities.load_containerimage--__span-0-2"><a id="digitalhub.entities.load_containerimage--__codelineno-0-2" name="digitalhub.entities.load_containerimage--__codelineno-0-2" href="#digitalhub.entities.load_containerimage--__codelineno-0-2"></a>
-</span><span id="digitalhub.entities.load_containerimage--__span-0-3"><a id="digitalhub.entities.load_containerimage--__codelineno-0-3" name="digitalhub.entities.load_containerimage--__codelineno-0-3" href="#digitalhub.entities.load_containerimage--__codelineno-0-3"></a><span class="n">image</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">load_containerimage</span><span class="p">(</span><span class="s2">"my-image.yaml"</span><span class="p">)</span>
+<p><!-- BEGIN GENERATED: sdk-examples digitalhub.entities.load_containerimage -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><strong>Examples:</strong></p>
+<p>Load an entity from a YAML file:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">image</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">load_containerimage</span><span class="p">(</span><span class="s2">"my-image.yaml"</span><span class="p">)</span>
 </span></code></pre></div>
-
-
-    </div>
-
-</div></div>
+<!-- END GENERATED: sdk-examples digitalhub.entities.load_containerimage -->
+</div>
 </div>
 </div>
 </details>
@@ -13036,100 +12659,59 @@ can be identified; otherwise, a new entity is created.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Function documentation</label><label for="__tabbed_6_2">Example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>Update a container image entity in the backend.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>entity</code>
-            </td>
-            <td>
-                  <code><span title="digitalhub.entities.containerimage._base.entity.Containerimage">Containerimage</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity to update. The entity specification is immutable.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="digitalhub.entities.containerimage._base.entity.Containerimage">Containerimage</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Updated container image entity.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc-no-examples digitalhub.entities.update_containerimage -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.update_containerimage"></a></p>
+<p>Update a container image entity in the backend.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity</code></td>
+<td><code>Containerimage</code></td>
+<td>Entity to update. The entity specification is immutable.</td>
+<td><em>required</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Containerimage</code></td>
+<td>Updated container image entity.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc-no-examples digitalhub.entities.update_containerimage -->
+</div>
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-
-
-<p><span class="doc-section-title">Examples:</span></p>
-    <p>Update the description of an existing entity:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.update_containerimage--__span-0-1"><a id="digitalhub.entities.update_containerimage--__codelineno-0-1" name="digitalhub.entities.update_containerimage--__codelineno-0-1" href="#digitalhub.entities.update_containerimage--__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="digitalhub.entities.update_containerimage--__span-0-2"><a id="digitalhub.entities.update_containerimage--__codelineno-0-2" name="digitalhub.entities.update_containerimage--__codelineno-0-2" href="#digitalhub.entities.update_containerimage--__codelineno-0-2"></a>
-</span><span id="digitalhub.entities.update_containerimage--__span-0-3"><a id="digitalhub.entities.update_containerimage--__codelineno-0-3" name="digitalhub.entities.update_containerimage--__codelineno-0-3" href="#digitalhub.entities.update_containerimage--__codelineno-0-3"></a><span class="n">image</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_containerimage</span><span class="p">(</span><span class="s2">"my-image"</span><span class="p">,</span> <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">)</span>
-</span><span id="digitalhub.entities.update_containerimage--__span-0-4"><a id="digitalhub.entities.update_containerimage--__codelineno-0-4" name="digitalhub.entities.update_containerimage--__codelineno-0-4" href="#digitalhub.entities.update_containerimage--__codelineno-0-4"></a><span class="n">image</span><span class="o">.</span><span class="n">set_description</span><span class="p">(</span><span class="s2">"Updated image"</span><span class="p">)</span>
-</span><span id="digitalhub.entities.update_containerimage--__span-0-5"><a id="digitalhub.entities.update_containerimage--__codelineno-0-5" name="digitalhub.entities.update_containerimage--__codelineno-0-5" href="#digitalhub.entities.update_containerimage--__codelineno-0-5"></a><span class="n">image</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">update_containerimage</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+<p><!-- BEGIN GENERATED: sdk-examples digitalhub.entities.update_containerimage -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><strong>Examples:</strong></p>
+<p>Update the description of an existing entity:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">image</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_containerimage</span><span class="p">(</span><span class="s2">"my-image"</span><span class="p">,</span> <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">)</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">image</span><span class="o">.</span><span class="n">set_description</span><span class="p">(</span><span class="s2">"Updated image"</span><span class="p">)</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">image</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">update_containerimage</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
 </span></code></pre></div>
-
-
-    </div>
-
-</div></div>
+<!-- END GENERATED: sdk-examples digitalhub.entities.update_containerimage -->
+</div>
 </div>
 </div>
 </details>
@@ -13140,182 +12722,97 @@ can be identified; otherwise, a new entity is created.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Function documentation</label><label for="__tabbed_7_2">Example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>Delete one or more versions of a container image entity from the backend.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>identifier</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Entity name or entity key (<code>store://&lt;project&gt;/&lt;entity_type&gt;/&lt;kind&gt;/&lt;(name&gt;:)&lt;uuid&gt;</code>). Use an entity name
-when <code>delete_all_versions</code> is True.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>project</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project name. Required when <code>identifier</code> is an entity name.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>entity_id</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Identifier of the version to delete. Required when
-<code>delete_all_versions</code> is False and <code>identifier</code> does not contain
-the version identifier.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>delete_all_versions</code>
-            </td>
-            <td>
-                  <code><span title="bool">bool</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Whether to delete all versions of the named entity. When False, only
-one version is deleted.</p>
-              </div>
-            </td>
-            <td>
-                  <code>False</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>cascade</code>
-            </td>
-            <td>
-                  <code><span title="bool">bool</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Whether to request cascade deletion from the backend.</p>
-              </div>
-            </td>
-            <td>
-                  <code>True</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Response data from the backend.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc-no-examples digitalhub.entities.delete_containerimage -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.delete_containerimage"></a></p>
+<p>Delete one or more versions of a container image entity from the backend.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>identifier</code></td>
+<td><code>str</code></td>
+<td>Entity name or entity key (<code>store://&lt;project&gt;/&lt;entity_type&gt;/&lt;kind&gt;/&lt;(name&gt;:)&lt;uuid&gt;</code>). Use an entity name when <code>delete_all_versions</code> is True.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td><code>str</code></td>
+<td>Project name. Required when <code>identifier</code> is an entity name.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>entity_id</code></td>
+<td><code>str</code></td>
+<td>Identifier of the version to delete. Required when <code>delete_all_versions</code> is False and <code>identifier</code> does not contain the version identifier.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>delete_all_versions</code></td>
+<td><code>bool</code></td>
+<td>Whether to delete all versions of the named entity. When False, only one version is deleted.</td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>cascade</code></td>
+<td><code>bool</code></td>
+<td>Whether to request cascade deletion from the backend.</td>
+<td><code>True</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dict</code></td>
+<td>Response data from the backend.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc-no-examples digitalhub.entities.delete_containerimage -->
+</div>
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-
-
-<p><span class="doc-section-title">Examples:</span></p>
-    <p>Delete one version by key:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.delete_containerimage--__span-0-1"><a id="digitalhub.entities.delete_containerimage--__codelineno-0-1" name="digitalhub.entities.delete_containerimage--__codelineno-0-1" href="#digitalhub.entities.delete_containerimage--__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="digitalhub.entities.delete_containerimage--__span-0-2"><a id="digitalhub.entities.delete_containerimage--__codelineno-0-2" name="digitalhub.entities.delete_containerimage--__codelineno-0-2" href="#digitalhub.entities.delete_containerimage--__codelineno-0-2"></a>
-</span><span id="digitalhub.entities.delete_containerimage--__span-0-3"><a id="digitalhub.entities.delete_containerimage--__codelineno-0-3" name="digitalhub.entities.delete_containerimage--__codelineno-0-3" href="#digitalhub.entities.delete_containerimage--__codelineno-0-3"></a><span class="n">dh</span><span class="o">.</span><span class="n">delete_containerimage</span><span class="p">(</span>
-</span><span id="digitalhub.entities.delete_containerimage--__span-0-4"><a id="digitalhub.entities.delete_containerimage--__codelineno-0-4" name="digitalhub.entities.delete_containerimage--__codelineno-0-4" href="#digitalhub.entities.delete_containerimage--__codelineno-0-4"></a>    <span class="s2">"store://my-project/containerimage/container-image/my-image:123e4567-e89b-42d3-a456-426614174000"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.delete_containerimage--__span-0-5"><a id="digitalhub.entities.delete_containerimage--__codelineno-0-5" name="digitalhub.entities.delete_containerimage--__codelineno-0-5" href="#digitalhub.entities.delete_containerimage--__codelineno-0-5"></a><span class="p">)</span>
+<p><!-- BEGIN GENERATED: sdk-examples digitalhub.entities.delete_containerimage -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><strong>Examples:</strong></p>
+<p>Delete one version by key:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">dh</span><span class="o">.</span><span class="n">delete_containerimage</span><span class="p">(</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="s2">"store://my-project/containerimage/container-image/my-image:123e4567-e89b-42d3-a456-426614174000"</span><span class="p">,</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="p">)</span>
 </span></code></pre></div>
 <p>Delete one version by name and project:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.delete_containerimage--__span-1-1"><a id="digitalhub.entities.delete_containerimage--__codelineno-1-1" name="digitalhub.entities.delete_containerimage--__codelineno-1-1" href="#digitalhub.entities.delete_containerimage--__codelineno-1-1"></a><span class="n">dh</span><span class="o">.</span><span class="n">delete_containerimage</span><span class="p">(</span>
-</span><span id="digitalhub.entities.delete_containerimage--__span-1-2"><a id="digitalhub.entities.delete_containerimage--__codelineno-1-2" name="digitalhub.entities.delete_containerimage--__codelineno-1-2" href="#digitalhub.entities.delete_containerimage--__codelineno-1-2"></a>    <span class="s2">"my-image"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.delete_containerimage--__span-1-3"><a id="digitalhub.entities.delete_containerimage--__codelineno-1-3" name="digitalhub.entities.delete_containerimage--__codelineno-1-3" href="#digitalhub.entities.delete_containerimage--__codelineno-1-3"></a>    <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.delete_containerimage--__span-1-4"><a id="digitalhub.entities.delete_containerimage--__codelineno-1-4" name="digitalhub.entities.delete_containerimage--__codelineno-1-4" href="#digitalhub.entities.delete_containerimage--__codelineno-1-4"></a>    <span class="n">entity_id</span><span class="o">=</span><span class="s2">"123e4567-e89b-42d3-a456-426614174000"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.delete_containerimage--__span-1-5"><a id="digitalhub.entities.delete_containerimage--__codelineno-1-5" name="digitalhub.entities.delete_containerimage--__codelineno-1-5" href="#digitalhub.entities.delete_containerimage--__codelineno-1-5"></a><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">dh</span><span class="o">.</span><span class="n">delete_containerimage</span><span class="p">(</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="s2">"my-image"</span><span class="p">,</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">,</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">entity_id</span><span class="o">=</span><span class="s2">"123e4567-e89b-42d3-a456-426614174000"</span><span class="p">,</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">)</span>
 </span></code></pre></div>
 <p>Delete all versions by name:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.delete_containerimage--__span-2-1"><a id="digitalhub.entities.delete_containerimage--__codelineno-2-1" name="digitalhub.entities.delete_containerimage--__codelineno-2-1" href="#digitalhub.entities.delete_containerimage--__codelineno-2-1"></a><span class="n">dh</span><span class="o">.</span><span class="n">delete_containerimage</span><span class="p">(</span>
-</span><span id="digitalhub.entities.delete_containerimage--__span-2-2"><a id="digitalhub.entities.delete_containerimage--__codelineno-2-2" name="digitalhub.entities.delete_containerimage--__codelineno-2-2" href="#digitalhub.entities.delete_containerimage--__codelineno-2-2"></a>    <span class="s2">"my-image"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.delete_containerimage--__span-2-3"><a id="digitalhub.entities.delete_containerimage--__codelineno-2-3" name="digitalhub.entities.delete_containerimage--__codelineno-2-3" href="#digitalhub.entities.delete_containerimage--__codelineno-2-3"></a>    <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">,</span>
-</span><span id="digitalhub.entities.delete_containerimage--__span-2-4"><a id="digitalhub.entities.delete_containerimage--__codelineno-2-4" name="digitalhub.entities.delete_containerimage--__codelineno-2-4" href="#digitalhub.entities.delete_containerimage--__codelineno-2-4"></a>    <span class="n">delete_all_versions</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-</span><span id="digitalhub.entities.delete_containerimage--__span-2-5"><a id="digitalhub.entities.delete_containerimage--__codelineno-2-5" name="digitalhub.entities.delete_containerimage--__codelineno-2-5" href="#digitalhub.entities.delete_containerimage--__codelineno-2-5"></a><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">dh</span><span class="o">.</span><span class="n">delete_containerimage</span><span class="p">(</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="s2">"my-image"</span><span class="p">,</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    <span class="n">project</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">,</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="n">delete_all_versions</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="p">)</span>
 </span></code></pre></div>
-
-
-    </div>
-
-</div></div>
+<!-- END GENERATED: sdk-examples digitalhub.entities.delete_containerimage -->
+</div>
 </div>
 </div>
 </details>

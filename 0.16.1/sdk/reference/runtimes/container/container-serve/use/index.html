@@ -51,11 +51,11 @@
       
     
     
-      <link rel="stylesheet" href="../../../../../assets/_mkdocstrings.css">
-    
       <link rel="stylesheet" href="../../../../../stylesheets/cards.css">
     
       <link rel="stylesheet" href="../../../../../stylesheets/tables.css">
+    
+      <link rel="stylesheet" href="../../../../../stylesheets/sdk-reference.css">
     
       <link rel="stylesheet" href="../../../../../../../stylesheets/portal_selection.css">
     
@@ -152,12 +152,6 @@
               
               
                 
-                  <a href="https://scc-digitalhub.github.io/docs/0.17/sdk">0.17
-                    
-                  </a>
-                
-              
-                
               
                 
                   <a href="https://scc-digitalhub.github.io/docs/0.16/sdk">0.16
@@ -175,6 +169,12 @@
               
                 
                   <a href="https://scc-digitalhub.github.io/docs/0.14/sdk">0.14
+                    
+                  </a>
+                
+              
+                
+                  <a href="https://scc-digitalhub.github.io/docs/0.13/sdk">0.13
                     
                   </a>
                 
@@ -12261,113 +12261,62 @@
 <p>Invoke the endpoint exposed by a running service with the Run's <code>invoke()</code> method.</p>
 <details class="example">
 <summary>invoke</summary>
-
-
-<div class="doc doc-object doc-function">
-
-
-
-<a id="digitalhub.entities.run._base.entity.ServeRunMixin.invoke"></a>
-    <div class="doc doc-contents first">
-
-        <p>Call the service of the run.</p>
+<p><!-- BEGIN GENERATED: sdk-member digitalhub.entities.run._base.entity.ServeRunMixin.invoke -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<h6 class="sdk-toc-entry" id="digitalhub.entities.run._base.entity.ServeRunMixin.invoke">invoke</h6>
+<p>Call the service of the run.</p>
 <p>The service is called directly when it answers, for example from
 inside the cluster; otherwise through the proxy in front of the
 cluster, configured with <code>DHCORE_PROXY</code>, with the credentials of
 the SDK. The first call finds out which, and the run remembers it.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>method</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span> | None</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>HTTP method. Defaults to POST when <code>data</code> or <code>json</code> is given,
-otherwise to GET.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>path</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span> | None</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Path on the service, for example <code>/v2/models/model/infer</code>.
-Defaults to the root of the service.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>**kwargs</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Keyword arguments of <code>requests.request()</code>.</p>
-              </div>
-            </td>
-            <td>
-                  <code>{}</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="requests.Response">Response</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Response of the service.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></details>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>method</code></td>
+<td><code>str | None</code></td>
+<td>HTTP method. Defaults to POST when <code>data</code> or <code>json</code> is given, otherwise to GET.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td><code>str | None</code></td>
+<td>Path on the service, for example <code>/v2/models/model/infer</code>. Defaults to the root of the service.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>**kwargs</code></td>
+<td><code>dict</code></td>
+<td>Keyword arguments of <code>requests.request()</code>.</td>
+<td><code>{}</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Response</code></td>
+<td>Response of the service.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-member digitalhub.entities.run._base.entity.ServeRunMixin.invoke -->
+</details>
 <div class="runtime-page-navigation">
 <p><a class="md-button" href="../run/">Run</a></p>
 <p><a class="md-button" href="../action/">Action</a></p>

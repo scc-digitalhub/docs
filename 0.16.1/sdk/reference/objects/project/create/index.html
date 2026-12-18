@@ -51,11 +51,11 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/_mkdocstrings.css">
-    
       <link rel="stylesheet" href="../../../../stylesheets/cards.css">
     
       <link rel="stylesheet" href="../../../../stylesheets/tables.css">
+    
+      <link rel="stylesheet" href="../../../../stylesheets/sdk-reference.css">
     
       <link rel="stylesheet" href="../../../../../../stylesheets/portal_selection.css">
     
@@ -152,12 +152,6 @@
               
               
                 
-                  <a href="https://scc-digitalhub.github.io/docs/0.17/sdk">0.17
-                    
-                  </a>
-                
-              
-                
               
                 
                   <a href="https://scc-digitalhub.github.io/docs/0.16/sdk">0.16
@@ -175,6 +169,12 @@
               
                 
                   <a href="https://scc-digitalhub.github.io/docs/0.14/sdk">0.14
+                    
+                  </a>
+                
+              
+                
+                  <a href="https://scc-digitalhub.github.io/docs/0.13/sdk">0.13
                     
                   </a>
                 
@@ -12216,195 +12216,93 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Function documentation</label><label for="__tabbed_1_2">Example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>Create a new project entity.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>name</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project name.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>description</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Human-readable project description.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>labels</code>
-            </td>
-            <td>
-                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project labels.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>config</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>DHCore environment configuration.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>source</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Local project context folder. Defaults to the current directory.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>setup_kwargs</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Keyword arguments passed to <code>setup_project</code>.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>extensions</code>
-            </td>
-            <td>
-                  <code><span title="list">list</span>[<span title="dict">dict</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Extensions that Core creates with the entity, as <code>{name, kind, **spec}</code>:
-the name is optional and every other field goes in the spec.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="digitalhub.entities.project._base.entity.Project">Project</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Created project entity.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc-no-examples digitalhub.entities.new_project -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.new_project"></a></p>
+<p>Create a new project entity.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>str</code></td>
+<td>Project name.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>str</code></td>
+<td>Human-readable project description.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>labels</code></td>
+<td><code>list[str]</code></td>
+<td>Project labels.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td><code>dict</code></td>
+<td>DHCore environment configuration.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td><code>str</code></td>
+<td>Local project context folder. Defaults to the current directory.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>setup_kwargs</code></td>
+<td><code>dict</code></td>
+<td>Keyword arguments passed to <code>setup_project</code>.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>extensions</code></td>
+<td><code>list[dict]</code></td>
+<td>Extensions to apply to the project.</td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Project</code></td>
+<td>Created project entity.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc-no-examples digitalhub.entities.new_project -->
+</div>
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-
-
-<p><span class="doc-section-title">Examples:</span></p>
-    <p>Create a project:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.new_project--__span-0-1"><a id="digitalhub.entities.new_project--__codelineno-0-1" name="digitalhub.entities.new_project--__codelineno-0-1" href="#digitalhub.entities.new_project--__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="digitalhub.entities.new_project--__span-0-2"><a id="digitalhub.entities.new_project--__codelineno-0-2" name="digitalhub.entities.new_project--__codelineno-0-2" href="#digitalhub.entities.new_project--__codelineno-0-2"></a>
-</span><span id="digitalhub.entities.new_project--__span-0-3"><a id="digitalhub.entities.new_project--__codelineno-0-3" name="digitalhub.entities.new_project--__codelineno-0-3" href="#digitalhub.entities.new_project--__codelineno-0-3"></a><span class="n">project</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">new_project</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">)</span>
+<p><!-- BEGIN GENERATED: sdk-examples digitalhub.entities.new_project -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><strong>Examples:</strong></p>
+<p>Create a project:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">project</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">new_project</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"my-project"</span><span class="p">)</span>
 </span></code></pre></div>
-
-
-    </div>
-
-</div></div>
+<!-- END GENERATED: sdk-examples digitalhub.entities.new_project -->
+</div>
 </div>
 </div>
 </details>
@@ -12415,195 +12313,93 @@ the name is optional and every other field goes in the spec.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Function documentation</label><label for="__tabbed_2_2">Example</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-        <p>Get a project entity or create it if it does not exist.</p>
-
-
-<p><span class="doc-section-title">Parameters:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Type</th>
-          <th>Description</th>
-          <th>Default</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                <code>name</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project name.</p>
-              </div>
-            </td>
-            <td>
-                <em>required</em>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>description</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Human-readable project description used when creating the project.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>labels</code>
-            </td>
-            <td>
-                  <code><span title="list">list</span>[<span title="str">str</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Project labels used when creating the project.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>config</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>DHCore environment configuration.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>context</code>
-            </td>
-            <td>
-                  <code><span title="str">str</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Local project context folder used when creating the project.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>setup_kwargs</code>
-            </td>
-            <td>
-                  <code><span title="dict">dict</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Keyword arguments passed to <code>setup_project</code>.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
-            <td>
-                <code>extensions</code>
-            </td>
-            <td>
-                  <code><span title="list">list</span>[<span title="dict">dict</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Extensions that Core creates with the entity, as <code>{name, kind, **spec}</code>:
-the name is optional and every other field goes in the spec.</p>
-              </div>
-            </td>
-            <td>
-                  <code>None</code>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    <p><span class="doc-section-title">Returns:</span></p>
-    <table>
-      <thead>
-        <tr>
-          <th>Type</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-          <tr class="doc-section-item">
-            <td>
-                  <code><span title="digitalhub.entities.project._base.entity.Project">Project</span></code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>Retrieved or created project entity.</p>
-              </div>
-            </td>
-          </tr>
-      </tbody>
-    </table>
-
-
-    </div>
-
-</div></div>
+<p><!-- BEGIN GENERATED: sdk-doc-no-examples digitalhub.entities.get_or_create_project -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><a id="digitalhub.entities.get_or_create_project"></a></p>
+<p>Get a project entity or create it if it does not exist.</p>
+<p><strong>Parameters:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>str</code></td>
+<td>Project name.</td>
+<td><em>required</em></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td><code>str</code></td>
+<td>Human-readable project description used when creating the project.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>labels</code></td>
+<td><code>list[str]</code></td>
+<td>Project labels used when creating the project.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>config</code></td>
+<td><code>dict</code></td>
+<td>DHCore environment configuration.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>context</code></td>
+<td><code>str</code></td>
+<td>Local project context folder used when creating the project.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>setup_kwargs</code></td>
+<td><code>dict</code></td>
+<td>Keyword arguments passed to <code>setup_project</code>.</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>extensions</code></td>
+<td><code>list[dict]</code></td>
+<td>Extensions to apply when creating the project.</td>
+<td><code>None</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Project</code></td>
+<td>Retrieved or created project entity.</td>
+</tr>
+</tbody>
+</table>
+<!-- END GENERATED: sdk-doc-no-examples digitalhub.entities.get_or_create_project -->
+</div>
 <div class="tabbed-block">
-
-
-<div class="doc doc-object doc-function">
-
-
-
-
-    <div class="doc doc-contents first">
-
-
-
-<p><span class="doc-section-title">Examples:</span></p>
-    <p>Retrieve a project or create it if it does not exist:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="digitalhub.entities.get_or_create_project--__span-0-1"><a id="digitalhub.entities.get_or_create_project--__codelineno-0-1" name="digitalhub.entities.get_or_create_project--__codelineno-0-1" href="#digitalhub.entities.get_or_create_project--__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
-</span><span id="digitalhub.entities.get_or_create_project--__span-0-2"><a id="digitalhub.entities.get_or_create_project--__codelineno-0-2" name="digitalhub.entities.get_or_create_project--__codelineno-0-2" href="#digitalhub.entities.get_or_create_project--__codelineno-0-2"></a>
-</span><span id="digitalhub.entities.get_or_create_project--__span-0-3"><a id="digitalhub.entities.get_or_create_project--__codelineno-0-3" name="digitalhub.entities.get_or_create_project--__codelineno-0-3" href="#digitalhub.entities.get_or_create_project--__codelineno-0-3"></a><span class="n">project</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_or_create_project</span><span class="p">(</span><span class="s2">"my-project"</span><span class="p">)</span>
+<p><!-- BEGIN GENERATED: sdk-examples digitalhub.entities.get_or_create_project -->
+<!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py --></p>
+<p><strong>Examples:</strong></p>
+<p>Retrieve a project or create it if it does not exist:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">digitalhub</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dh</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">project</span> <span class="o">=</span> <span class="n">dh</span><span class="o">.</span><span class="n">get_or_create_project</span><span class="p">(</span><span class="s2">"my-project"</span><span class="p">)</span>
 </span></code></pre></div>
-
-
-    </div>
-
-</div></div>
+<!-- END GENERATED: sdk-examples digitalhub.entities.get_or_create_project -->
+</div>
 </div>
 </div>
 </details>
