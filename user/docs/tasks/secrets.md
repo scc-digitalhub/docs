@@ -10,6 +10,32 @@ At the level of the project the secrets are represented as key-value pairs. The 
 
 To create a new secret value it is possible to use the Core UI console or directly via API, e.g., using the SDK.
 
+## Secrets or environment variables?
+
+Both reach your code as environment variables, but they are stored differently:
+
+- **Environment variables** (`envs` of a run) are written in clear text in the run's spec: anyone who can read the run, and the administrators, can see them. Use them for plain configuration.
+- **Secrets** are stored apart, in the project's secret store. The run only names them; the value is added to the run's container when it starts. Use them for passwords, tokens and API keys.
+
+The platform's own credentials (core, S3 storage, database) are already present in every run and in every workspace, for the identity of the run's owner: you do not need a secret for them.
+
+## Using secrets in a run
+
+List the names of the secrets in the `secrets` field of the run:
+
+```python
+run = func.run(action="job", secrets=["HF_TOKEN", "EXTERNAL_DB_PASSWORD"])
+```
+
+When the run starts, each secret becomes an environment variable of the container, named after the secret's key, and the code reads it as usual:
+
+```python
+import os
+token = os.environ["HF_TOKEN"]
+```
+
+Name secrets with letters, digits and underscores, as valid environment variable names (`HF_TOKEN`, not `hf-token`). Avoid the names of the platform's variables (for example those starting with `DHCORE_`, `AWS_` or `DB_`): when they clash, the platform value wins.
+
 ## Creating and Managing Secrets via UI
 
 Core console can be used to manage project secrets. To create a new one, it is necessary to provide a secret key and a value to be stored.

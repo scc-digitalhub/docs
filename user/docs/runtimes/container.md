@@ -15,7 +15,7 @@ To customize the image to a specific context, it is possible to perform a ``buil
 
 When the run is created, it is possible to specify the following information:
 
-- resource configuration (see [here](../tasks/run-resources.md) for details about configuring run resources)
+- resource configuration (see [Kubernetes Resources](../tasks/kubernetes-resources.md) for details about configuring run resources)
 - file system properties (e.g., ``run_as_user``, ``fs_group``, ``run_as_group``)
 - container arguments defining the specific execution parameters to pass to the container entry point or command.
 

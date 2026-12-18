@@ -12,7 +12,18 @@ To deploy one of these tools, click its corresponding *Use template* button. It 
 
 Once a component has been created, it will appear under the *Workspaces* tab, but may take a few minutes before it's *Running*. Then, you can click on it to open its overview, and access the tools it offers by using the buttons above the logs.
 
-Workspaces in Coder contain dependencies and configuration required for applications to run.
+Workspaces in Coder contain dependencies and configuration required for applications to run. Inside a workspace, the platform's clients are already configured: the SDK and the CLI connect to core with your identity, and the S3 storage and database credentials are in the environment.
+
+## What is kept
+
+A workspace is an ephemeral environment with persistent storage:
+
+- your **home folder** is on a disk of its own, sized when the workspace is created. It is kept when the workspace stops and restarts, and deleted with the workspace;
+- **everything else** is reset at every start: packages installed in system folders, files written outside the home folder, running processes.
+
+The home folder is private to the workspace: functions executed as runs, and the other members of your projects, cannot see it. Keep data you want to share, or to use in runs, in the project's storage: see [Storing Data](../data-tasks/storing-data.md).
+
+## Open a terminal
 
 Let's take a look at how to access the workspace in a terminal.
 

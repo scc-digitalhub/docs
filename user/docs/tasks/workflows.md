@@ -36,12 +36,12 @@ Metadata fields are optional and may be updated later.
 
 - **`Description`**: a human-readable description
 - **`Labels`**: list of labels
-- **`Name`**: name of the function
-- **`Audit`**: author of creation and modification
-- **`Embedded`**: flag for embedded metadata
-- **`Openmetadata`**: flag to publish metadata
-- **`Relationships`**: relationships with other entities
-- **`Versioning`**: version of the function
+- **`Name`**: name of the workflow
+- **`Audit`**: who created and last updated the workflow, and when (filled in by the platform)
+- **`Embedded`**: whether the workflow is listed in full inside the project's definition, or only by its reference and base metadata
+- **`Openmetadata`**: whether to publish the workflow's metadata to OpenMetadata, when the platform integrates it
+- **`Relationships`**: links to other objects, such as the run that produced it (see [Lineage](../concepts.md#lineage))
+- **`Versioning`**: a version label for this version of the workflow
 
 In case of a `hera` workflow, the source code and handler fields are required as well.
 

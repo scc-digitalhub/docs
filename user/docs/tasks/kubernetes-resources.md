@@ -4,7 +4,7 @@ When it come to execution of AI tasks, either batch jobs or model serving, it is
 
 For this purpose, the platform relies on Kubernetes functionalities and resource definitions. More specifically, the run configuration may have specific requirements for:
 
-- volumes (Persistent Volume Claims and Config Maps)
+- volumes, created for the run or shared within the project
 - HW resources in terms of CPU and memory requests and limits, numbers of GPUs
 - Additional secrets and environment variables to be associated with the execution
 
@@ -56,11 +56,20 @@ run = func.run(
 In order to provide such definitions, users can leverage the SDK or the Core UI to programmatically or interactively define their request.
 Please see the [Kubernetes Resources](https://scc-digitalhub.github.io/sdk-docs/runtimes/kubernetes-resources/) section of the documentation for more information.
 
+Without any `resources`, a run gets the platform's default request, `100m` CPU and `256Mi` memory in the default configuration: enough for a small script, not for loading a dataset or a model. Size your runs explicitly.
+
 
 ### Resource templates and profiles
 
 It is possible to rely on a set of preconfigured HW profiles defined during the platform deployment. 
 The profile allow for abstracting the platform users from the underlying complexity. Each profile corresponds to a specific resource configuration that defines a combination of requirements. For example, the profile may define a specific type of GPU, memory, and CPUs to be used. In this case it is sufficient to specify the corresponding profile name in the run execution configuration to allocate the corresponding resources.
+
+To list the profiles defined on your platform, open the *Profiles* page from the console's home menu, or read `/.well-known/k8s-profiles` on the core endpoint. A profile can set:
+
+- CPU, memory and GPU requests and limits;
+- node selectors, tolerations, affinity, runtime class and priority class, for example to target a GPU type;
+- volumes and labels;
+- default values for the run spec.
 
 To specify a profile from a Jupyter workspace using the SDK, you can define the run as follows:
 
@@ -69,7 +78,6 @@ train_run = func.run(
     action="job",
     inputs={"input1": value},
     profile="1xa100",  # selected hardware profile
-    resources={"mem": "6Gi"},
     volumes=[{
         "volume_type": "persistent_volume_claim",
         "name": "train-volume",
@@ -83,9 +91,12 @@ train_run = func.run(
 
 The mechanism of profiles is described in the administration section of the documentation and is managed by the platform admins. Please see [Resource templates](https://scc-digitalhub.github.io/docs/admin/) section of the documentation for more information.
 
-Please note that the requirements defined in the template have priority over those defined by the user and are not overwritten.
+!!! warning "A profile wins over `resources`"
+    When a run names a profile, the profile's CPU, memory and GPU requests and limits **replace** those written in `resources`. To get more memory than a profile gives, pick a larger profile instead of adding `resources`.
 
+    Without `profile`, the platform applies its `default` profile when the administrators define one. A profile name that does not exist fails the run with `Template <profile> not found`.
 
+Node selectors, tolerations and affinity cannot be set on a run directly: they come from profiles.
 
 ## Available resources
 
@@ -93,9 +104,9 @@ The section lists all the resources available to users for runs.
 
 ### Volumes
 
-Users can ask for a persistent volume claim (pvc) to be created and mounted on the container being launched by the task.
-You need to declare the volume type as `persistent_volume_claim`, a name for the PVC for the user (e.g., `my-pvc`), the mount path on the container and a spec with the size of the PV to be reserved.
-The platform will create the volume and bind it to the pod lifecycle.
+Users can ask for volumes to be mounted on the container being launched by the task. Each volume is declared with a `volume_type`, a `name`, a `mount_path` on the container and a `spec`.
+
+The most common case is a disk for the run: declare the volume type as `persistent_volume_claim`, a name (e.g., `my-pvc`), the mount path and the size to reserve. The platform creates the claim for the run and **deletes it together with the run's resources**, when the run completes or fails: despite the name, the volume does not outlive the run. Use it as working disk space, and save anything you need to keep to the project's storage (see [Storing Data](../data-tasks/storing-data.md)).
 
 ```yaml
 volumes:
@@ -123,7 +134,18 @@ run = func.run(
 )
 ```
 
-Note: the platform can be configured to block the usage of pre-existing volumes for security reasons. Volumes created by the platform for specific runs as ReadWriteOnce and used exclusively by the platform.
+The supported volume types are:
+
+| `volume_type` | What the platform does | `spec` keys |
+| :--- | :--- | :--- |
+| `persistent_volume_claim` | creates a claim for the run (`ReadWriteOnce`), deleted with the run's resources | `size` (default `2Gi`), `storage_class` |
+| `ephemeral` | creates a volume removed with the run's pod | `size`, `storageClass` |
+| `empty_dir` | mounts an empty folder, removed with the pod | `sizeLimit` (default `128Mi`) |
+| `shared_volume` | mounts an existing claim of the project, labelled `dhcore/project=<project>` by the administrators | `claimName` (default: the volume name) |
+
+Every volume also accepts `spec.subPath`, the folder of the volume to mount. Config maps and Kubernetes secrets cannot be mounted as volumes.
+
+Note: the platform can be configured to block the usage of pre-existing volumes for security reasons. A `shared_volume` whose claim does not exist, or belongs to another project, fails the run.
 
 ### Hardware Resources
 
@@ -135,6 +157,10 @@ Supported resources are:
 - **RAM memory**
 - **GPU**
 - **Disk**
+
+Each value is a string made of an integer and an optional unit, such as `"500m"`, `"2"` or `"4Gi"`. Fractions are rejected: write `"500m"`, not `"0.5"`.
+
+The values are *requests*: the platform reserves them for the run and derives the limits. The memory limit is the request times a small tolerance (`1.1` by default): a process that goes past it is killed by Kubernetes (`OOMKilled`). If a profile is set, its values replace these.
 
 #### CPU
 To request a specific amount of CPU for the run, declare the resource type as `cpu` and specify requested value.
@@ -195,6 +221,8 @@ run = func.run(
 
 To request disk resources for the run, specify the resource type `disk` and set the requested value.
 
+The disk is not added to the container's root filesystem: the platform creates a temporary volume of that size and mounts it at **`/shared`**. Write large temporary files there; the volume is removed with the run.
+
 ```yaml
 resources:
   disk: 10Gi
@@ -212,7 +240,7 @@ run = func.run(
 
 ### Secrets
 
-Users can request a secret injection into the run being launched by passing the identifier inside the `secrets` field.
+Users can request a secret injection into the run being launched by passing the name of a [project secret](secrets.md) inside the `secrets` field. Each secret reaches the code as an **environment variable**, named after the secret's key.
 Secrets must be stored via the platform: externally defined secrets (for example in k8s) are not accessible to users for security reasons.
 
 ```yaml
@@ -232,7 +260,11 @@ run = func.run(
 
 ### Envs
 
-User can inject environment variables injection into the container being launched by passing definition of variables as key/value inside the `envs` field.
+Users can inject environment variables into the container being launched by passing definition of variables as key/value inside the `envs` field. Values must be non-empty strings: quote numbers and booleans (`value: "4"`).
+
+Environment variables are stored in clear text in the run's spec, visible to anyone who can read the run and to the administrators. Never put passwords or tokens in `envs`: use [secrets](#secrets).
+
+The platform already sets its own variables in every run: the endpoints and credentials for core, the S3 storage and the database (for the run's owner), `PROJECT_NAME` and `RUN_ID` in most runtimes. You do not need to pass them.
 
 ```yaml
 envs:

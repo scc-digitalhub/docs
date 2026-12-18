@@ -14,7 +14,7 @@ To access the different components of the platform start from the [landing page]
 - To see and manage the relevant Kubernetes resources (e.g., services, jobs, secrets), as well as custom resources of the platform (e.g., databases, S3 buckets, data services), use **Kubernetes Resource Manager**. The operations and the functionality of the tool are described in the [Resource Management with KRM](./components/resourcemanager.md) section of the documentation.
 - If you perform ML task with the Python runtime, you can prepare data, create and log ML Models using DH Core (see, e.g., [Python Runtime](./runtimes/python.md) if you want to use python operations through DHCore). 
 - Use **Core** Serverless platform to deploy and expose Python functions or ML Models in different formats as services within the platform.
-- It is possible to organize the data and ML operations in complex pipelines. Currently the platform relies on **Kubeflow Pipelines** specification for this purpose, orchestrating the activities as single Kubernetes Jobs. See more on this in the corresponding [Pipelines](./tasks/workflows.md) section.
+- It is possible to organize the data and ML operations in complex pipelines. Pipelines are written in Python with **Hera** and executed by Argo Workflows, each step running as a function run on Kubernetes. See more on this in the corresponding [Pipelines](./tasks/workflows.md) section.
 
 ## Tutorials
 

@@ -85,7 +85,7 @@ Data is the foundation of ML systems, and a key aspect of every analytical proce
 
 The platform adopts an unified approach, and integrates:
 
-* a **data lake-house** (*Minio*) as persistence store, for immutable data, both structured and unstructured, with high performance and scalability
+* a **data lake-house** (S3-compatible object storage) as persistence store, for immutable data, both structured and unstructured, with high performance and scalability
 
 * a **database** (*PostgreSQL*) as operational store, for high velocity and mutable data, with ACID transactions, geo-spatial and time-series extensions and horizontal scalability
 
@@ -205,17 +205,7 @@ The platform integrates a suite of tools aimed at covering the full span of oper
 The job of a ML engineer is mostly carried out inside an interactive compute environment, where the user performs all the operations related to data preparation, feature extraction, model training and evaluation.
 The platform adopts JupyterLab, along with ML a range of frameworks, as interactive compute environment, delivering a pre-configured, fully adaptable workspace for ML tasks.
 
-### MLOps: Data and features
-
-Datasets are usually pre-processed by domain experts to define and extract features.
-
-By adopting a full-fledged feature store (under development), the platform lets developers:
-
-* easily define features during training
-* re-use them during serving
-* ensuring that the very same features are used during the whole ML life-cycle
-
-### MLOps: Model training and AutoML
+### MLOps: Model training
 
 Model training is a complex task, which requires deep knowledge of the ML model, the underlying library and the execution environment.
 
@@ -223,9 +213,7 @@ By integrating the most used ML frameworks, the platform lets developers focus o
 
 * tracking experiments and runs
 * collecting and evaluating metrics
-* performing hyperparameter optimization (with distributed GridSearch)
-
-With AutoML, supported models are automatically trained and optimized based on data and features, and eventually deployed as services in a fully automated way.
+* performing hyperparameter optimization
 
 ### MLOps: ML services
 
@@ -235,6 +223,5 @@ The platform supports a unified Model Server, which can expose any model built u
 
 * multi-step computation
 * model composition
-* feature access
 * performance tracking
 * drift tracking and analysis

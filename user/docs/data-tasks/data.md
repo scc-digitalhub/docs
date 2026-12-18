@@ -7,7 +7,7 @@ Specifically, the platform natively supports two types of storages:
 - *persistence* object storage (datalake S3 Minio), which manages immutable data in the form of files.
 - *operational* relational data storage (PostgreSQL database), which is used for efficient querying of mutable data. *Postgres* is rich with extensions, most notably for geo-spatial and time-series data.
 
-The data is represented in the platform as entities of different types, such as *data item* or *artifact*, depending on its usage and format.
+The data is represented in the platform as entities of different types, such as *data item* or *artifact*, depending on its usage and format. To choose between versioned data items, database tables and plain files, read [Storing Data](storing-data.md) first.
 
 Each data entity may be accessed and manipulated by the platform via UI or using the API, for example with SDK.
 
@@ -47,11 +47,11 @@ Other fields are optional and may be updated later.
 - (Metadata) **`Description`**: a human-readable description of the artifact
 - (Metadata) **`Labels`**: list of labels
 - (Metadata) **`Name`**: name of the artifact
-- (Metadata) **`Audit`**: author of creation and modification
-- (Metadata) **`Embedded`**: flag for embedded metadata
-- (Metadata) **`Openmetadata`**: flag to publish metadata
-- (Metadata) **`Relationships`**: relationships with other entities
-- (Metadata) **`Versioning`**: version of the function
+- (Metadata) **`Audit`**: who created and last updated the artifact, and when (filled in by the platform)
+- (Metadata) **`Embedded`**: whether the artifact is listed in full inside the project's definition, or only by its reference and base metadata
+- (Metadata) **`Openmetadata`**: whether to publish the artifact's metadata to OpenMetadata, when the platform integrates it
+- (Metadata) **`Relationships`**: links to other objects, such as the run that produced it (see [Lineage](../concepts.md#lineage))
+- (Metadata) **`Versioning`**: a version label for this version of the artifact
 - (Spec) **`Source path`**: local path to the artifact, used in case of upload into remote storage
 
 #### Read
@@ -110,18 +110,21 @@ Other fields are optional and may be updated later:
 - (Metadata) **`Description`**: a human-readable description
 - (Metadata) **`Labels`**: list of labels
 - (Metadata) **`Name`**: name of the data item
-- (Metadata) **`Audit`**: author of creation and modification
-- (Metadata) **`Embedded`**: flag for embedded metadata
-- (Metadata) **`Openmetadata`**: flag to publish metadata
-- (Metadata) **`Relationships`**: relationships with other entities
-- (Metadata) **`Versioning`**: version of the function
+- (Metadata) **`Audit`**: who created and last updated the data item, and when (filled in by the platform)
+- (Metadata) **`Embedded`**: whether the data item is listed in full inside the project's definition, or only by its reference and base metadata
+- (Metadata) **`Openmetadata`**: whether to publish the data item's metadata to OpenMetadata, when the platform integrates it
+- (Metadata) **`Relationships`**: links to other objects, such as the run that produced it (see [Lineage](../concepts.md#lineage))
+- (Metadata) **`Versioning`**: a version label for this version of the data item
 
 ##### Kind
 
-There are 2 possible kinds for dataitems:
+There are 3 possible kinds for dataitems:
 
-- **`Dataitem`**: indicates it is a generic data item. There are no specific attributes in the creation page.
-- **`table`**: indicates that the data item points to a table. The optional parameter is the schema of the table in [table_schema](https://specs.frictionlessdata.io/table-schema/) format.
+- **`dataitem`**: a generic data item, of any format. There are no specific attributes in the creation page.
+- **`table`**: tabular data, either files (CSV, Parquet) or a database table (`sql://` path). The optional parameter is the schema of the table in [table_schema](https://specs.frictionlessdata.io/table-schema/) format.
+- **`croissant`**: a dataset described with [Croissant](https://docs.mlcommons.org/croissant/), a metadata format for ML datasets.
+
+See [Storing Data](storing-data.md) for when to use each kind and which storage to choose.
 
 #### Read
 

@@ -108,7 +108,7 @@ When a service run is in a **RUNNING** state and provides an Inference V2 endpoi
 
 <!-- Screenshot: Show the InferenceV2 Client dialog with health chips and the Inference tab active -->
 
-If the service does not expose an Inference V2 endpoint, the console will use the standard [HTTP Client](../tasks/services.md#http-client) or the [Chat Client](../runtimes/chat-client.md), depending on the service type.
+If the service does not expose an Inference V2 endpoint, the console will use the standard [HTTP Client](../tasks/services.md#http-client) or the [Chat Client](serving-generative-models.md#chat-client), depending on the service type.
 
 ### Health Monitoring
 
@@ -221,8 +221,8 @@ On the DigitalHub platform, machine learning models can be served using multiple
 
 | Runtime           | Example Tasks                                          | Console Client                                           |
 | ----------------- | ------------------------------------------------------ | -------------------------------------------------------- |
-| sklearnserve      | classification, regression, clustering                 | [InferenceV2 Client](../runtimes/inference-v2-client.md) |
-| mlflowserve       | multi-framework serving, model versioning, A/B testing | [InferenceV2 Client](../runtimes/inference-v2-client.md) |
+| sklearnserve      | classification, regression, clustering                 | [InferenceV2 Client](#inferencev2-client) |
+| mlflowserve       | multi-framework serving, model versioning, A/B testing | [InferenceV2 Client](#inferencev2-client) |
 | python serverless | custom model serving                                   | [HTTP Client](../tasks/services.md#http-client)          |
 | openinference     | custom model serving with Open Inference v2 protocol   | [HTTP Client](../tasks/services.md#http-client)          |
 

@@ -20,7 +20,7 @@ dhcli login
 
 
 
-In-detail descriptions of available commands can be found in [this dedicated section](../commands.md).
+In-detail descriptions of available commands can be found in [this dedicated section](commands.md).
 
 ## Common scenarios
 

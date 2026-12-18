@@ -71,14 +71,14 @@ The service is not exposed to the user's browser: access is mediated by the cons
 
 In addition to the standard HTTP client, the console provides specialized clients for specific model-serving scenarios. The appropriate client is automatically selected based on the service type:
 
-- **[Chat Client](../runtimes/chat-client.md)** — An interactive chat interface for LLM models served with OpenAI-compatible APIs. Used with HuggingFace Serve and KubeAI Text runtimes.
+- **[Chat Client](../ml-tasks/serving-generative-models.md#chat-client)** — An interactive chat interface for LLM models served with OpenAI-compatible APIs. Used with HuggingFace Serve and KubeAI Text runtimes.
 - **[InferenceV2 Client](../ml-tasks/serving-ml-models.md#inferencev2-client)** — A client for Open Inference v2 services, including MLflow Serve, Scikit-learn Serve, OpenInference and TVM Serve. It uses the model name and URLs reported by the Run.
 
 ## Exposing services externally
 
 Various APIs and services (e.g., PostgREST or Dremio data services, serverless functions, ML services) may be exposed externally, outside of the platform, on a public domain of the platform. Using KRM, the operation amounts to defining a new gateway (HTTPRoute resource) that will be transformed into the corresponding ingress routing specification.
 
-![KRM HTTP Route create image](../../images/krm/krm_httproute.jpg)
+![KRM HTTP Route create image](../images/krm/krm_httproute.jpg)
 
 To create a new gateway, provide the following:
 

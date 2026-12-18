@@ -12,6 +12,8 @@ By default, every content registered in the catalog will be stored under a path 
 
 Do note that adding/moving/removing files from those paths will probably result in an inconsistent data layout: do it at your risk.
 
+Files stored outside those paths are *bare files*: part of the project, but without versions, metadata or lineage. See [Storing Data](storing-data.md#bare-files) for when to use them.
+
 ## Key Features
 
 * **Hierarchical Navigation:**

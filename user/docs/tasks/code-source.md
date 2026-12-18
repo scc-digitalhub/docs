@@ -104,14 +104,16 @@ When a git repository is specified, the function try to clone the repository and
 
 ##### Credentials
 
-You may need credentials to access the repository. The credentials can be specified in three environment variables: `GIT_TOKEN`, `GIT_USER`and `GIT_PASSWORD`.
+You may need credentials to access the repository. They are read from environment variables: `GIT_TOKEN`, or `GIT_USERNAME` and `GIT_PASSWORD`. Token auth is recommended and takes precedence over basic auth. Please also verify that the repo provider supports basic auth.
 
-!!! note
-    You **must** set the env variable **before** defining the function. Token auth is recommended and takes precedence over basic auth. Please also verify that the repo provider supports basic auth.
+Where the variables must be set depends on where the code is fetched:
+
+- **Runs executed by the platform**: the repository is cloned when the run starts, inside the run's container. Store the credentials as [project secrets](secrets.md) named `GIT_TOKEN` (or `GIT_USERNAME` and `GIT_PASSWORD`) and list them in the run's `secrets`.
+- **Local execution** (`local_execution=True`): the SDK clones the repository in your own environment, so set the variables there before running the function, as in the examples below.
 
 ###### Token
 
-The token is a plain string. It will be passed in the URL according to the git provider.
+The token is a plain string. It will be passed according to the git provider.
 
 Example:
 
@@ -125,12 +127,18 @@ os.environ["GIT_TOKEN"] = "glpat..."
 # function definition
 ```
 
+For a run executed by the platform, pass the secret instead:
+
+```python
+run = func.run(action="job", secrets=["GIT_TOKEN"])
+```
+
 ###### User and password
 
 User and password are plain strings.
 
 ```python
-os.environ["GIT_USER"] = "some-user"
+os.environ["GIT_USERNAME"] = "some-user"
 os.environ["GIT_PASSWORD"] = "some-password"
 
 # function definition

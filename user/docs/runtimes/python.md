@@ -21,7 +21,7 @@ Here the function 'test' defines a simple transformation of an external CSV file
 
 When the action run is created, it is possible to specify the following information
 
-- resource configuration (see [here](../tasks/run-resources.md) for details about configuring run resources)
+- resource configuration (see [Kubernetes Resources](../tasks/kubernetes-resources.md) for details about configuring run resources)
 - parameters as a key-value dictionary (to be passed in input to the Job execution or to ``init`` operation of the Service execution)
 - inputs as a key-value dictionary with the references to the platform entities (more precisely, their unique ``key`` values), such as artifacts or dataitems. They are treated explicitly by the platform and allow for reconstructing the lineage of data within the project.
 

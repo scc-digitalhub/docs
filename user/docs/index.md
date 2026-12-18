@@ -18,3 +18,5 @@ To support this functionality, the platform relies on scalable Kubernetes platfo
 - [Quick Start](quickstart.md). Bring the platform up and explore it in few minutes!
 - [Installation](installation.md). Learn how to install, configure, and manage the platform in different settings.
 - [Overview](architecture.md). Deep dive into the platform functionality, architecture, components, and functionality.
+- [Core Concepts](concepts.md). Understand projects, the catalog, data and runs: the ideas behind every task.
+- [FAQ](faq.md). Answers to the most frequent questions.

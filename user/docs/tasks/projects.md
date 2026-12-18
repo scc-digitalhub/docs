@@ -52,7 +52,7 @@ This dashboard shows a summary of the resources associated with the project and 
 - **`Functions and code`**: number and list of latest functions
 - **`Models`**: number and list of latest models
 - **`Data items`**: number and list of latest data items
-- **`Artifacts`**: number and list of latest workflows
+- **`Artifacts`**: number and list of latest artifacts
 
 You can return to the list of projects at any time by clicking *Projects* at the bottom of the left menu, or switch directly to a specific project by using the drop-down menu in the upper left of the interface.
 

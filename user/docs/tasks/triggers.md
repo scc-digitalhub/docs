@@ -2,7 +2,7 @@
 
 Triggers define a way for users to describe a set of *conditions* which should result in the execution of a function's task, i.e. a **run**.
 
-Triggers solve the problem of automatically executing a function when a specific condition is achieved, such as a schedule, an event, a change of status of a persisted entity. Their purpose is to let users define simple *automations*, which execute a task based on a given variable input, following the  not to implement *pipelines*.
+Triggers solve the problem of automatically executing a function when a specific condition is achieved, such as a schedule, an event, a change of status of a persisted entity. Their purpose is to let users define simple *automations*, which execute a task based on a given variable input. Triggers are not meant to implement *pipelines*: use [workflows](workflows.md) for that.
 
 Every trigger must be bound to a specific function's task: when the trigger *fires*, the result will be an execution of that very specific task, i.e. a **run**.
 
@@ -84,7 +84,7 @@ For example:
 
 ```yaml
 spec: 
-    schedule: 0 * 0 ? * * * #every minute
+    schedule: 0 * * ? * * * #every minute
 
 ```
 
@@ -138,7 +138,7 @@ Triggers can be managed via the user console, by navigating to the function's ta
 
 ![Trigger form](../images/console/trigger-create.png)
 
-Template parameters can be filled in under the *Task* and *Run* sections, using variable expansion via `{VAR}` when needed.
+Template parameters can be filled in under the *Task* and *Run* sections. Where a value comes from the event, write a Mustache placeholder as described in [Templates and inputs](#templates-and-inputs), for example `{{input.key}}`.
 
 ![Trigger params](../images/console/trigger-params.png)
 

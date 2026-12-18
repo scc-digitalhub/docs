@@ -2,18 +2,20 @@
 
 **Functions** are the logical description of something that the platform may execute and track for you. A function may represent code to run as a job, an ML model inference to be used as batch procedure or as a service, a data validation, etc.
 
-In the platform we perform **actions** over functions (also referred to as "tasks"), such as job execution, deploy, container image build. A single action execution is called **run**, and the platform keeps track of these runs, with metadata about function version, operation parameters, and runtime parameters for a single execution.
+In the platform we perform **actions** over functions, such as job execution, deploy, container image build. The pairing of a function with an action is a **task** (for example `python+job`), which the platform creates for you. A single execution of an action is called **run**, and the platform keeps track of these runs, with metadata about function version, operation parameters, and runtime parameters for a single execution.
 
 They are associated with a given **runtime**, which implements the actual execution and determines which actions are available. Examples are DBT, Container, Python, etc. Runtimes  are highly specialized components which can translate the representation of a given execution, as expressed in the run, into an actual execution operation performed via libraries, code, external tools etc.
 
 Runtimes define the key point of extension of the platform: new runtimes may be added in order to implement the low-level logic of "translating" the high level operation definition into an executable run. For example, DBT runtime allows for defining the transformation as a task that, given the input table reference,
 produces a dataset appyling the function defined as SQL code. The runtime in this case is responsible for converting the specification and the references to a dedicated Kubernetes Job that runs DBT transformation and stores the corresponding dataset.
 
-The set of the supported runtimes is documented in [Runtimes References section](../runtimes/python.md). Independently of the specific runtime implementation, the flow of actions
+The set of the supported runtimes is documented in [Runtimes Reference section](../runtimes/overview.md). Independently of the specific runtime implementation, the flow of actions
 with respect to the function definition and execution is the following:
 
 - define a new function providing its name, runtime, definition (e.g., source code), and configuration (e.g., dependencies). The function definition is saved by the project. Each change to the function spec creates a new function version so that the executions of different function versions are independently tracked.
-- execute a task over the function providing the configuration of the task (e.g., the K8S resources needed for the execution), the execution parameters and inputs (if any). This creates a new task specification and a new run instance tracked by the platform.
+- run an action of the function, providing the environment of the execution (e.g., the Kubernetes resources it needs), the parameters and the inputs (if any). This creates a new run, tracked by the platform.
+
+See [How Runs Execute](run-execution.md) for what happens during a run and how to write code that works there, and [Monitor and Troubleshoot Runs](observability.md) to follow it.
 
 The definition and execution of the functions may be performed either via UI or via Python SDK.
 
@@ -52,11 +54,11 @@ Metadata fields are optional and may be updated later.
 - **`Description`**: a human-readable description
 - **`Labels`**: list of labels
 - **`Name`**: name of the function
-- **`Audit`**: author of creation and modification
-- **`Embedded`**: flag for embedded metadata
-- **`Openmetadata`**: flag to publish metadata
-- **`Relationships`**: relationships with other entities
-- **`Versioning`**: version of the function
+- **`Audit`**: who created and last updated the function, and when (filled in by the platform)
+- **`Embedded`**: whether the function is listed in full inside the project's definition, or only by its reference and base metadata
+- **`Openmetadata`**: whether to publish the function's metadata to OpenMetadata, when the platform integrates it
+- **`Relationships`**: links to other objects, such as the run that produced it (see [Lineage](../concepts.md#lineage))
+- **`Versioning`**: a version label for this version of the function
 
 Spec fields are specified in the third step and will change depending on the function's kind.
 

@@ -18,11 +18,11 @@ The following examples illustrate typical runtime tasks that can be executed on 
 
 ## Text Generation Tasks
 
-Text generation tasks, such as completion and chat generation, may be performed either through the [**vllmserve-text**](../runtimes/llmserve.md#vllm-serving-runtime) runtime or with the [**kubeai-text**](../runtimes/llmserve.md#kubeai-text-runtime) runtime.
+Text generation tasks, such as completion and chat generation, may be performed either through the [**vllmserve-text**](../runtimes/llmserve.md#vllm-serving-runtime) runtime or with the [**kubeai-text**](../runtimes/llmserve.md#kubeai-text-and-speech-runtimes) runtime.
 
 The [**vllmserve-text**](../runtimes/llmserve.md#vllm-serving-runtime) runtime is commonly used for text generation and conversational workloads. Through the OpenAI-compatible APIs available in the DigitalHub platform, applications can send prompts or chat messages and receive generated responses. VLLM runtime can be configured in the same way the vLLM engine, it allows for integrating multiple LoRA adapters, etc.
 
-The [**kubeai-text**](../runtimes/llmserve.md#kubeai-text-runtime) runtime is a more advanced alternative that allows for serving multiple models or adapters and auto-scaling, allowing for using both vLLM and OLLama engines for different types of scenarios. For example, OLLama is more appropriate for CPU-only workloads, while vLLM is more suitable for GPU workloads and is more flexible for production-oriented tasks.
+The [**kubeai-text**](../runtimes/llmserve.md#kubeai-text-and-speech-runtimes) runtime is a more advanced alternative that allows for serving multiple models or adapters and auto-scaling, allowing for using both vLLM and OLLama engines for different types of scenarios. For example, OLLama is more appropriate for CPU-only workloads, while vLLM is more suitable for GPU workloads and is more flexible for production-oriented tasks.
 
 ### Example of vllmserve-textruntime tasks
 
@@ -60,7 +60,7 @@ When a service run is in a **RUNNING** state and exposes an OpenAI-compatible en
 
 <!-- Screenshot: Show the Chat Client dialog open with a conversation in progress -->
 
-If the service does not support chat features, the console will fall back to the standard [HTTP Client](../tasks/services.md#http-client) or the [InferenceV2 Client](../runtimes/inference-v2-client.md), depending on the service type.
+If the service does not support chat features, the console will fall back to the standard [HTTP Client](../tasks/services.md#http-client) or the [InferenceV2 Client](serving-ml-models.md#inferencev2-client), depending on the service type.
 
 #### Features
 
@@ -114,7 +114,7 @@ The full conversation history is included in each request so the model has full 
 
 #### Notes
 
-- The Chat Client is only available when the model exposes an OpenAI-compatible chat API. Models serving other protocols (e.g., Open Inference Protocol) will use the [InferenceV2 Client](../runtimes/inference-v2-client.md) or the standard [HTTP Client](../tasks/services.md#http-client).
+- The Chat Client is only available when the model exposes an OpenAI-compatible chat API. Models serving other protocols (e.g., Open Inference Protocol) will use the [InferenceV2 Client](serving-ml-models.md#inferencev2-client) or the standard [HTTP Client](../tasks/services.md#http-client).
 - All communication is mediated by the platform backend. The model's service URL is internal to the cluster and not accessible from outside the platform.
 - Conversation history is stored locally in the browser and is **not** shared across users or devices.
 
@@ -122,7 +122,7 @@ The full conversation history is included in each request so the model has full 
 
 ## Embedding and Vector Tasks
 
-Frequently genAI applications require supporting tasks, such as embedding, ranking, scoring, and encoding. They are required, for example, for generating vector embeddings used in search, recommendation systems, and semantic analysis. In the platform these tasks may be implemented using the [**vllmserve-pooling**](../runtimes/llmserve.md#vllm-serving-runtime) runtime or the [**kubeai-text**](../runtimes/llmserve.md#kubeai-text-runtime) runtime (only for embedding).
+Frequently genAI applications require supporting tasks, such as embedding, ranking, scoring, and encoding. They are required, for example, for generating vector embeddings used in search, recommendation systems, and semantic analysis. In the platform these tasks may be implemented using the [**vllmserve-pooling**](../runtimes/llmserve.md#vllm-serving-runtime) runtime or the [**kubeai-text**](../runtimes/llmserve.md#kubeai-text-and-speech-runtimes) runtime (only for embedding).
 
 ### Example of vllmserve-pooling runtime tasks
 
@@ -164,7 +164,7 @@ From the Core Manage UI, users can create a text embedding API task of kind 'kub
 
 ## Audio Processing Tasks
 
-Audio processing tasks, such as speech recognition and translation, may be performed through the [**vllmserve-speech**](../runtimes/llmserve.md#vllm-serving-runtime) runtime or with the [**kubeai-speech**](../runtimes/llmserve.md#kubeai-speech-runtime) runtime.
+Audio processing tasks, such as speech recognition and translation, may be performed through the [**vllmserve-speech**](../runtimes/llmserve.md#vllm-serving-runtime) runtime or with the [**kubeai-speech**](../runtimes/llmserve.md#kubeai-text-and-speech-runtimes) runtime.
 
 The [**vllmserve-speech**](../runtimes/llmserve.md#vllm-serving-runtime) runtime supports audio-based AI tasks such as speech recognition and translation. These capabilities are also accessible through OpenAI-compatible audio APIs exposed by the platform.
 
@@ -196,8 +196,8 @@ On the DigitalHub platform, generative models can be served using multiple runti
 
 | Runtime           | Example Tasks                                                     | Console Client                            |
 | ----------------- | ----------------------------------------------------------------- | ----------------------------------------- |
-| vllmserve-text    | chat generation, text completion, code generation                 | [Chat Client](../runtimes/chat-client.md) |
-| kubeai-text       | multi-model serving, adapter routing, autoscaling, text embedding | [Chat Client](../runtimes/chat-client.md) |
+| vllmserve-text    | chat generation, text completion, code generation                 | [Chat Client](#chat-client) |
+| kubeai-text       | multi-model serving, adapter routing, autoscaling, text embedding | [Chat Client](#chat-client) |
 | vllmserve-pooling | embeddings, semantic search, recommendations                      | —                                         |
 | vllmserve-speech  | speech transcription, audio translation                           | —                                         |
 | kubeai-speech     | speech transcription                                              | —                                         |
