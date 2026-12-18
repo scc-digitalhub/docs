@@ -34,6 +34,9 @@ sources:
   - id: gateway-processor
     resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/modules/component-envoy-gateway/src/main/java/it/smartcommunitylabdhub/envoygw/ServiceRunningProcessor.java
     title: Envoy gateway ServiceRunningProcessor
+  - id: extensions-aspect
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/modules/component-extensions/src/main/java/it/smartcommunitylabdhub/extensions/ExtensionsEntityServiceAspect.java
+    title: Core extensions stored on create
   - id: service-processor
     resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/frameworks/framework-k8s/src/main/java/it/smartcommunitylabdhub/framework/k8s/processors/K8sServiceProcessor.java
     title: K8sServiceProcessor
@@ -102,6 +105,8 @@ When the guardrail run is `RUNNING`, core writes `status.service`, the Kubernete
 
 To place guardrails in front of a served model, the serving run (for example a `vllmserve-text+serve:run`) carries an extension of kind `envoygw` whose `spec.guardrails` lists the guardrail service URLs. When that run reaches `RUNNING`, core registers its service on the gateway (the AI gateway when the run has `status.openai`, a generic gateway otherwise), adds each guardrail as an external processor of that route, and writes `status.gatewayInfo`.[^gateway-extension-spec] [^gateway-processor] A URL without a scheme is read as `http://`. `describe` gives the schema of the extension.
 
+The extension must be on the run when it reaches `RUNNING`: send it in the run's create request, in `extensions`, and core stores it with the run.[^extensions-aspect] An extension added to a run that is already `RUNNING` is not read. For the CLI, see run files in [CLI Runs](../cli/execution-and-runs.md).
+
 # Examples
 
 A guardrail that inspects incoming requests:
@@ -133,13 +138,14 @@ spec:
     threshold: 0.8
 ```
 
-The `envoygw` extension of the serving run, kind and spec (`describe` gives its full schema):
+The `envoygw` extension in the run file of the serving run (`describe` gives its full schema):
 
 ```yaml
-kind: envoygw
-spec:
-  guardrails:
-    - pii-filter-filter.<namespace>:5051
+extensions:
+  - kind: envoygw
+    spec:
+      guardrails:
+        - pii-filter-filter.<namespace>:5051
 ```
 
 # When it fails
@@ -162,6 +168,7 @@ A run that fails moves to `ERROR`; read `status.message` first.[^core-design] Th
 [^python-config]: Python runtimes configuration
 [^gateway-extension-spec]: Envoy gateway extension spec
 [^gateway-processor]: Envoy gateway ServiceRunningProcessor
+[^extensions-aspect]: Core extensions stored on create
 [^service-processor]: K8sServiceProcessor
 [^run-states]: BaseRunState
 [^run-fsm]: RunFsmFactory

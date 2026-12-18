@@ -113,6 +113,7 @@ dhcli create function -p my-project -f exported.yaml -r     # a file from get -o
 
 - `create project` takes the name as argument (or `-n`, or the file) and no `-p`.[^cli-create-cmd]
 - `create artifact`, `dataitem` and `model` take `--path` for `spec.path`, to register data already in a store. Without a path core assigns one when files are uploaded.[^cli-create-cmd][^core-design]
+- With `--ready` they send `status.state: READY`: core creates the object `CREATED` and moves it to `READY` in the same call, or refuses the move. Without it a registered object stays `CREATED`.[^cli-create-cmd][^core-entity-service]
 - **A new version** of a versioned entity is a `create` with the same name: core keeps the previous versions, and the new one becomes the latest. To create a new version from a file written by `get`, pass `-r`.[^primer]
 - The short output is `<entity> <name> (<id>): created, state <state>`.[^cli-create]
 - `create run` and `create trigger` create objects that core starts: see [CLI Runs](execution-and-runs.md) and Triggers below. `create task` exists, but core finds or creates tasks itself: do not create them.[^primer]
@@ -126,7 +127,7 @@ dhcli get project my-project
 dhcli get run -p my-project <run-id> --relationships
 ```
 
-- Versioned entities take an id or `-n <name>` for the latest version; `project` takes its name; `run`, `task` and `extension` take an id; `secret` takes a name or an id.[^cli-get-cmd][^cli-get]
+- Versioned entities take an id or `-n <name>` for the latest version; `project` takes its name; `run`, `task`, `trigger` and `extension` take an id; `secret` takes a name or an id.[^cli-get-cmd][^cli-get]
 - One flag prints an extra datum of the object instead of the object:[^cli-get-extra]
 
 | Flag | Entities | Prints |
@@ -163,7 +164,7 @@ dhcli update model -p my-project <id> -f model.yaml
 - `update` replaces the object with the whole object of the file (`-f`, required). An `id` in the file must be the one given.[^cli-update-cmd][^cli-update]
 - Core keeps the current spec: changes to `spec` in the file are ignored. Update changes metadata, status and extensions only; a new spec is a new version (`create` with the same name).[^core-entity-service][^primer]
 - `--force` makes core replace the spec too. Core allows it only to the owner of the object or an admin, and a forced change can break what depends on the spec, such as files at `spec.path`.[^core-base-controller][^core-design]
-- Do not edit `status.state` to change a state: perform the actions ([CLI Runs](execution-and-runs.md)).
+- Do not edit `status.state` to change a state: perform the actions ([CLI Runs](execution-and-runs.md)). `--ready` at create is the one exception.
 
 # Delete
 
@@ -206,6 +207,7 @@ dhcli get secret db-password -p my-project --show-value
 dhcli delete secret db-password -p my-project -y
 ```
 
+- A secret name has only letters, digits, `_` and `-`: `create secret` refuses any other name, because core accepts nothing else in `secret://<name>`.[^cli-secret-create][^core-secret-schema]
 - `create secret` sets `spec.path` to `secret://<name>` and `spec.provider` to `kubernetes` when absent; another path is refused. If storing the value fails, the secret is removed.[^cli-secret-create]
 - The value comes from `--from-file` (the file as it is), `--value-stdin` (without the trailing newline) or `--value` (visible in the shell history).[^cli-secret-update-cmd]
 - `get`, `update` and `delete` take the name or the id. `get` prints the value only with `--show-value` (field `value` in JSON and YAML). `update -f` changes only the metadata: core keeps the spec.[^cli-secret][^cli-secret-update-cmd]
@@ -218,7 +220,7 @@ dhcli create trigger -p my-project -f nightly.yaml
 dhcli list trigger -p my-project -o json
 ```
 
-The file is the whole trigger: its kind (`scheduler`, `lifecycle`) and spec are on [Trigger Entity](../entities/trigger.md). Core starts a trigger when it is created (`RUN`): get it again to see its state.[^core-trigger-controller] Stop and start it with `dhcli stop trigger` and `dhcli run trigger` ([CLI Runs](execution-and-runs.md)).
+The file is the whole trigger: its kind (`scheduler`, `lifecycle`) and spec are on [Trigger Entity](../entities/trigger.md). Core starts a trigger when it is created (`RUN`): get it again to see its state.[^core-trigger-controller] Stop and start it with `dhcli stop trigger` and `dhcli run trigger` ([CLI Runs](execution-and-runs.md)). Triggers are not versioned: `get`, `delete`, `run` and `stop trigger` take an id, and `list trigger -n` filters by name.
 
 # Extensions
 

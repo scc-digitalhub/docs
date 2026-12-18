@@ -87,7 +87,7 @@ dhcli run workflow -p my-project -n my-pipeline -t hera+pipeline
 `dhcli run function` and `dhcli run workflow` create a run of a task of a function or workflow; `dhcli run <task>` with `-n, --fn-name` or `-i, --fn-id` is `dhcli run function -t <task>`.[^cli-run-cmd] The CLI:[^cli-run]
 
 1. gets the function or workflow: the given id, or the latest version of `-n`;
-2. reads from the file `-f`, if any, only `name`, `metadata` and `spec`;
+2. reads from the file `-f`, if any, only `name`, `metadata`, `spec` and `extensions`;
 3. sets `spec.task` to the task kind, `spec.function` (or `spec.workflow`) to `<kind>://<project>/<name>:<id>` of that version, the project, and the kind of the run: the task kind followed by `:run` (`python+job:run`);
 4. creates the run, and prints `run <name> (<id>): created for <task> of <name>, state <state>`, or the run with `-o json`.
 
@@ -100,7 +100,7 @@ dhcli run workflow -p my-project -n my-pipeline -t hera+pipeline
 
 # Run files
 
-The spec fields of a run come from its run kind: inputs (store keys), parameters, resources, environment variables, secrets (names of project secrets, never values).[^core-python-job-run-schema][^primer] For `dhcli run`, only `spec` (and `name`, `metadata`) is read:
+The spec fields of a run come from its run kind: inputs (store keys), parameters, resources, environment variables, secrets (names of project secrets, never values).[^core-python-job-run-schema][^primer] For `dhcli run`, only `spec` (and `name`, `metadata`, `extensions`) is read. Extensions in the file are created with the run, so they are there when core starts it: an extension that core reads when the run reaches `RUNNING` (such as `envoygw`, [Guardrail runtime](../runtimes/guardrail.md)) must come with the run, not later.[^cli-run]
 
 ```yaml
 spec:
@@ -175,7 +175,7 @@ dhcli run trigger -p my-project <trigger-id>       # perform RUN: start watching
 dhcli stop trigger -p my-project <trigger-id>      # perform STOP
 ```
 
-Both also take `-n <name>`. A started trigger creates runs on its events; core starts a trigger when it is created.[^core-triggers-design][^core-trigger-controller] Triggers are on [Trigger Entity](../entities/trigger.md); creating one is on [CLI Object Operations](crud-and-yaml-anatomy.md).
+Both take the trigger's id: triggers are not versioned, and have no latest version by name. A started trigger creates runs on its events; core starts a trigger when it is created.[^core-triggers-design][^core-trigger-controller] Triggers are on [Trigger Entity](../entities/trigger.md); creating one is on [CLI Object Operations](crud-and-yaml-anatomy.md).
 
 [^cli-run-cmd]: dhcli run command
 [^cli-run]: dhcli run handler

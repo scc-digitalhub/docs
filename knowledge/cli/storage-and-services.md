@@ -75,7 +75,7 @@ dhcli upload artifact -p my-project <artifact-id> -f ./more/ --add       # add f
 - For a kind whose spec needs more than a path, create the object from a file first (`dhcli create model -f model.yaml`, [CLI Object Operations](crud-and-yaml-anatomy.md)), then upload into its id. `spec.path` may be left out at create.[^core-artifact-spec][^core-design]
 - When the environment variable `RUN_ID` names a run, an object created by `upload` records that run as its producer (`produced_by`).[^cli-artifact-upload]
 - The short output is `<entity> <name> (<id>): uploaded <n> files to <path>, state READY`. Progress is shown on a terminal; `-v` keeps a line per file.[^cli-upload-cmd]
-- Data that is already in a store is registered by path, without uploading: `dhcli create dataitem --path <path>` ([CLI Object Operations](crud-and-yaml-anatomy.md)).
+- Data that is already in a store is registered by path, without uploading: `dhcli create dataitem --path <path> --ready` ([CLI Object Operations](crud-and-yaml-anatomy.md)). Without `--ready` the object stays `CREATED`.
 
 # Download
 
