@@ -175,6 +175,19 @@ The installed `AGENTS.md` enforces several golden rules that keep agent workflow
 
 ---
 
+## Using the Core MCP Server
+
+DigitalHub Core also exposes an [MCP server](mcp.md) at `https://<your-core-endpoint>/mcp`. Any MCP-capable assistant can connect to it with a [Personal Access Token](pat.md) and work with your projects directly, without installing anything locally. It provides generic tools (`describe`, `list`, `get`, `create`, `update`, `delete`, `perform`) and searchable platform documentation for your Core version.
+
+The MCP server and the agent workspace work well together:
+
+- **MCP server**: discovering kinds, spec schemas, actions, and states of the connected deployment; creating and inspecting functions, runs, and other entities; reading logs, metrics, and lineage.
+- **`dhcli` and the skills**: uploading and downloading files, creating projects and secrets, and reaching services with `port-forward` or `proxy`, which the MCP server does not do.
+
+See [Use the MCP Server](mcp.md) for client configuration and the full tool reference.
+
+---
+
 ## End-to-End Example: Using an AI Agent on a New Project
 
 ```sh

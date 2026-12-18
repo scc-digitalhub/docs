@@ -28,6 +28,7 @@ nav:
           - "tasks/secrets.md"
           - "tasks/pat.md"
           - "tasks/agents.md"
+          - "tasks/mcp.md"
           #   - "tasks/git.md"
       - Data-related Tasks:
           - "data-tasks/data.md"
