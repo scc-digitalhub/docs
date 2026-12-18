@@ -11,8 +11,59 @@ image = run.image
 results = run.results()
 ```
 
-{{ member_doc("image", "digitalhub_runtime_python.entities.run._base.entity.RunBaseBuildRun") }}
-{{ member_doc("result", "digitalhub_runtime_python.entities.run._base.entity.RunBaseRun") }}
-{{ member_doc("results", "digitalhub_runtime_python.entities.run._base.entity.RunBaseRun") }}
+??? example "image"
+
+    <!-- BEGIN GENERATED: sdk-member digitalhub_runtime_python.entities.run._base.entity.RunBaseBuildRun.image -->
+    <!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py -->
+
+    ###### image { #digitalhub_runtime_python.entities.run._base.entity.RunBaseBuildRun.image .sdk-toc-entry }
+
+    Get the image built by the run.
+
+    **Returns:**
+
+    | Type | Description |
+    | --- | --- |
+    | `str | None` | The image, or None until the build publishes it. |
+
+    <!-- END GENERATED: sdk-member digitalhub_runtime_python.entities.run._base.entity.RunBaseBuildRun.image -->
+??? example "result"
+
+    <!-- BEGIN GENERATED: sdk-member digitalhub_runtime_python.entities.run._base.entity.RunBaseRun.result -->
+    <!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py -->
+
+    ###### result { #digitalhub_runtime_python.entities.run._base.entity.RunBaseRun.result .sdk-toc-entry }
+
+    Get a result by name.
+
+    **Parameters:**
+
+    | Name | Type | Description | Default |
+    | --- | --- | --- | --- |
+    | `result_name` | `str` | Name of the result. | *required* |
+
+    **Returns:**
+
+    | Type | Description |
+    | --- | --- |
+    | `Any` | The result, or None. |
+
+    <!-- END GENERATED: sdk-member digitalhub_runtime_python.entities.run._base.entity.RunBaseRun.result -->
+??? example "results"
+
+    <!-- BEGIN GENERATED: sdk-member digitalhub_runtime_python.entities.run._base.entity.RunBaseRun.results -->
+    <!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py -->
+
+    ###### results { #digitalhub_runtime_python.entities.run._base.entity.RunBaseRun.results .sdk-toc-entry }
+
+    Get the results.
+
+    **Returns:**
+
+    | Type | Description |
+    | --- | --- |
+    | `dict` | The results, by name. |
+
+    <!-- END GENERATED: sdk-member digitalhub_runtime_python.entities.run._base.entity.RunBaseRun.results -->
 
 {{ page_navigation(("Run", "run.md"), ("Action", "action.md")) }}

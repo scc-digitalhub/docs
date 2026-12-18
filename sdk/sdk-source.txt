@@ -1,0 +1,9 @@
+# Exact SDK releases the generated blocks in sdk/docs are rendered from.
+# Change a version, then run: python scripts/generate_sdk_reference.py
+digitalhub==0.16.1
+digitalhub-runtime-dbt==0.16.1
+digitalhub-runtime-flower==0.16.1
+digitalhub-runtime-hera==0.16.1
+digitalhub-runtime-modelserve==0.16.1
+digitalhub-runtime-python==0.16.1
+digitalhub-runtime-tvm==0.16.1

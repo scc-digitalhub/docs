@@ -111,6 +111,31 @@ cd example && mkdocs build && cd .. # new line
 ```
 
 Once you commit these changes, your new portal will be available.
+
+## SDK reference
+
+The API documentation in the `sdk` portal (descriptions, parameters, returns and examples of SDK functions and methods) is committed Markdown, generated from the docstrings of the SDK releases pinned in `sdk/sdk-source.txt`. Building the docs never installs the SDK.
+
+Each entry sits between markers that name what to render, for example:
+
+```markdown
+??? example "list_tasks"
+
+    <!-- BEGIN GENERATED: sdk-member digitalhub.entities.function._base.entity.Function.list_tasks -->
+    <!-- END GENERATED: sdk-member digitalhub.entities.function._base.entity.Function.list_tasks -->
+```
+
+Write everything outside the markers by hand; never edit inside them. To add an entry, write an empty marker pair where it belongs. To move to another SDK release, change the versions in `sdk/sdk-source.txt`. Then regenerate and commit the result:
+
+```sh
+pip install griffe
+python scripts/generate_sdk_reference.py          # fill and refresh every block
+python scripts/generate_sdk_reference.py --check  # exit 1 if a page is out of date
+python -m unittest scripts/test_sdk_reference.py  # markers and pins are consistent
+```
+
+The script downloads the pinned releases with `pip download` and reads them without installing or importing them. It fails, naming the page, if a block points to something the pinned SDK does not have. The available block parts are listed at the top of the script.
+
 ## Agent knowledge base
 
 The `knowledge/` folder is the knowledge base for AI agents, an Open Knowledge Format bundle published per version as `knowledge.tar.gz`. See [CONTRIBUTING-knowledge.md](CONTRIBUTING-knowledge.md) before editing it.

@@ -230,15 +230,20 @@ These helpers inspect and manage the active credentials profile.
     dh.set_current_profile("production")
     ```
 
-    ::: digitalhub.set_current_profile
-        options:
-            heading_level: 4
-            show_signature: true
-            show_source: false
-            show_root_heading: true
-            show_symbol_type_heading: true
-            show_root_full_path: false
-            show_root_toc_entry: true
+    <!-- BEGIN GENERATED: sdk-doc-with-heading digitalhub.set_current_profile -->
+    <!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py -->
+
+    #### `set_current_profile(profile)` { #digitalhub.set_current_profile data-toc-label="set_current_profile" }
+
+    Set the current credentials profile.
+
+    **Parameters:**
+
+    | Name | Type | Description | Default |
+    | --- | --- | --- | --- |
+    | `profile` | `str` | Name of the credentials profile to set. | *required* |
+
+    <!-- END GENERATED: sdk-doc-with-heading digitalhub.set_current_profile -->
 
 ??? example "Get credentials and config"
 

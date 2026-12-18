@@ -6,11 +6,56 @@ render_macros: true
 
 The common `Containerimage` object methods let you persist an entity, export it locally, or refresh it from the backend.
 
-{{ member_doc("update", "digitalhub.entities.containerimage._base.entity.Containerimage") }}
+??? example "update"
 
-{{ member_doc("export", "digitalhub.entities.containerimage._base.entity.Containerimage") }}
+    <!-- BEGIN GENERATED: sdk-member digitalhub.entities.containerimage._base.entity.Containerimage.update -->
+    <!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py -->
 
-{{ member_doc("refresh", "digitalhub.entities.containerimage._base.entity.Containerimage") }}
+    ###### update { #digitalhub.entities.containerimage._base.entity.Containerimage.update .sdk-toc-entry }
+
+    Update the entity in the backend.
+
+    **Returns:**
+
+    | Type | Description |
+    | --- | --- |
+    | `ContextEntity` | Entity updated. |
+
+    <!-- END GENERATED: sdk-member digitalhub.entities.containerimage._base.entity.Containerimage.update -->
+
+??? example "export"
+
+    <!-- BEGIN GENERATED: sdk-member digitalhub.entities.containerimage._base.entity.Containerimage.export -->
+    <!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py -->
+
+    ###### export { #digitalhub.entities.containerimage._base.entity.Containerimage.export .sdk-toc-entry }
+
+    Export object as a YAML file in the context folder.
+
+    **Returns:**
+
+    | Type | Description |
+    | --- | --- |
+    | `str` | Exported filepath. |
+
+    <!-- END GENERATED: sdk-member digitalhub.entities.containerimage._base.entity.Containerimage.export -->
+
+??? example "refresh"
+
+    <!-- BEGIN GENERATED: sdk-member digitalhub.entities.containerimage._base.entity.Containerimage.refresh -->
+    <!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py -->
+
+    ###### refresh { #digitalhub.entities.containerimage._base.entity.Containerimage.refresh .sdk-toc-entry }
+
+    Refresh object from backend.
+
+    **Returns:**
+
+    | Type | Description |
+    | --- | --- |
+    | `ContextEntity` | Entity refreshed. |
+
+    <!-- END GENERATED: sdk-member digitalhub.entities.containerimage._base.entity.Containerimage.refresh -->
 
 ## Kind-specific methods
 

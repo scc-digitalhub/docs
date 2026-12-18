@@ -12,6 +12,7 @@ extra_javascript:
 extra_css:
   - stylesheets/cards.css
   - stylesheets/tables.css
+  - stylesheets/sdk-reference.css
   - !ENV [
       OTHERS_STYLESHEETS_PORTAL_SELECTION,
       "../stylesheets/portal_selection.css",
@@ -37,14 +38,6 @@ markdown_extensions:
 plugins:
   - search: {}
   - macros: { render_by_default: false }
-  - mkdocstrings:
-      default_handler: python
-      handlers:
-        python:
-          options:
-            docstring_style: numpy
-            show_root_toc_entry: false
-            show_labels: false
 
 theme:
   features:

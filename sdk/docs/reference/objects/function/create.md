@@ -24,6 +24,60 @@ Choose the runtime that matches the function you want to create. Its guide cover
 
 Use `new_function()` to create and save a function.
 
-{{ function_doc("new_function", "digitalhub.entities", separate_examples=True) }}
+??? example "new_function"
+
+    === "Function documentation"
+
+        <!-- BEGIN GENERATED: sdk-doc-no-examples digitalhub.entities.new_function -->
+        <!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py -->
+
+        <a id="digitalhub.entities.new_function"></a>
+
+        Create a new function entity in the backend.
+
+        **Parameters:**
+
+        | Name | Type | Description | Default |
+        | --- | --- | --- | --- |
+        | `project` | `str` | Project name. | *required* |
+        | `name` | `str` | Entity name. | *required* |
+        | `kind` | `str` | Entity kind. | *required* |
+        | `uuid` | `str` | Entity identifier. | `None` |
+        | `version` | `str` | Entity version. | `None` |
+        | `description` | `str` | Human-readable entity description. | `None` |
+        | `labels` | `list[str]` | Entity labels. | `None` |
+        | `embedded` | `bool` | Whether to embed the entity specification in the project specification. | `False` |
+        | `**kwargs` | `dict` | Additional entity specification parameters. | `{}` |
+
+        **Returns:**
+
+        | Type | Description |
+        | --- | --- |
+        | `Function` | Created function entity. |
+
+        <!-- END GENERATED: sdk-doc-no-examples digitalhub.entities.new_function -->
+
+    === "Example"
+
+        <!-- BEGIN GENERATED: sdk-examples digitalhub.entities.new_function -->
+        <!-- Do not edit: generated from digitalhub 0.16.1 by scripts/generate_sdk_reference.py -->
+
+        **Examples:**
+
+        Create a Python function:
+
+        ```python
+        import digitalhub as dh
+
+        function = dh.new_function(
+            project="my-project",
+            name="my-function",
+            kind="python",
+            code_src="function.py",
+            handler="function-handler",
+        )
+        ```
+
+        <!-- END GENERATED: sdk-examples digitalhub.entities.new_function -->
 
 {{ page_navigation(("Entity", "entity.md"), ("Manage", "manage.md")) }}
