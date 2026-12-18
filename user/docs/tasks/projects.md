@@ -72,7 +72,7 @@ When you're done updating the project, click *Save*.
 
 ### Share
 
-To allow other users to view and interact with the project, you must share it with them. From the `Configuration` page, click `Share` in the upper right.
+To allow other users to view and interact with the project, you must share it with them. From the `Configuration` page, click `Share` in the upper right. To share the project with everyone, enter `*` instead of an email address.
 
 ![Share project](../images/console/project-share.png)
 
