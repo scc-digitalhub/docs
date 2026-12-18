@@ -1,158 +1,205 @@
 ---
-id: cli-auth-and-env
-domain: cli
-type: operational_guide
-version: "0.16"
-tags: [cli, dhcli, register, login, pat, use, list-env, refresh, config, credentials, init, dhcore.ini]
-commands:
-  - dhcli register
-  - dhcli login
-  - dhcli refresh
-  - dhcli use
-  - dhcli list-env
-  - dhcli remove
-  - dhcli config
-  - dhcli credentials
-  - dhcli init
-summary: "Registering DigitalHub Core endpoints, OAuth2 PKCE vs non-interactive PAT login, managing multiple environments in `.dhcore.ini`, inspecting short-lived credentials, and bootstrapping workspaces with `dhcli init`."
+type: cli-reference
+title: CLI Environments and Authentication
+description: How `dhcli` finds its configuration file, registers and selects core environments, logs in (browser, personal access token, password), renews tokens, prints configuration and credentials, and prepares a workspace with `dhcli init`; read it to set up the CLI or when a command fails to reach or authenticate to core.
+tags: [how-to, cli, dhcli, register, login, pat, refresh, config, credentials, init, dhcore.ini]
+sources:
+  - id: cli-common
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/utils/common.go
+    title: dhcli configuration file path and endpoint check
+  - id: cli-viper
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/utils/viper.go
+    title: dhcli configuration loading
+  - id: cli-envupdate
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/utils/envupdate.go
+    title: dhcli configuration refresh
+  - id: cli-register
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/register/register.go
+    title: dhcli register
+  - id: cli-use
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/use/use.go
+    title: dhcli use
+  - id: cli-remove
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/remove/remove.go
+    title: dhcli remove
+  - id: cli-listenv
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/listenv/listenv.go
+    title: dhcli list-env
+  - id: cli-login-cmd
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/cmd/login.go
+    title: dhcli login command
+  - id: cli-login
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/login/login.go
+    title: dhcli login handler
+  - id: cli-credentials-check
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/utils/credentials.go
+    title: dhcli token renewal
+  - id: cli-refresh
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/refresh/refresh.go
+    title: dhcli refresh
+  - id: cli-entries
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/environment/entries.go
+    title: dhcli config and credentials entries
+  - id: cli-environment
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/environment/environment.go
+    title: dhcli environment loading
+  - id: cli-init-cmd
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/cmd/init.go
+    title: dhcli init command
+  - id: cli-init
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/init/init.go
+    title: dhcli init steps
+  - id: cli-init-venv
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/init/venv.go
+    title: dhcli init venv step
+  - id: cli-init-env
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/init/env.go
+    title: dhcli init .env step
+  - id: cli-init-agents
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/init/agents.go
+    title: dhcli init agent step
+  - id: cli-templates
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/templates/templates.go
+    title: dhcli agent templates
+  - id: cli-init-local
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/init/local.go
+    title: dhcli init local configuration step
+  - id: cli-sdk-client
+    resource: https://github.com/scc-digitalhub/digitalhub-cli-sdk/blob/f9186a6cdab0cfe204b45ed1eedf80bafbd2aa62/sdk/core/client.go
+    title: CLI SDK (v0.7.0) core client
+  - id: core-auth
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/docs/auth.md
+    title: Core authentication
+  - id: core-providers
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/docs/providers.md
+    title: Core providers (configurations and credentials)
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T13:31:58Z }
+verified: { by: claude-code/claude-opus-5-5, at: 2026-12-18T13:31:58Z }
 ---
 
-# CLI Environment Registration, Authentication & Configuration
+`dhcli` keeps each core it talks to as an **environment**: a section of an INI file with the core's public configuration and, after login, the user's tokens and credentials. For the command form and the global flags see [CLI Overview](overview.md).
 
-The DigitalHub CLI (`dhcli`) manages platform endpoints, OAuth2 tokens, and S3/DB credentials inside an INI configuration file (`.dhcore.ini`). Both `dhcli` and the Python SDK (`digitalhub`) share this configuration file automatically.
+# Configuration file
 
----
+The file is `.dhcore.ini`, found in this order:[^cli-common]
 
-## 1. Configuration File Resolution (`.dhcore.ini`)
+1. the path in `DH_CONFIG`;
+2. `.dhcore.ini` in the current directory, when it exists;
+3. `.dhcore.ini` in the home directory.
 
-`dhcli` resolves `.dhcore.ini` in the following strict priority order:
-1. **`DH_CONFIG` environment variable**: If set (e.g. `export DH_CONFIG=/path/to/my-config.ini`), `dhcli` reads and writes to that file.
-2. **Current Working Directory (`./.dhcore.ini`)**: If `.dhcore.ini` exists in the current directory, it takes precedence over the home directory.
-3. **User Home Directory (`~/.dhcore.ini`)**: Default fallback location used across all terminal sessions.
+- The `[DEFAULT]` section holds `current_environment`; every other section is an environment.
+- An environment holds what core publishes at `/.well-known/configuration` (endpoints, buckets, API level, `dhcore_version`, …), the OpenID configuration as `oauth2_*` keys, and after login the tokens and credentials.[^cli-register]
+- Every key can be overridden by an environment variable with the same name in upper case (`DHCORE_ENDPOINT`, `DHCORE_ACCESS_TOKEN`).[^cli-viper]
+- Without a file, the CLI uses the environment variables; when `DHCORE_ENDPOINT` is set it reads that core's configuration and writes the file.[^cli-viper]
+- The CLI reads the configuration from core again when the stored one is more than one hour old, or when keys it needs are missing.[^cli-envupdate]
+- Commands on entities refuse a core whose API level is below 10.[^cli-environment]
 
----
-
-## 2. Registering & Switching Environments (`register`, `list-env`, `use`, `remove`)
-
-### 2.1 Register a Platform Endpoint (`dhcli register`)
-Fetches `.well-known/configuration` and `.well-known/openid-configuration` from the DigitalHub Core server and writes a named profile section to `.dhcore.ini`.
+# Environments
 
 ```bash
-# Register with an explicit environment name (-e)
-dhcli register -e prod https://core.digitalhub.example.com
-
-# Overwrite an existing environment pointing to a different URL (--force / -f)
-dhcli register -e dev -f http://localhost:8080
+dhcli register https://core.example.com            # named by core (dhcore_name)
+dhcli register -e prod https://core.example.com    # named prod
+dhcli list-env                                     # current and registered environments
+dhcli use prod                                     # make prod the current environment
+dhcli remove dev                                   # delete the section
+dhcli get project my-project -e dev                # one command on another environment
 ```
 
-- If `-e` is omitted, the `dhcore_name` returned by the Core endpoint is used as the environment name.
-- The first registered environment is automatically set as `current_environment`.
+- `register` reads `/.well-known/configuration` and `/.well-known/openid-configuration` from the endpoint, writes the section, and makes it the current environment.[^cli-register]
+- Registering an existing environment again refreshes its configuration and keeps its stored credentials. With another endpoint it fails unless `-f, --force` is given, and then the stored credentials are removed. `--overwrite` wipes the section before registering.[^cli-register]
+- `use` and `remove` fail on a name that is not registered: `environment "<name>" does not exist: see dhcli list-env`.[^cli-use][^cli-remove]
 
-### 2.2 List, Switch, and Remove Environments
+# Login
+
+`dhcli login` gets core tokens for the current environment (or `-e <env>`). The flags come first (`--pat`, then `--username`), then the variables (`DHCORE_PERSONAL_ACCESS_TOKEN` or `DHCORE_PAT`, then `DHCORE_USER` with `DHCORE_PASSWORD`), then the browser.[^cli-login-cmd]
+
+| Method | How | Core grant |
+| :--- | :--- | :--- |
+| Personal access token | `--pat <token>`, `DHCORE_PERSONAL_ACCESS_TOKEN` or `DHCORE_PAT` | token exchange of the PAT |
+| Username and password | `-u, --username <user>` with the password from `--password-stdin`, `DHCORE_PASSWORD` or a terminal prompt; or `DHCORE_USER` with `DHCORE_PASSWORD` | `password`, only on a core with basic authentication |
+| Browser | none of the above | authorization code with PKCE |
+
 ```bash
-# List all registered environments in .dhcore.ini
-dhcli list-env
-
-# Set the active default environment
-dhcli use prod
-
-# Remove an environment section from .dhcore.ini
-dhcli remove dev
-```
-
----
-
-## 3. Authentication & Token Lifecycle (`login`, `refresh`)
-
-### 3.1 Interactive Browser Login (OAuth2 PKCE)
-When a user is at a local workstation with a browser:
-```bash
+export DHCORE_PERSONAL_ACCESS_TOKEN=<token>     # from a masked secret in CI
 dhcli login
-# Or target a specific environment:
-dhcli login -e prod
+echo "$PASSWORD" | dhcli login -u admin --password-stdin
 ```
 
-### 3.2 Non-Interactive / Headless Login (`--pat` — Recommended for Agents & CI)
-In headless containers, remote SSH sessions, or automated agent runs where a browser cannot open, authenticate using a **Personal Access Token (PAT)**:
+- The core grants are described in core's authentication design.[^core-auth] A password login fails with `password login is not enabled on this environment` when core does not offer the `password` grant.[^cli-login]
+- The browser login prints the URL, waits for Enter, opens the browser and waits up to 180 seconds for it to come back: it needs a person at the terminal.[^cli-login]
+- Every login stores in the environment the access token, its expiry, the refresh token when core issues one, and the credentials of the token response. The password is not written to the file.[^cli-login]
+- Prefer the environment variables to `--pat` on the command line, which stays in the shell history.
+
+# Tokens
+
+- Before every command on entities, the CLI renews the access token with the refresh token when it expires within five minutes, or when core answers `401` to a check of the token.[^cli-credentials-check]
+- `dhcli refresh` renews it explicitly.[^cli-refresh]
+- Core's defaults: access tokens last 8 hours, refresh tokens 30 days and are single use, personal access tokens one year.[^core-auth]
+- With no refresh token, log in again when the access token expires.
+
+# Configuration and credentials
 
 ```bash
-# Option A: Pass token via --pat flag
-dhcli login -e prod --pat "<your-personal-access-token>"
-
-# Option B: Export environment variable (DHCORE_PERSONAL_ACCESS_TOKEN or DHCORE_PAT)
-export DHCORE_PERSONAL_ACCESS_TOKEN="<your-personal-access-token>"
-dhcli login -e prod
+dhcli config -o json             # the environment's configuration, without credentials
+dhcli credentials -o json        # tokens and credentials, renewed when needed
+dhcli credentials -p s3          # only the S3 entries
 ```
 
-### 3.3 Refreshing Expired Tokens (`dhcli refresh`)
-Access tokens and STS S3 credentials are short-lived (typically 1 to 24 hours). If a command fails with `401 Unauthorized` or expired token errors, refresh the session using the stored `refresh_token`:
+- `config` prints the configuration entries of the environment; `credentials` prints the entries stored by the last login or renewal. The short output is `KEY=value`, one per line.[^cli-entries]
+- `-p, --provider` filters the entries: `s3` (S3 and AWS keys), `db`, `oauth2` or `oidc`, or any other prefix such as `dhcore` or `trino`.[^cli-entries]
+- The configuration comes from core's public `/.well-known/configuration`, which core also adds to every run, and from its OpenID configuration. The credentials come from core's token response; a run gets the credentials of its owner from core.[^core-providers]
+- The output of `credentials` contains live secrets: do not print it in a conversation unless the user asks.
 
-```bash
-dhcli refresh
-```
+# Workspace: dhcli init
 
----
+`dhcli init [path]` prepares the current directory. Without step flags it runs every step, in this order; with `--venv`, `--env-file`, `--agent` or `--config` it runs only those.[^cli-init-cmd][^cli-init]
 
-## 4. Inspecting Configuration & Short-Lived Credentials (`config`, `credentials`)
+| Step | Flag | What it does |
+| :--- | :--- | :--- |
+| Python environment | `--venv` | Creates a venv at `path` (default `.venv`) with `python3` 3.9 or later, using `uv` when installed, and installs `digitalhub[full]`, `digitalhub-runtime-python`, `digitalhub-runtime-container` and `digitalhub-runtime-modelserve` in the `major.minor` series of the core's `dhcore_version`; `--pre` allows pre-releases.[^cli-init-venv] |
+| `.env` | `--env-file` | Writes the configuration and the credentials, renewed when needed, to `./.env` with owner-only permissions, keys in upper case.[^cli-init-env] |
+| Agent files | `--agent` | Installs `AGENTS.md`, `CLAUDE.md` and `.agents/skills/` in the current directory, with knowledge links to `https://raw.githubusercontent.com/scc-digitalhub/docs/<major>.<minor>`, from the core's `dhcore_version`.[^cli-init-agents] |
+| Local configuration | `--config` | Writes the current environment, alone, to `./.dhcore.ini` with owner-only permissions.[^cli-init-local] |
 
-To inspect the active environment's endpoints, API version, or temporary backing-service credentials (S3 MinIO STS keys, PostgreSQL DB password, Core Bearer token):
+- `-e <env>` or `--environment <env>` selects the environment.
+- `.gitignore` is created or updated for the files written, unless `--skip-gitignore`.[^cli-init]
+- **Existing files.** An existing venv is reused after a confirmation on standard input; `--overwrite` skips the question and upgrades the packages in place.[^cli-init-venv] An existing `.env` or `.dhcore.ini` is an error unless `--overwrite` is given: `.env` is then merged (its other variables are kept, exported ones replaced), `.dhcore.ini` replaced.[^cli-init-env][^cli-init-local]
+- **Agent templates** come from the `main` branch of the CLI repository, or from the templates built into the CLI when they cannot be fetched; the command prints which. Differing existing files are an error unless `--overwrite` is given; the built-in templates never replace existing files.[^cli-templates][^cli-init-agents]
+- A path argument is accepted only with the venv step, and `--pre` only with it.[^cli-init]
+- Run it non-interactively with explicit flags, for example `dhcli init --agent` or `dhcli init --venv --overwrite`: a bare `dhcli init` also writes credentials to `.env` and `.dhcore.ini`. Keep both files out of version control.
 
-```bash
-# Print non-secret platform configuration (DHCORE_ENDPOINT, S3_BUCKET, DHCORE_API_LEVEL, etc.)
-dhcli config -o json
+# Troubleshooting
 
-# Print active short-lived credentials (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, DHCORE_ACCESS_TOKEN, etc.)
-dhcli credentials -o json
-```
+| Message | Cause and remedy |
+| :--- | :--- |
+| `no Core endpoint for environment "<env>": run 'dhcli register <endpoint>', or set DHCORE_ENDPOINT` | No environment, or `-e` names one that is not registered (the CLI then falls back to `[DEFAULT]`). Check `dhcli list-env`, then `dhcli use <env>` or `dhcli register`.[^cli-common][^cli-viper] |
+| `session expired and no refresh token available – please log in again` | The access token expired and cannot be renewed: `dhcli login`.[^cli-credentials-check] |
+| `token refresh failed (<status>) – please log in again` | The refresh token was refused (expired or already used): `dhcli login`.[^cli-credentials-check] |
+| `token endpoint answered <status>: <body>` | Core refused the PAT or the password at login: check the token or the credentials.[^cli-login] |
+| `authentication failed: invalid username or password` | The stored username and password are wrong.[^cli-credentials-check] |
+| `core responded with 401 Unauthorized` | Core refused the token on the call: `dhcli login`. |
+| `core: <method> <url>: ... connection refused` or `... no such host` | Wrong endpoint or core unreachable: check `dhcli config` and `dhcli list-env`.[^cli-sdk-client] |
+| `API level <n> is not supported: dhcli requires at least 10` | The core is older than this CLI supports.[^cli-environment] |
 
-> **Security Rule for Agents**: Never print or log the raw output of `dhcli credentials` in user-visible chat messages unless explicitly requested by the user, as it contains live bearer and S3 tokens.
-
----
-
-## 5. Bootstrapping a Workspace (`dhcli init`)
-
-`dhcli init` supports three distinct workspace initialization modes (pass `--environment <env>` or `-e <env>` to select a specific registered environment):
-- **Agent workspace (`dhcli init --agent`)**: Fetches the connected Core server's `dhcore_version` and unpacks the CLI's embedded `AGENTS.md`, `CLAUDE.md`, and `.agents/skills/` into the current working directory (without creating a Python virtual environment or installing Python packages).
-- **Local `.env` export (`dhcli init --env`)**: Merges the active environment's non-secret configuration and refreshed credentials into a local `.env` file in the current working directory (with owner-only `0600` permissions) without creating a Python virtual environment.
-- **Python virtual environment (`dhcli init [venv_path]`)**: Creates (or activates) a local Python virtual environment (`venv` or `uv`) and installs the exact minor version of `digitalhub[full]` and `digitalhub-runtime-python` matching the connected Core server's `dhcore_version`.
-
-```bash
-# Install version-pinned agent instructions and skills in the current working directory
-dhcli init --agent
-
-# Export configuration and refreshed credentials to ./.env (owner-only 0600 permissions)
-dhcli init --env
-dhcli init --env --environment prod
-
-# Create/update a Python virtual environment at ./.venv matching the active Core version
-dhcli init ./.venv
-
-# Include pre-release (beta/rc) Python SDK packages when creating a Python venv
-dhcli init --pre ./.venv
-```
-
-With `--agent`, the CLI fetches `dhcore_version` from the active Core endpoint's
-`/.well-known/configuration` and uses that release's `major.minor` version for documentation links.
-Agent instructions and skills are embedded from the CLI repository's
-`templates/` folder, not downloaded from the docs repository. It installs `AGENTS.md`,
-`CLAUDE.md` and `.agents/skills/` in the **current working directory**, without requiring Python or
-installing SDK packages.
-For Core `0.16.2`, all `<%DOCS%>` placeholders become
-`https://raw.githubusercontent.com/scc-digitalhub/docs/0.16`; the agent fetches knowledge
-on demand from its `knowledge/` directory. Relative knowledge links resolve against the
-page URL and stay on that branch. `CLAUDE.md` directs Claude to the installed `AGENTS.md`.
-Initialization requires the live Core version, but does not contact GitHub.
-Agents must report missing knowledge rather than fall back to another release.
-Identical installed files are left unchanged on repeated initialization; conflicting files
-and symlink destinations cause an error before installation. Move conflicting files aside
-and reconcile customizations before reinitializing for a different Core version. Failed writes
-roll back files and directories created by the installation.
-
-With `--env`, the CLI refreshes credentials if needed, merges all configuration and credential
-entries (uppercased) with any existing regular `.env` file in the current working directory
-(parsed strictly via dotenv), and atomically replaces `.env` with owner-only (`0600`) permissions.
-Keep `.env` out of version control and do not print its contents, as it contains live credentials.
-
-Without `--agent` or `--env`, initialization retains its existing Python-environment behavior.
-
-> **Note for Automated Agents**: `dhcli init [venv_path]` (without `--agent` or `--env`) prompts for `Y/n` confirmation before installing Python packages. Pipe `echo y | dhcli init ./.venv` if running non-interactively. `dhcli init --agent` and `dhcli init --env` run non-interactively without prompting.
+[^cli-common]: dhcli configuration file path and endpoint check
+[^cli-viper]: dhcli configuration loading
+[^cli-envupdate]: dhcli configuration refresh
+[^cli-register]: dhcli register
+[^cli-use]: dhcli use
+[^cli-remove]: dhcli remove
+[^cli-login-cmd]: dhcli login command
+[^cli-login]: dhcli login handler
+[^cli-credentials-check]: dhcli token renewal
+[^cli-refresh]: dhcli refresh
+[^cli-entries]: dhcli config and credentials entries
+[^cli-environment]: dhcli environment loading
+[^cli-init-cmd]: dhcli init command
+[^cli-init]: dhcli init steps
+[^cli-init-venv]: dhcli init venv step
+[^cli-init-env]: dhcli init .env step
+[^cli-init-agents]: dhcli init agent step
+[^cli-templates]: dhcli agent templates
+[^cli-init-local]: dhcli init local configuration step
+[^cli-sdk-client]: CLI SDK (v0.7.0) core client
+[^core-auth]: Core authentication
+[^core-providers]: Core providers (configurations and credentials)

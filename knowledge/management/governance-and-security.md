@@ -1,73 +1,118 @@
 ---
-id: mgmt-governance-and-security
-domain: management
-type: reference
-version: "0.16"
-tags: [governance, security, naming, rfc-1123, labels, metadata, secrets, rbac, best-practices]
-summary: Governance standards, RFC-1123 naming rules, metadata labeling conventions, secret security policies, and resource hygiene for the DigitalHub Platform.
+type: platform
+title: Governance and Security
+description: The rules core enforces on names, secrets, credentials, access to projects and workloads; read it before naming objects, handling credentials or sharing a project.
+tags: [reference, governance, security, naming, secrets, authorization]
+sources:
+  - id: primer
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/modules/mcp/src/main/resources/mcp/instructions.md
+    title: Core MCP primer
+  - id: keys
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/modules/commons/src/main/java/it/smartcommunitylabdhub/commons/Keys.java
+    title: Name patterns
+  - id: entities
+    resource: https://github.com/scc-digitalhub/digitalhub-core/tree/844b663c4c558bd6224a4ece606a64371604f17c/entities
+    title: Entity classes (name constraints)
+  - id: secret-model
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/modules/commons/src/main/java/it/smartcommunitylabdhub/commons/models/secret/Secret.java
+    title: Secret model
+  - id: k8s-builder
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/frameworks/framework-k8s/src/main/java/it/smartcommunitylabdhub/framework/k8s/kubernetes/K8sBuilderHelper.java
+    title: Kubernetes names and volumes
+  - id: secret-service
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/entities/entity-secret/src/main/java/it/smartcommunitylabdhub/secrets/SecretServiceImpl.java
+    title: Secret service
+  - id: secret-schema
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/schemas/specs/secret/secret.json
+    title: Secret spec schema
+  - id: secret-api
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/application/src/main/java/it/smartcommunitylabdhub/core/controllers/v1/context/SecretContextController.java
+    title: Secret API
+  - id: providers
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/docs/providers.md
+    title: Providers design
+  - id: core-design
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/docs/core-design.md
+    title: Core design
+  - id: auth
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/docs/auth.md
+    title: Authentication and identity
+  - id: entity-controller
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/modules/entity-base/src/main/java/it/smartcommunitylabdhub/core/controllers/BaseEntityController.java
+    title: Entity API (forced update)
+  - id: k8s-framework
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/frameworks/framework-k8s/src/main/java/it/smartcommunitylabdhub/framework/k8s/infrastructure/k8s/K8sBaseFramework.java
+    title: Kubernetes framework (security context, registry secret)
+  - id: k8s-config
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/frameworks/framework-k8s/src/main/resources/framework-k8s.yml
+    title: Kubernetes framework default configuration
+  - id: schemas
+    resource: https://github.com/scc-digitalhub/digitalhub-core/tree/844b663c4c558bd6224a4ece606a64371604f17c/schemas/specs
+    title: Core JSON schemas
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T13:12:49Z }
+verified: { by: claude-code/claude-opus-5-5, at: 2026-12-18T13:12:49Z }
 ---
 
-# Platform Governance, Naming Standards & Security Rules
+# Names
 
-All automated agents (`digitalhub-agent`, IDE agents, CI/CD pipelines) and developers operating on the DigitalHub Platform must comply with these governance, naming, and security standards.
+Names with lowercase letters, digits and hyphens are safe everywhere[^primer]. Core checks each name against the pattern of its entity type[^entities][^keys]:
 
----
+| Entity | Allowed names |
+| :--- | :--- |
+| Project | `^[a-z0-9-]+$`, 2 to 38 characters |
+| Function, workflow, secret, run | `^[a-zA-Z0-9._+-]+$` |
+| Artifact, dataitem, model, container image, trigger | letters and digits of any script, spaces, `.` `_` `~` `!` `$` `'` `(` `)` `+` `,` `;` `=` `@` and dashes; not `.` or `..`, and no `__` |
 
-## 1. Strict Naming Conventions (RFC-1123 Compliance)
+A run without a name gets a generated one[^entities].
 
-Because DigitalHub Core translates entity names (`project`, `function`, `workflow`, `service`, `volume`) into Kubernetes namespaces, Jobs, Deployments, Services, and Argo DAG nodes, **all entity names must obey RFC-1123 DNS label rules**:
+Names end up in other places, with their own limits:
 
-| Rule | Requirement | Valid Example | Invalid Example |
-| :--- | :--- | :--- | :--- |
-| **Character Set** | Lowercase alphanumeric (`a-z`, `0-9`) and hyphens (`-`) only. | `fraud-rf-model-v2` | `Fraud_RF_Model` (uppercase & underscores) |
-| **Start & End** | Must start with a lowercase letter (`a-z`) and end with an alphanumeric (`a-z`, `0-9`). | `ingest-transactions-2026` | `-ingest-data-`, `123-model` |
-| **Maximum Length** | Maximum **63 characters** (keep Function and Workflow names **<= 40 characters** so K8s pod suffixes `-job-xxxxx` fit within 63 chars). | `train-xgb-classifier` | `very-long-function-name-exceeding-kubernetes-pod-label-limit-63-chars` |
-| **Python Handler Names** | Python function/handler identifiers (`spec.source.handler`) must use **snake_case** (`a-z`, `0-9`, `_`). | `train_model`, `serve_request` | `train-model` (invalid Python identifier) |
+- **Keys.** The key lowercases the name, writes runs of whitespace as `__` and percent-encodes `! $ ' ( ) + , ; = @` ([Keys and Lifecycle](keys-and-lifecycle.md)). Two names that differ only in case get the same key.
+- **Kubernetes.** Core writes the project and the function name into labels of the run's resources: it lowercases them and drops every character outside `a-z`, `0-9` and `-`. A value longer than 62 characters after that fails the run with `Name exceeds max length`[^k8s-builder].
 
----
+# Secrets
 
-## 2. Metadata & Labeling Standards
+- **No values in specs.** Name the project's secrets in `spec.secrets`; never write secret values in `spec.envs`, parameters or code[^primer].
+- **Where values live.** A secret object has `spec.path` (`secret://<key>`) and `spec.provider` (`kubernetes`, the only one)[^secret-schema]. The object holds no value: the provider keeps the values of a project in one Kubernetes Secret, `proj-secrets-<project>`, and core reads them when a run needs them[^secret-service]. The spec of a secret never changes after create; deleting a secret also clears its value[^secret-service].
+- **Who can read them.** Reading and writing secret values is a project operation, open to the project's members and to admins[^secret-api].
+- **Platform credentials.** Runs already receive the platform configuration and credentials (S3, databases, core) in their environment: never copy them into secrets or specs[^primer]. Configurations are public and the same for everyone; credentials belong to an identity[^providers].
+- **Whose credentials.** A run receives the credentials of its owner, never those of whoever performs an action on it. Some runtimes (Hera and KFP pipelines) set restricted credentials of their own[^providers].
+- **No secret mounts.** Kubernetes secrets and config maps can not be mounted as volumes of a run[^k8s-builder].
 
-Every entity created via `dhcli create` or `dhcli register` should include a descriptive `metadata` block to ensure discoverability in the DigitalHub catalog:
+See [Secret Entity](../entities/secret.md) to create secrets and set their values.
 
-```yaml
-metadata:
-  name: transactions-cleaned-2026
-  description: "Cleaned credit card transactions with engineered rolling window features"
-  labels:
-    - domain:finance
-    - tier:silver
-    - managed-by:dhcli
-```
+# Access
 
-### Recommended Label Taxonomy
-- **Data Tier (`dataitem`)**: `tier:bronze` (raw ingested data), `tier:silver` (cleaned/validated data), `tier:gold` (feature-engineered/aggregated data).
-- **Lifecycle Stage (`model`, `function`)**: `stage:dev`, `stage:staging`, `stage:production`.
-- **Origin**: `managed-by:dhcli`, `managed-by:agent`, `managed-by:hera-pipeline`.
+Core authenticates every call and authorizes it against the caller's roles and the token's scopes[^auth]:
 
----
+- **Projects.** Calls inside a project require a role on that project (`<project>:ROLE_USER` or `<project>:ROLE_ADMIN`) or the global `ROLE_ADMIN`. The owner of a project has `<project>:ROLE_ADMIN`; sharing a project gives `<project>:ROLE_USER`.
+- **Project administration.** Updating or deleting a project, and managing its shares, require the owner or an admin. Any user can list projects and create one; users who are not members see a project without its `spec` and `status`.
+- **Scopes.** A token may be restricted to reads (`api:read`) or to some projects (`project:<name>`); `mcp` gives access to the MCP server. Only interactive logins can manage tokens (`tokens`). Scopes only restrict: they never add roles.
+- **Owners.** Every operation on an existing object runs on behalf of its owner, after the caller is authorized: runs, callbacks and asynchronous work use the owner's identity and credentials[^core-design].
+- **Forced updates.** Replacing the spec of an object with a forced update is allowed only to its owner or an admin[^entity-controller].
 
-## 3. Secret & Credential Security Policy
+# Workloads
 
-1. **Zero Plaintext Secrets in YAML**:
-   - **NEVER** hardcode API keys, database passwords, S3 secret keys, or OAuth tokens inside `spec.envs`, `spec.parameters`, or Python source code (`spec.source.base64`).
-   - Always store sensitive values as DigitalHub `secret` entities (`kind: secret`) and inject them via `spec.secrets: ["MY_SECRET_NAME"]`.
-2. **CLI Token Hygiene**:
-   - Store `dhcli` credentials in `~/.dhcore.ini` (via `dhcli login` or `dhcli config`) rather than passing `--token` inline in shared shell histories.
-   - If using `DHCORE_PERSONAL_ACCESS_TOKEN` or `DHCORE_ACCESS_TOKEN` in CI/CD, inject them from masked CI secret stores.
-3. **Database Connections (`sql://`)**:
-   - When reading from external databases inside Python handlers, construct connection strings dynamically from environment variables injected via `spec.secrets` rather than embedding `user:password@host` in `Dataitem` specs.
+- **Users.** The container kinds accept `run_as_user`, `run_as_group` and `fs_group` only as integers of at least `1`: not root[^schemas]. A platform can also force every container to run as non-root, with all capabilities dropped and no privilege escalation; its seccomp profile is `RuntimeDefault` by default[^k8s-framework][^k8s-config].
+- **Resources.** Runs without `resources` get the platform defaults; a profile chosen by the administrators can replace requests and limits ([Kubernetes Resources](kubernetes-resources.md)).
+- **Shared storage.** A `shared_volume` mounts only a claim labelled with the run's project ([Kubernetes Resources](kubernetes-resources.md)).
+- **Images.** The only image pull secret core attaches to pods is the platform's registry secret; a spec can not add one[^k8s-framework].
 
----
+# Metadata
 
-## 4. Resource Hygiene & Cost Control
+`metadata.labels` is a free list of strings and `metadata.description` free text: core imposes no label scheme. Use them to describe objects; core does not act on them.
 
-1. **Always Set Resource Requests & Limits for Production Runs**:
-   - Unbounded jobs can starve shared Kubernetes nodes. Always specify `spec.resources.cpu` and `spec.resources.mem` on heavy training jobs (`python+job:run`) and long-running services (`*+serve:run`).
-2. **GPU Discipline**:
-   - Only request `spec.resources.gpu` (or GPU `spec.profile` such as `1xa100`) for workloads that actively utilize CUDA (`huggingfaceserve`, `kubeai-text`, PyTorch/TensorFlow training).
-   - Never leave idle GPU `serve` deployments running indefinitely in development projects; stop or delete unused `serve` runs via `dhcli delete run <run-id> -p <project>`.
-3. **Container Build Optimization (`python+build`)**:
-   - If a Python function only uses standard pre-installed packages (`pandas`, `numpy`, `pyarrow`, `requests`), run `python+job` directly without running `python+build`.
-   - When custom `spec.requirements` are needed, pin exact package versions (e.g., `scikit-learn==1.5.1`) and run `python+build` **once**; reuse the built image across all subsequent `python+job` and `python+serve` runs.
-
+[^primer]: Core MCP primer
+[^keys]: Name patterns
+[^entities]: Entity classes (name constraints)
+[^k8s-builder]: Kubernetes names and volumes
+[^secret-service]: Secret service
+[^secret-schema]: Secret spec schema
+[^secret-api]: Secret API
+[^providers]: Providers design
+[^core-design]: Core design
+[^auth]: Authentication and identity
+[^entity-controller]: Entity API (forced update)
+[^k8s-framework]: Kubernetes framework (security context, registry secret)
+[^k8s-config]: Kubernetes framework default configuration
+[^schemas]: Core JSON schemas

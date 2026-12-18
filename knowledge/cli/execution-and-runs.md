@@ -1,151 +1,200 @@
 ---
-id: cli-execution-and-runs
-domain: cli
-type: operational_guide
-version: "0.16"
-tags: [cli, dhcli, run, log, metrics, stop, task, job, build, serve, pipeline]
-commands:
-  - dhcli run
-  - dhcli log
-  - dhcli metrics
-  - dhcli stop
-  - dhcli get
-  - dhcli list
-schemas:
-  - run/python+job:run.json
-  - run/python+build:run.json
-  - run/python+serve:run.json
-  - run/container+job:run.json
-  - run/container+serve:run.json
-  - log/log.json
-summary: "Triggering function executions with `dhcli run <kind>+<action>`, passing run configuration YAML, streaming container logs (`dhcli log`), reading pod metrics (`dhcli metrics`), and stopping runs."
+type: cli-reference
+title: CLI Runs
+description: How `dhcli` creates runs of functions and workflows (`dhcli run`, `dhcli create run`), what core does on create, and how to follow a run - state, logs per container, logged and resource metrics, relationships, events - then stop, resume or delete it, and start or stop triggers.
+tags: [how-to, cli, dhcli, run, log, metrics, stop, resume, trigger, events]
+sources:
+  - id: cli-run-cmd
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/cmd/run/run.go
+    title: dhcli run command
+  - id: cli-run
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/run/run.go
+    title: dhcli run handler
+  - id: cli-stop
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/stop/stop.go
+    title: dhcli stop handler
+  - id: cli-resume
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/resume/resume.go
+    title: dhcli resume handler
+  - id: cli-log-cmd
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/cmd/log/log.go
+    title: dhcli log command
+  - id: cli-log
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/log/log.go
+    title: dhcli log handler
+  - id: cli-metrics-cmd
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/cmd/metrics/metrics.go
+    title: dhcli metrics command
+  - id: cli-metrics
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/metrics/metrics.go
+    title: dhcli metrics handler
+  - id: cli-run-list
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/entities/run/list.go
+    title: dhcli run list
+  - id: cli-events-cmd
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/cmd/events/events.go
+    title: dhcli events command
+  - id: cli-sdk-lifecycle
+    resource: https://github.com/scc-digitalhub/digitalhub-cli-sdk/blob/f9186a6cdab0cfe204b45ed1eedf80bafbd2aa62/sdk/services/lifecycle/lifecycle.go
+    title: CLI SDK (v0.7.0) actions
+  - id: core-run-controller
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/entities/entity-run/src/main/java/it/smartcommunitylabdhub/runs/controllers/RunContextController.java
+    title: Core run create (BUILD and RUN on create)
+  - id: core-run-base-spec
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/entities/entity-run/src/main/java/it/smartcommunitylabdhub/runs/specs/RunBaseSpec.java
+    title: Core run base spec (local_execution defaults to false)
+  - id: core-lifecycle-controller
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/modules/entity-base/src/main/java/it/smartcommunitylabdhub/core/controllers/BaseLifecycleEntityController.java
+    title: Core actions endpoint (perform)
+  - id: core-run-additional
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/application/src/main/java/it/smartcommunitylabdhub/core/controllers/v1/context/RunContextAdditionalController.java
+    title: Core run logs and resource metrics endpoints
+  - id: core-k8s-job
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/frameworks/framework-k8s/src/main/java/it/smartcommunitylabdhub/framework/k8s/infrastructure/k8s/K8sJobFramework.java
+    title: Core Kubernetes job framework (init container)
+  - id: core-metrics
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/docs/metrics.md
+    title: Core entity metrics
+  - id: core-triggers-design
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/docs/triggers-design.md
+    title: Core triggers design
+  - id: core-trigger-controller
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/entities/entity-trigger/src/main/java/it/smartcommunitylabdhub/triggers/controllers/TriggerContextController.java
+    title: Core trigger create (RUN on create)
+  - id: core-python-job-run-schema
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/schemas/specs/run/python+job:run.json
+    title: Core JSON schema run/python+job:run.json
+  - id: primer
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/modules/mcp/src/main/resources/mcp/instructions.md
+    title: Core MCP primer for agents
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T13:31:58Z }
+verified: { by: claude-code/claude-opus-5-5, at: 2026-12-18T13:31:58Z }
 ---
 
-# CLI Task Execution, Run Monitoring, Logs & Metrics
+A run is one execution of a task of a function or workflow. What runs are, their states and their actions are on [Run Entity](../entities/run.md); the run kinds and fields of each runtime are on its page, listed in [Choosing a Runtime](../runtimes/choosing-a-runtime.md). This page says how `dhcli` performs these operations.
 
-In DigitalHub, executing an action on a **Function** creates a **Run** entity tracked by the platform. Through `dhcli`, you can launch runs (`dhcli run`), inspect their state (`dhcli get`/`list`), fetch container stdout/stderr logs (`dhcli log`), monitor CPU/Memory/GPU metrics (`dhcli metrics`), and terminate active runs (`dhcli stop`).
+# Creating a run
 
----
+## dhcli run
 
-## 1. Launching a Function Run (`dhcli run`)
-
-### 1.1 Command Syntax
 ```bash
-dhcli run -p <project> (-n <function_name> | -i <function_id>) [-f <run_spec.yaml>] <task>
+dhcli run function -p my-project -n prepare-data -t python+job -f run.yaml   # latest version by name
+dhcli run function -p my-project <function-id> -t python+job                  # one version
+dhcli run python+job -p my-project -n prepare-data -f run.yaml                # the same as run function -t python+job
+dhcli run workflow -p my-project -n my-pipeline -t hera+pipeline
 ```
 
-| Parameter / Flag | Required | Description |
-| :--- | :---: | :--- |
-| `-p, --project <project>` | Yes | Project name (or set via `PROJECT_NAME` env var). |
-| `-n, --fn-name <name>` | Cond. | Name of the function to run (uses the `latest` version). Mandatory if `-i` is omitted. |
-| `-i, --fn-id <uuid>` | Cond. | Specific version UUID of the function to run. Alternative to `-n`. |
-| `-f, --file <run.yaml>` | No | Optional YAML file containing `spec` parameters (`inputs`, `parameters`, `resources`, `envs`, `secrets`, `volumes`). |
-| `<task>` | Yes | Positional task identifier formatted as **`<kind>+<action>`** (e.g. `python+build`, `python+job`, `python+serve`, `container+job`, `container+serve`, `sklearnserve+serve`, `vllmserve-text+serve`, `dbt+transform`). |
+`dhcli run function` and `dhcli run workflow` create a run of a task of a function or workflow; `dhcli run <task>` with `-n, --fn-name` or `-i, --fn-id` is `dhcli run function -t <task>`.[^cli-run-cmd] The CLI:[^cli-run]
 
-### 1.2 How `dhcli run` Works Under the Hood
-When you invoke `dhcli run -p my-proj -n my-fn -f run.yaml python+job`:
-1. `dhcli` fetches the function `my-fn` (or version `-i <id>`) from Core.
-2. `dhcli` checks if a `Task` entity for `python+job` already exists on that function; if not, it automatically creates one.
-3. `dhcli` merges the `spec` block from `run.yaml` with the resolved `task` URI and `function` URI and posts a new `Run` entity to `/api/v1/-/<project>/runs`.
+1. gets the function or workflow: the given id, or the latest version of `-n`;
+2. reads from the file `-f`, if any, only `name`, `metadata` and `spec`;
+3. sets `spec.task` to the task kind, `spec.function` (or `spec.workflow`) to `<kind>://<project>/<name>:<id>` of that version, the project, and the kind of the run: the task kind followed by `:run` (`python+job:run`);
+4. creates the run, and prints `run <name> (<id>): created for <task> of <name>, state <state>`, or the run with `-o json`.
 
-### 1.3 Anatomy of `<run_spec.yaml>` Passed to `dhcli run -f`
-You do **not** need to hardcode `spec.task` or `spec.function` inside `run.yaml`—`dhcli run` populates those automatically! Only include the runtime and Kubernetes execution fields inside `spec`:
+- `-t` is the task kind (`python+job`) or only its action (`job`), which the CLI prefixes with the function's kind. Give the full task kind: the task kinds of a function kind are listed by `dhcli schema task --of function:<kind>`, the run kinds of a task kind by `dhcli schema run --of task:<task kind>` ([CLI Object Operations](crud-and-yaml-anatomy.md)).
+- The CLI performs no action. Core finds or creates the task, and, because the run is created through core's REST API with `spec.local_execution` absent or `false`, performs `BUILD` then `RUN` on create: the run is already started when the command returns.[^core-run-controller][^core-run-base-spec][^primer]
+
+## dhcli create run
+
+`dhcli create run -p my-project -f run.yaml` creates a run from a whole manifest: `kind`, `spec.task` and `spec.function` or `spec.workflow` come from the file ([Run Entity](../entities/run.md)). Core starts it on create in the same way. With `spec.local_execution: true` core leaves the run `CREATED`, and no `dhcli` command performs `BUILD` or `RUN` on it.[^core-run-controller]
+
+# Run files
+
+The spec fields of a run come from its run kind: inputs (store keys), parameters, resources, environment variables, secrets (names of project secrets, never values).[^core-python-job-run-schema][^primer] For `dhcli run`, only `spec` (and `name`, `metadata`) is read:
 
 ```yaml
-kind: python+job:run
-project: my-project
 spec:
-  # 1. Runtime execution inputs & parameters
   inputs:
-    dataset: "store://my-project/dataitem/table/customers:latest"
+    raw_data: store://my-project/dataitem/table/sales:<dataitem-id>
   parameters:
-    learning_rate: 0.01
-    max_epochs: 20
-  init_parameters: {}
-
-  # 2. Kubernetes hardware & environment overrides
+    max_depth: 6
+  envs:
+    - name: PYTHONUNBUFFERED
+      value: "1"
+  secrets:
+    - EXTERNAL_API_TOKEN
   resources:
     cpu: "2"
-    mem: "4Gi"
-    gpu: "1"
-  envs:
-    - name: LOG_LEVEL
-      value: INFO
-  secrets:
-    - db-credentials
-  volumes:
-    - volume_type: empty_dir
-      name: scratch-vol
-      mount_path: /tmp/scratch
-      spec:
-        size_limit: "2Gi"
+    mem: 4Gi
 ```
 
----
-
-## 2. Finding the Created `<run_id>` & Polling Run State
-
-Because `dhcli run` executes asynchronously on the Kubernetes cluster and prints `Created successfully.`, follow this pattern to get the `<run_id>` and check its `status.state`:
+# Following a run
 
 ```bash
-# 1. List runs in JSON (newest runs appear first or check metadata.created)
-dhcli list -p my-project runs -o json
-
-# 2. Inspect a specific run's status, outputs, and results
-dhcli get -p my-project runs <run_id> -o json
+dhcli get run -p my-project <run-id> -o json                    # status.state, status.message
+dhcli list run -p my-project --function python://my-project/prepare-data -o json
+dhcli list run -p my-project -s RUNNING
+dhcli get run -p my-project <run-id> --relationships            # what it consumed and produced
 ```
 
-Key fields in the `dhcli get -p <proj> runs <run_id> -o json` response:
-- **`status.state`**: `CREATED` $\rightarrow$ `READY` $\rightarrow$ `RUNNING` $\rightarrow$ `COMPLETED` (or `ERROR` / `STOPPED`).
-- **`status.outputs`**: Dictionary of platform entity keys (`store://...`) logged or returned by the run.
-- **`status.results`**: Dictionary of primitive values returned by the handler.
-- **`status.service`**: (For `+serve` runs) Contains `"url"` and `"urls"` for the internal cluster HTTP service.
+- The state is `status.state`; its meaning and the transient states are on [Run Entity](../entities/run.md). While a state is transient, get the run again: wait 5 seconds before the first check and double the wait up to 60 seconds.[^primer]
+- The short output of `list run` shows name, id, kind, function or workflow, last update and state.[^cli-run-list]
+- `dhcli events run <run-id> -p my-project` prints every change of the run as core notifies it, until interrupted: run it in the background, if at all.[^cli-events-cmd]
+- On `ERROR`, read `status.message`, then the logs ([Troubleshooting](../management/troubleshooting.md)).
 
----
-
-## 3. Fetching Container Execution Logs (`dhcli log`) & Persisted Logs Fallback
-
-To retrieve stdout and stderr captured from the Kubernetes pod executing the run:
+# Logs
 
 ```bash
-# Fetch current logs of the main execution container while pod is running
-dhcli log -p my-project <run_id>
-
-# Select a specific container inside the pod (-c)
-dhcli log -p my-project -c <container_name> <run_id>
+dhcli log -p my-project <run-id>                       # the first log; stderr lists the containers
+dhcli log -p my-project <run-id> -c <container>        # the log of one container
 ```
 
-> ⚠️ **CRITICAL FALLBACK FOR TERMINATED PODS (`container not found`)**:
-> Once a Kubernetes pod completes or terminates (`COMPLETED` or `ERROR`), `dhcli log <run-id>` often returns `Failed: container not found` because the live pod was evicted.
-> DigitalHub Core persists the stdout/stderr collected from the pod as `log` entities (the `content` field is Base64-encoded; each entity references its run via the `run` field). Retrieve them with:
-> ```bash
-> dhcli list logs -p <project> -o json | jq -r '.[] | select(.run == "<run_id>") | .content | @base64d'
-> ```
+- Core keeps one log per container of the run. Without `-c` the CLI prints the first log core returns and, when there are several, writes on stderr `<n> containers: <names>; printing <name>, use -c to choose`.[^cli-log][^core-run-additional]
+- The init container (`init-container-<run-id>` in core's Kubernetes frameworks) prepares the run; the code's output is in the other containers.[^core-k8s-job][^primer]
+- `run <id> has no logs yet` means core has collected none; `has no log for container "<name>"` lists the containers that have one. Empty Python logs usually mean buffered output: set `PYTHONUNBUFFERED=1` in `spec.envs`.[^cli-log][^primer]
+- `-f, --follow` prints new output every `--interval` (default 5s) until interrupted: do not use it from a tool call that waits for the command to end.[^cli-log-cmd]
 
-> **WARNING FOR AI AGENTS**:
-> Never pass the `-f` (`--follow`) flag when calling `dhcli log` from an automated tool call! The same applies to `dhcli metrics -f`. Always run without `-f`.
+# Metrics
 
----
+Two different things:[^core-metrics]
 
-## 4. Hardware Resource Metrics (`dhcli metrics`) vs Evaluation Metrics
+| What | Command | Core |
+| :--- | :--- | :--- |
+| Metrics logged on the run (`loss`, `accuracy`) | `dhcli get run <run-id> -p my-project --metrics` | `GET .../runs/<id>/metrics` |
+| Resources the run uses (CPU, memory) | `dhcli metrics run <run-id> -p my-project` | `GET .../runs/<id>/resource_metrics` |
 
-> ⚠️ **METRIC TYPE DISTINCTION**:
-> - `dhcli metrics run <run_id>` inspects **Kubernetes container resource usage** (CPU, RAM, GPU memory from cAdvisor/Prometheus).
-> - It does **NOT** return machine learning evaluation metrics (`loss`, `accuracy`) logged via `run.log_metric()`! Custom ML metrics are returned by the handler or stored on the `Model` entity (`model.log_metrics({...})`).
+- `dhcli get model <id> --metrics` prints the metrics logged on a model.
+- `dhcli metrics project [<name>]` and `dhcli metrics` print the resources of a project and of the whole instance.[^cli-metrics-cmd]
+- `-f, --follow` redraws every `--interval` (default 15s) until interrupted.[^cli-metrics]
+
+# Stop, resume, delete
 
 ```bash
-# Summary of CPU, memory, GPU utilization
-dhcli metrics run <run_id> -p my-project
+dhcli stop -p my-project <run-id>        # perform STOP
+dhcli resume -p my-project <run-id>      # perform RESUME
+dhcli delete run -p my-project <run-id> -y
 ```
 
----
+- `stop` and `resume` perform `STOP` and `RESUME` on the run through core's actions endpoint (`POST .../runs/<id>/stop`).[^cli-stop][^cli-resume][^cli-sdk-lifecycle] Core refuses an action the run kind does not offer, or one its state does not allow; `RESUME` exists only for run kinds that support it ([Run Entity](../entities/run.md)).[^core-lifecycle-controller]
+- `delete run` waits while core removes the run's Kubernetes resources, logs and metrics ([CLI Object Operations](crud-and-yaml-anatomy.md)).
 
-## 5. Stopping an Active Run (`dhcli stop`)
-
-To terminate a running batch job, build, or long-lived service deployment:
+# Triggers
 
 ```bash
-dhcli stop -p my-project <run_id>
+dhcli run trigger -p my-project <trigger-id>       # perform RUN: start watching
+dhcli stop trigger -p my-project <trigger-id>      # perform STOP
 ```
-This transitions the run's `status.state` to `STOPPED` and tears down the associated Kubernetes Job or Deployment/Service pods.
 
+Both also take `-n <name>`. A started trigger creates runs on its events; core starts a trigger when it is created.[^core-triggers-design][^core-trigger-controller] Triggers are on [Trigger Entity](../entities/trigger.md); creating one is on [CLI Object Operations](crud-and-yaml-anatomy.md).
+
+[^cli-run-cmd]: dhcli run command
+[^cli-run]: dhcli run handler
+[^cli-stop]: dhcli stop handler
+[^cli-resume]: dhcli resume handler
+[^cli-log-cmd]: dhcli log command
+[^cli-log]: dhcli log handler
+[^cli-metrics-cmd]: dhcli metrics command
+[^cli-metrics]: dhcli metrics handler
+[^cli-run-list]: dhcli run list
+[^cli-events-cmd]: dhcli events command
+[^cli-sdk-lifecycle]: CLI SDK (v0.7.0) actions
+[^core-run-controller]: Core run create (BUILD and RUN on create)
+[^core-run-base-spec]: Core run base spec (local_execution defaults to false)
+[^core-lifecycle-controller]: Core actions endpoint (perform)
+[^core-run-additional]: Core run logs and resource metrics endpoints
+[^core-k8s-job]: Core Kubernetes job framework (init container)
+[^core-metrics]: Core entity metrics
+[^core-triggers-design]: Core triggers design
+[^core-trigger-controller]: Core trigger create (RUN on create)
+[^core-python-job-run-schema]: Core JSON schema run/python+job:run.json
+[^primer]: Core MCP primer for agents

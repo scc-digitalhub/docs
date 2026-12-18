@@ -1,62 +1,63 @@
 # DigitalHub Platform — Agent Knowledge Base
 
-> Reference knowledge for AI agents operating the DigitalHub platform via the `dhcli` CLI.
-> Entities and runtimes are the core model; every page is plain Markdown, relative to this file.
-> Resolve links against this file's fetched URL, keeping the same docs branch selected from the Core major.minor version.
+> Knowledge about the DigitalHub platform for AI agents: the core model (entities and runtimes),
+> the platform, and the CLI and Python SDK clients. Each page is a Markdown concept in the
+> Open Knowledge Format (OKF v0.2); its front matter gives its type, title and description.
+> Resolve links against this file's fetched URL, on the docs branch of the connected Core version.
 > Resolve links inside each page against that page's URL; never fall back to main, latest, or another release.
 
-## Entities (Core Domain)
+## Entities
 
-- [Entities Overview](entities/index.md): Core reference index for all DigitalHub Platform entities, their URI schemes, versioning semantics, and dhcli CRUD support.
-- [Artifact Entity](entities/artifact.md): Unstructured files, archives, plots, and bundles stored in S3 object storage and managed via dhcli upload, download, and CRUD commands.
-- [Dataitem Entity](entities/dataitem.md): Structured tabular datasets (table), generic datasets (dataitem), and Croissant ML metadata datasets (croissant) backed by S3 or SQL stores.
-- [Function Entity](entities/function.md): Executable template entity across 16 runtimes (python, container, dbt, serving, flower, guardrail) created via dhcli create functions and executed via dhcli run.
-- [Model Entity](entities/model.md): Versioned ML and DL model artifacts (sklearn, mlflow, huggingface, model) with lineage, metrics, and direct deployment to serving runtimes.
-- [Project Entity](entities/project.md): Top-level multi-tenant workspace and namespace for all DigitalHub entities, default storage configuration, and project CRUD via dhcli.
-- [Run Entity](entities/run.md): Immutable execution instance of a Function or Workflow task, its lifecycle state machine, run.yaml anatomy, logs, metrics, and stopping runs via dhcli.
-- [Secret Entity](entities/secret.md): Project-scoped sensitive credentials backed by Kubernetes Secrets and injected as environment variables into Function and Workflow runs.
-- [Task Entity](entities/task.md): Intermediary binding between a Function/Workflow and an execution action (build, job, serve, pipeline) auto-managed by dhcli run.
-- [Trigger Entity](entities/trigger.md): Automated execution triggers (scheduler cron triggers and lifecycle event triggers) that launch Function or Workflow runs.
-- [Workflow Entity](entities/workflow.md): Multi-step DAG pipelines authored in Hera (Argo Workflows) or KFP (Kubeflow Pipelines), registered via dhcli and executed via the SDK fallback.
+- [Entities Overview](entities/overview.md): The core model of DigitalHub, read first when working with any entity - the entities of a project, which are versioned, how objects are addressed by key, the shape of every object, and how states, updates and deletes work.
+- [Artifact Entity](entities/artifact.md): Artifacts, versioned files of any type - registering existing files by path, uploading new files through the UPLOADING state, the artifact states and actions, using artifacts in runs, and what deleting one removes.
+- [Dataitem Entity](entities/dataitem.md): Dataitems, versioned data of kind dataitem, table or croissant - registering data by path (s3, https, sql), the table schema, uploading files through the UPLOADING state, states and actions, and using dataitems in runs.
+- [Function Entity](entities/function.md): Functions, the versioned executables of a runtime kind - the function kinds and their task kinds, where code and models go in the spec, versions, how a function is executed through runs, and what deleting it removes.
+- [Model Entity](entities/model.md): Models, versioned trained models of kind model, sklearn, mlflow, huggingface, onnx, tflite, tvm-ir or tvm-so - what each kind holds, which serving functions take which kinds, registering and uploading model files, states and actions.
+- [Project Entity](entities/project.md): The project, container of every other object and root of its files - naming rules, key, files store configuration, states and what deleting a project removes.
+- [Run Entity](entities/run.md): Runs, the executions of a function or workflow - how to create and start one, the run states and the actions that move them, stopping and deleting, and reading a run's status, logs, metrics and relationships.
+- [Secret Entity](entities/secret.md): Project secrets - how a secret is created and its value stored apart from the object, where values live (Kubernetes provider), how runs get them as environment variables through spec.secrets, and the platform credentials every run already has.
+- [Task Entity](entities/task.md): Tasks, which bind a function or workflow version to one of its task kinds - created by core when a run is built, never by hand; how a run's spec.task is resolved, how task and run specs combine, and what deleting a task removes.
+- [Trigger Entity](entities/trigger.md): Triggers, which create runs on a schedule (scheduler) or when objects of the project change state (lifecycle) - the trigger spec and how it names the task and function or workflow to run, the run template, starting and stopping a trigger, and how fired runs are created.
+- [Workflow Entity](entities/workflow.md): Workflows, the versioned pipelines of kind hera or kfp - their spec, how a workflow is built and then run as a pipeline through runs, the step runs a pipeline creates, and versions.
 
-## Runtimes (Execution Engines)
+## Runtimes
 
-- [Runtimes Overview](runtimes/index.md): Master decision matrix and task mapping for all DigitalHub Function and Workflow runtimes (Python, Container, DBT, Hera, KFP, ModelServe, vLLM, KubeAI, OpenInference, Guardrail, Flower).
-- [Container Runtime](runtimes/container.md): Run custom Docker/OCI images as Kubernetes batch jobs (container+job), HTTP services (container+serve), persistent deployments (container+deploy), or Kaniko image builds (container+build).
-- [DBT Runtime](runtimes/dbt.md): Run SQL data transformations over tabular Dataitems in PostgreSQL/Dremio using dbt (dbt+transform).
-- [Flower Federated Learning Runtime](runtimes/flower.md): Deploy Flower SuperLink servers (flower-server), SuperNode clients (flower-client), and federated training applications (flower-app).
-- [Guardrail Runtime](runtimes/guardrail.md): Deploy Python LLM input/output safety guardrail validation services (guardrail+build, guardrail+serve).
-- [Hera Workflow Runtime (Argo)](runtimes/hera.md): Author and execute multi-step Argo Workflows DAG pipelines using the digitalhub_runtime_hera Python DSL.
-- [HuggingFace Serve Runtime](runtimes/huggingfaceserve.md): Deploy HuggingFace Transformer and PyTorch models via KServe HuggingFace serving runtime (huggingfaceserve+serve).
-- [KFP Workflow Runtime (Kubeflow Pipelines)](runtimes/kfp.md): Author and execute multi-step Kubeflow Pipelines DAGs using the digitalhub_runtime_kfp Python DSL.
-- [KubeAI Serve Runtime (Text & Speech)](runtimes/kubeai.md): Autoscaled LLM, embedding, and Whisper speech serving on KubeAI using VLLM or OLlama engines (kubeai-text+serve, kubeai-speech+serve).
-- [MLflow Serve Runtime](runtimes/mlflowserve.md): Build and deploy MLflow Model entities as KServe OpenInference v2 HTTP services (mlflowserve+build, mlflowserve+serve).
-- [OpenInference Runtime](runtimes/openinference.md): Author custom Python inference handlers that expose a standardized KServe OpenInference v2 REST API (openinference+build, openinference+serve).
-- [Python Runtime](runtimes/python.md): Execute Python batch jobs (python+job), Nuclio serverless HTTP services (python+serve), and Kaniko container image builds (python+build) via dhcli.
-- [Scikit-Learn Serve Runtime](runtimes/sklearnserve.md): Deploy Scikit-Learn (.pkl / .joblib) Model entities as KServe OpenInference v2 HTTP endpoints (sklearnserve+serve).
-- [vLLM Serve Runtime (Text, Speech, Pooling)](runtimes/vllmserve.md): High-throughput GPU serving for LLMs (vllmserve-text), ASR speech models (vllmserve-speech), and embeddings/rerankers (vllmserve-pooling) with an OpenAI-compatible API.
+- [Choosing a Runtime](runtimes/choosing-a-runtime.md): How to pick the runtime for a goal, and the matrix of every function and workflow kind with its task kinds and run kinds; read it before creating a function or workflow, or to find the run kind of a task.
+- [Container Runtime](runtimes/container.md): Functions of kind container, which run an existing container image as a Kubernetes job (container+job), a service (container+serve) or a deployment without a service (container+deploy), or build an image (container+build); read it to write the function spec, create its runs, and check them when they fail.
+- [DBT Runtime](runtimes/dbt.md): Functions of kind dbt, which run a dbt SQL transformation over data items as a Kubernetes job (dbt+transform); read it to write the function spec, create its runs, and check them when they fail.
+- [Flower Runtime](runtimes/flower.md): Federated learning with Flower through three function kinds, flower-server (SuperLink), flower-client (SuperNode) and flower-app (a training run on a federation); read it to write their specs, create their runs in order, and check them when they fail.
+- [Guardrail Runtime](runtimes/guardrail.md): Run Python code as an Envoy external processor that inspects or changes the requests and responses of a served model (function kind guardrail); read it to write a guardrail, serve it, attach it to a model service and fix a failed run.
+- [Hera Runtime](runtimes/hera.md): Workflows of kind hera, Python pipelines compiled by a hera+build run into an Argo Workflow and executed by hera+pipeline runs; read it to write the workflow spec, run it, and check it when it fails.
+- [Hugging Face Serve Runtime](runtimes/huggingfaceserve.md): Deprecated. Deprecated and scheduled for removal (serve Hugging Face models with vllmserve); serve a Hugging Face transformers model with the KServe Hugging Face server over the Open Inference Protocol v2 (function kind huggingfaceserve); read it to deploy a model from the Hub or from storage, set its task and fix a failed run.
+- [KFP Runtime](runtimes/kfp.md): Deprecated. Deprecated workflow kind kfp (write new pipelines with hera); workflows of kind kfp, Kubeflow Pipelines written in Python, compiled by a kfp+build run into an Argo Workflow and executed by kfp+pipeline runs; read it to write the workflow spec, run it, and check it when it fails.
+- [KubeAI Serve Runtime](runtimes/kubeai.md): Deprecated. The deprecated KubeAI runtime for LLM, embedding and speech-to-text serving (function kinds kubeai-text, kubeai-speech); read it only to understand existing deployments, and serve new models with vllmserve.
+- [MLflow Serve Runtime](runtimes/mlflowserve.md): Serve an MLflow model with MLServer over the Open Inference Protocol v2, optionally after building an image with its dependencies (function kind mlflowserve); read it to deploy an mlflow model, find its URLs and fix a failed run.
+- [OpenInference Runtime](runtimes/openinference.md): Serve custom Python inference code over the Open Inference Protocol v2, REST and gRPC, with declared input and output tensors (function kind openinference); read it to write the function spec, run it, find its URLs and fix a failed run.
+- [Python Runtime](runtimes/python.md): Functions of kind python, run as Kubernetes jobs (python+job), as HTTP services (python+serve) or as container image builds (python+build); read it to write the function spec, create its runs, and check them when they fail.
+- [Scikit-learn Serve Runtime](runtimes/sklearnserve.md): Serve a scikit-learn model file (.pkl or .joblib) with MLServer over the Open Inference Protocol v2 (function kind sklearnserve); read it to deploy a sklearn model, find its URLs and fix a failed run.
+- [vLLM Serve Runtime](runtimes/vllmserve.md): Serve LLMs (vllmserve-text), speech-to-text models (vllmserve-speech) and embedding or pooling models (vllmserve-pooling) with vLLM's OpenAI-compatible server, on GPU or CPU; read it to deploy a Hugging Face model, call it and fix a failed run.
 
-## CLI Reference (dhcli)
+## Platform
 
-- [DigitalHub CLI (`dhcli`) Command Reference & Overview](cli/index.md): Master reference and operational guide for the DigitalHub CLI (`dhcli`): global flags, supported resource types, command cheatsheet, and non-interactive automation rules.
-- [CLI Environment Registration, Authentication & Configuration](cli/auth-and-env.md): Registering DigitalHub Core endpoints, OAuth2 PKCE vs non-interactive PAT login, managing multiple environments in `.dhcore.ini`, inspecting short-lived credentials, and bootstrapping workspaces with `dhcli init`.
-- [CLI Resource CRUD Operations & YAML Manifest Anatomy](cli/crud-and-yaml-anatomy.md): Universal YAML manifest structure (`kind`, `name`, `project`, `metadata`, `spec`) and executing `create`, `get`, `list`, `update`, and `delete` via `dhcli`.
-- [CLI Task Execution, Run Monitoring, Logs & Metrics](cli/execution-and-runs.md): Triggering function executions with `dhcli run <kind>+<action>`, passing run configuration YAML, streaming container logs (`dhcli log`), reading pod metrics (`dhcli metrics`), and stopping runs.
-- [CLI File Upload/Download & Service Networking (Port-Forward & Proxy)](cli/storage-and-services.md): Uploading and downloading artifacts, models, and dataitems to/from S3 via `dhcli upload` and `dhcli download`, listing active cluster services (`dhcli services`), and tunneling traffic via `port-forward` and `proxy`.
+- [Platform Architecture](management/architecture.md): The parts of the DigitalHub platform (core, its clients, Kubernetes frameworks, storage providers) and how the objects of the core model relate; read it first to place any other page.
+- [Governance and Security](management/governance-and-security.md): The rules core enforces on names, secrets, credentials, access to projects and workloads; read it before naming objects, handling credentials or sharing a project.
+- [Keys, Versions and Lifecycle](management/keys-and-lifecycle.md): How core addresses objects (store keys, function and workflow references, source URIs), how versions work, which states and actions objects have, and the console routes of an object; read it before writing references or changing states.
+- [Kubernetes Resources](management/kubernetes-resources.md): The Kubernetes fields of task and run specs (resources, profile, volumes, envs, secrets, security context, replicas and service exposure) as core applies them; read it when sizing a run, mounting storage or exposing a service.
+- [Troubleshooting](management/troubleshooting.md): Runbook for runs in ERROR and operations core rejects, from a run's status, logs per container, metrics and relationships to the causes core reports for rejected specs, failed builds and failed pods.
 
-## Python SDK (In-Container Handlers & Fallback)
+## CLI reference
 
-- [DigitalHub Python SDK Knowledge Domain](sdk/index.md): Domain router for the DigitalHub Python SDK, separating in-container Python handler authoring and pipeline DSLs from host-side CLI management.
-- [Reading & Logging Data, Models, Artifacts & Metrics in Python](sdk/data-models-and-metrics.md): Reading Dataitems/Artifacts/Models inside Python handlers and logging outputs, models, artifacts, and metrics to DigitalHub Core.
-- [Authoring Python Handlers (`def handler`, Inputs, Parameters & Outputs)](sdk/handler-authoring.md): How to write Python handler functions that execute inside the DigitalHub Python runtime: reserved injected arguments (`project`, `run`, `context`, `event`), `inputs` vs `parameters`, optional `@handler` output decorators, and `init` functions.
-- [Interactive Notebook Python SDK Reference (`import digitalhub as dh`)](sdk/interactive-sdk-reference.md): Compact reference for interactive Python SDK usage inside Jupyter notebooks (import digitalhub as dh).
-- [Python SDK Fallback for CLI Gaps](sdk/sdk-fallback.md): Minimal one-line Python SDK recipes for operations not exposed as dhcli commands (executing workflows, creating secrets, and attaching triggers).
-- [Authoring Workflow Pipelines in Python (`hera` & `kfp` DSL)](sdk/workflow-pipelines-dsl.md): Authoring multi-step DAG pipelines in Python using digitalhub_runtime_hera.dsl (Argo Workflows) and digitalhub_runtime_kfp.dsl (Kubeflow Pipelines).
+- [CLI Overview](cli/overview.md): The DigitalHub CLI (`dhcli`), a terminal client of core: command form, entities, global flags and environment variables, the map from core operations to commands, and the rules for running it non-interactively; read it before any other CLI page.
+- [CLI Environments and Authentication](cli/auth-and-env.md): How `dhcli` finds its configuration file, registers and selects core environments, logs in (browser, personal access token, password), renews tokens, prints configuration and credentials, and prepares a workspace with `dhcli init`; read it to set up the CLI or when a command fails to reach or authenticate to core.
+- [CLI Files and Services](cli/storage-and-services.md): How `dhcli` uploads files into artifacts, dataitems and models (the `upload` action and the `UPLOADING` state), downloads them, lists the services of serving runs, and reaches a service from the local machine with `port-forward` or `proxy`.
+- [CLI Object Operations](cli/crud-and-yaml-anatomy.md): How `dhcli` creates, gets, lists, updates and deletes objects of the core model from YAML or JSON files and flags, reads their extra data (relationships, metrics, files, labels), describes kinds with `dhcli schema`, and handles secrets, triggers and extensions.
+- [CLI Runs](cli/execution-and-runs.md): How `dhcli` creates runs of functions and workflows (`dhcli run`, `dhcli create run`), what core does on create, and how to follow a run - state, logs per container, logged and resource metrics, relationships, events - then stop, resume or delete it, and start or stop triggers.
 
-## Platform Architecture, Kubernetes & Troubleshooting
+## Python SDK
 
-- [DigitalHub Platform Architecture & Management](management/index.md): Platform architecture and management index covering the 3-layer DigitalHub architecture, entity dependency graph, storage backends, Kubernetes resource management, governance, and troubleshooting.
-- [Platform Governance, Naming Standards & Security Rules](management/governance-and-security.md): Governance standards, RFC-1123 naming rules, metadata labeling conventions, secret security policies, and resource hygiene for the DigitalHub Platform.
-- [Entity Keys (`store://`), Source URIs, Versioning & State Machines](management/keys-and-lifecycle.md): Platform reference for `store://` entity keys, source code URI schemes (`git+https://`, `zip+s3://`), entity versioning and spec immutability rules, Run state transitions, and Console UI URL routing.
-- [Kubernetes Compute Resources, Volumes, Secrets & Networking](management/kubernetes-resources.md): Comprehensive reference for Kubernetes compute resources (CPU, memory, GPU, profiles), persistent/ephemeral volume mounts, environment variables, secrets, and service networking in DigitalHub YAML specs.
-- [Diagnostic & Troubleshooting Runbook](management/troubleshooting.md): Diagnostic runbook and error resolution catalog for dhcli authentication, YAML schema validation errors, Kaniko image build failures, Python handler exceptions, and Kubernetes pod crashes.
+- [Python SDK Overview](sdk/overview.md): What the DigitalHub Python SDK (`digitalhub`) is for, its packages and the version that works with core 0.16.1, and what the environment of a run gives to code that uses it; read it before writing Python code for runs or notebooks.
+- [Data, Models and Metrics](sdk/data-models-and-metrics.md): How Python code reads dataitems, artifacts and models with the SDK (`as_df`, `download`, `as_file`), logs new ones (`log_table`, `log_dataitem`, `log_artifact`, `log_model`, `log_sklearn`, `log_mlflow`, `log_huggingface`) or registers existing files, and logs metrics on runs and models.
+- [Notebook SDK Reference](sdk/interactive-sdk-reference.md): Compact reference of `import digitalhub as dh` for notebooks and scripts — configuration, projects, entities, running functions and workflows, reading runs, and YAML export and import.
+- [Python Handlers](sdk/handler-authoring.md): How to write the handler of a `python` function — the arguments the runtime passes (`project`, `run`, `context`, `event`, run inputs and parameters), what happens to return values, init functions and serve handlers; read it before writing code for `python+job` or `python+serve` runs.
+- [Python SDK Fallback for CLI Gaps](sdk/sdk-fallback.md): Deprecated. Deprecated page; running workflows, creating secrets and creating triggers are core operations, described on the workflow, secret and trigger entity pages.
+- [Workflow Pipeline DSLs](sdk/workflow-pipelines-dsl.md): How to write the Python source of a `hera` workflow with the `step` helper of `digitalhub_runtime_hera.dsl`, and what core does with the source of `hera` and `kfp` workflows when they are built and run.

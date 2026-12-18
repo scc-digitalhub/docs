@@ -111,3 +111,6 @@ cd example && mkdocs build && cd .. # new line
 ```
 
 Once you commit these changes, your new portal will be available.
+## Agent knowledge base
+
+The `knowledge/` folder is the knowledge base for AI agents, an Open Knowledge Format bundle published per version as `knowledge.tar.gz`. See [CONTRIBUTING-knowledge.md](CONTRIBUTING-knowledge.md) before editing it.

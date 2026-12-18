@@ -1,54 +1,119 @@
 ---
+type: entity
 title: Function Entity
-description: Executable template entity across 16 runtimes (python, container, dbt, serving, flower, guardrail) created via dhcli create functions and executed via dhcli run.
+description: Functions, the versioned executables of a runtime kind - the function kinds and their task kinds, where code and models go in the spec, versions, how a function is executed through runs, and what deleting it removes.
+tags: [reference, function, runtimes, versions]
+sources:
+  - id: primer
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/modules/mcp/src/main/resources/mcp/instructions.md
+    title: Core MCP primer for agents
+  - id: runtimes-design
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/docs/runtimes-design.md
+    title: Runtimes design
+  - id: function-schemas
+    resource: https://github.com/scc-digitalhub/digitalhub-core/tree/844b663c4c558bd6224a4ece606a64371604f17c/schemas/specs/function
+    title: Function spec schemas
+  - id: task-schemas
+    resource: https://github.com/scc-digitalhub/digitalhub-core/tree/844b663c4c558bd6224a4ece606a64371604f17c/schemas/specs/task
+    title: Task spec schemas
+  - id: function-fsm
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/entities/entity-function/src/main/java/it/smartcommunitylabdhub/functions/lifecycle/FunctionFsmFactoryBuilder.java
+    title: Function states
+  - id: function-tasks-finalizer
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/application/src/main/java/it/smartcommunitylabdhub/core/functions/service/FunctionTasksFinalizer.java
+    title: Function delete (tasks and their runs)
+  - id: source-code
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/modules/commons/src/main/java/it/smartcommunitylabdhub/commons/models/objects/SourceCode.java
+    title: Source code fields
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T13:13:50Z }
+verified: { by: claude-code/claude-opus-5-5, at: 2026-12-18T14:24:02Z }
 ---
 
-# Function Entity (`functions`)
+A function is something to execute, described for one runtime: code, a container image, or a model to serve. Its kind is the runtime kind (`python`, `container`, `vllmserve-text`, …). A function is never executed directly: runs execute it (see [Running a function](#running-a-function)).[^primer]
 
-A **Function** defines an executable template—source code, container image, model reference, or transformation query—configured for a specific DigitalHub runtime `kind`.
+- Functions are versioned. The key of a version is `store://<project>/function/<kind>/<name>:<id>`.
+- A run refers to a function as `<kind>://<project>/<name>:<id>` in `spec.function`, not by its store key.[^primer]
 
-- **Function reference URI**: `<kind>://<project>/<name>:<uuid>` (e.g., `python://my-project/train-fn:a1b2c3d4-...`)
-- **Versioning**: Functions are versioned. `spec` is immutable on an existing version; running `dhcli create functions -p <project> -f function.yaml` with the same `name` creates a new version UUID.
+# Kinds
 
-## 1. Supported Function Kinds & Runtimes
+Each function kind belongs to a runtime. Each task kind declares the function kind it belongs to: one task kind per thing the runtime can do with the function. The run kinds follow from the task kinds by declaration; `describe` gives them, and [Choosing a Runtime](../runtimes/choosing-a-runtime.md) lists them all.[^runtimes-design]
 
-| Runtime Page | Function `kind`(s) | `dhcli run <task>` Actions | Purpose |
-| :--- | :--- | :--- | :--- |
-| [**python**](../runtimes/python.md) | `python` | `python+build`, `python+job`, `python+serve` | Python batch jobs and Nuclio HTTP serverless endpoints. |
-| [**container**](../runtimes/container.md) | `container` | `container+build`, `container+job`, `container+serve`, `container+deploy` | Custom Docker/OCI container batch jobs, services, and deployments. |
-| [**dbt**](../runtimes/dbt.md) | `dbt` | `dbt+transform` | SQL transformations over `table` Dataitems in PostgreSQL/Dremio. |
-| [**sklearnserve**](../runtimes/sklearnserve.md) | `sklearnserve` | `sklearnserve+serve` | Serve Scikit-Learn models via KServe OpenInference v2. |
-| [**mlflowserve**](../runtimes/mlflowserve.md) | `mlflowserve` | `mlflowserve+build`, `mlflowserve+serve` | Serve MLflow models via KServe OpenInference v2. |
-| [**huggingfaceserve**](../runtimes/huggingfaceserve.md) | `huggingfaceserve` | `huggingfaceserve+serve` | Serve HuggingFace models via KServe. |
-| [**vllmserve**](../runtimes/vllmserve.md) | `vllmserve-text`, `vllmserve-speech`, `vllmserve-pooling` | `vllmserve-text+serve`, `vllmserve-speech+serve`, `vllmserve-pooling+serve` | High-throughput LLM, speech, and embedding serving on vLLM. |
-| [**kubeai**](../runtimes/kubeai.md) | `kubeai-text`, `kubeai-speech` | `kubeai-text+serve`, `kubeai-speech+serve` | Autoscaled OpenAI-compatible LLM and Whisper serving on KubeAI. |
-| [**openinference**](../runtimes/openinference.md) | `openinference` | `openinference+build`, `openinference+serve` | Custom Python inference handler using OpenInference v2 protocol. |
-| [**guardrail**](../runtimes/guardrail.md) | `guardrail` | `guardrail+build`, `guardrail+serve` | LLM input/output safety guardrail validation service. |
-| [**flower**](../runtimes/flower.md) | `flower-app`, `flower-server`, `flower-client` | `flower-app+train`, `flower-server+build`, `flower-server+deploy`, `flower-client+build`, `flower-client+deploy` | Federated learning training apps, SuperLink servers, and SuperNode clients. |
+| Function kind | Task kinds | Runtime page |
+| :--- | :--- | :--- |
+| `python` | `python+build`, `python+job`, `python+serve` | [Python](../runtimes/python.md) |
+| `container` | `container+build`, `container+job`, `container+serve`, `container+deploy` | [Container](../runtimes/container.md) |
+| `dbt` | `dbt+transform` | [dbt](../runtimes/dbt.md) |
+| `flower-app`, `flower-server`, `flower-client` | `flower-app+train`; `flower-server+build`, `flower-server+deploy`; `flower-client+build`, `flower-client+deploy` | [Flower](../runtimes/flower.md) |
+| `guardrail` | `guardrail+build`, `guardrail+serve` | [Guardrail](../runtimes/guardrail.md) |
+| `openinference` | `openinference+build`, `openinference+serve` | [OpenInference](../runtimes/openinference.md) |
+| `sklearnserve` | `sklearnserve+serve` | [sklearn Serve](../runtimes/sklearnserve.md) |
+| `mlflowserve` | `mlflowserve+build`, `mlflowserve+serve` | [MLflow Serve](../runtimes/mlflowserve.md) |
+| `huggingfaceserve` | `huggingfaceserve+serve` | [HuggingFace Serve](../runtimes/huggingfaceserve.md) (deprecated) |
+| `vllmserve-text`, `vllmserve-speech`, `vllmserve-pooling` | `vllmserve-text+serve`, `vllmserve-speech+serve`, `vllmserve-pooling+serve` | [vLLM Serve](../runtimes/vllmserve.md) |
+| `kubeai-text`, `kubeai-speech` | `kubeai-text+serve`, `kubeai-speech+serve` | [KubeAI](../runtimes/kubeai.md) (deprecated) |
+| `hydra` | `hydra+build`, `hydra+job`, `hydra+subtask` | no page yet |
+| `ray` | `ray+build`, `ray+job` | no page yet |
+| `servicegraph` | `servicegraph+serve` | no page yet |
+| `tvm` | `tvm+build`, `tvm+compile`, `tvm+serve` | no page yet |
 
-## 2. CLI Lifecycle (`dhcli`)
+The spec of each kind is in the `# Schema` section of its runtime page, and `describe` gives it for every kind.[^function-schemas][^task-schemas]
 
-```bash
-# 1. Create a function (or a new version of an existing function name)
-dhcli create functions -p my-project -f function.yaml
+# Code in the spec
 
-# 2. Get the latest version of a function by name
-dhcli get functions -p my-project -n my-fn -o json
+Kinds that run code take it in `spec.source`:[^primer][^source-code]
 
-# 3. List all functions in a project (or all versions of one function with -n)
-dhcli list functions -p my-project
-dhcli list functions -p my-project -n my-fn -o json
+- `base64`: the code, base64 encoded on one line;
+- `lang` and `handler`: the language and the function to call (some kinds add `init_function`);
+- `source`: a reference to the code (a path or URI) instead of inline code.
 
-# 4. Execute the function (auto-resolves the function and task, and creates a Run)
-dhcli run python+job -p my-project -n my-fn -f run.yaml
+The kinds with `spec.source` are `python`, `container`, `dbt`, `guardrail`, `hydra`, `openinference`, `ray` and `servicegraph`; it is required for all of them except `container`. The `flower-app` kind takes `fab_source` instead.[^function-schemas] Which references `source` accepts depends on the runtime: see its page.
 
-# 5. Delete a specific version by UUID, or all versions by name (-n)
-dhcli delete functions <uuid> -p my-project -y
-dhcli delete functions -p my-project -n my-fn -y
+# Models in the spec
+
+Serving kinds name the model to load by its key, or by a path where the kind accepts one:[^function-schemas]
+
+- `sklearnserve`, `mlflowserve` and `huggingfaceserve`: `spec.path`;
+- `vllmserve-*` and `kubeai-*`: `spec.url`;
+- `tvm`: `spec.model`.
+
+[Model](model.md) says which model kinds each one takes.
+
+# Versions
+
+The spec of a version never changes from outside. To change the code or any other spec field, create the function again with the same name: core creates a new version, which becomes the latest.[^primer] Runs keep the version they were created for. Core's own processing can update it: a completed build writes the built image into `spec.image` (see the runtime pages), and a completed `tvm+build` run writes `spec.ir_model` of a `tvm` function (see [Model](model.md)).
+
+A function is `CREATED`, `READY` or `ERROR`, and passes through `DELETING` when deleted. No state change is offered to callers as an action.[^function-fsm]
+
+# Running a function
+
+Create a run whose spec names a task kind of the function in `spec.task` and the function version in `spec.function`; core finds or creates the task. Then perform the actions the run's state allows, for example `BUILD`, then `RUN`. [Run](run.md) has the steps and an example.[^primer]
+
+# Delete
+
+Deleting a function version deletes its tasks, and each task deletes its runs.[^function-tasks-finalizer]
+
+# Examples
+
+A `python` function with inline code:
+
+```yaml
+kind: python
+name: prepare-data
+project: my-project
+metadata:
+  description: "Clean the raw sales data"
+spec:
+  python_version: PYTHON3_10
+  source:
+    lang: python
+    handler: main
+    base64: "<code of the module, base64 encoded on one line>"
 ```
 
-## 3. Source Code Rules for Code-Backed Functions (`python`, `dbt`, `openinference`, `guardrail`, `flower-*`)
-
-When creating code-backed functions via `dhcli create functions -f function.yaml`:
-- Source fields (`lang`, `handler`, `base64`, `source`, `init_function`) **MUST be nested inside `spec.source`**.
-- `dhcli create` sends the YAML directly to Core without reading local `.py` or `.sql` files from disk. Always Base64-encode local single-file scripts (`base64 -i handler.py | tr -d '\n'`) into `spec.source.base64`, or reference a remote `git+https://...` or `s3://...` URI in `spec.source.source`.
+[^primer]: Core MCP primer for agents
+[^runtimes-design]: Runtimes design
+[^function-schemas]: Function spec schemas
+[^task-schemas]: Task spec schemas
+[^function-fsm]: Function states
+[^function-tasks-finalizer]: Function delete (tasks and their runs)
+[^source-code]: Source code fields

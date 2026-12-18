@@ -1,61 +1,13 @@
----
-title: Entities Overview
-description: Core reference index for all DigitalHub Platform entities, their URI schemes, versioning semantics, and dhcli CRUD support.
----
+# Entities
 
-# DigitalHub Platform Entities
-
-Every resource in DigitalHub is represented as a typed **Entity** inside a **Project** workspace. Entities hold structured configuration in `spec`, user labels and descriptions in `metadata`, and runtime state in `status`.
-
-## 1. Entity Kinds & CLI Support Matrix
-
-| Entity | Plural (`dhcli`) | Versioned? | `dhcli` CRUD Support | URI / Key Format |
-| :--- | :--- | :---: | :---: | :--- |
-| [**Project**](project.md) | `projects` (`project`) | No | `create`, `get`, `list`, `update`, `delete` | `store://<project>` (or `<project>`) |
-| [**Function**](function.md) | `functions` (`function`, `fn`) | **Yes** | `create`, `get`, `list`, `update`, `delete`, `run` | `<kind>://<project>/<name>:<uuid>` |
-| [**Workflow**](workflow.md) | `workflows` (`workflow`) | **Yes** | `create`, `get`, `list`, `update`, `delete` | `<kind>://<project>/<name>:<uuid>` |
-| [**Artifact**](artifact.md) | `artifacts` (`artifact`) | **Yes** | `create`, `get`, `list`, `update`, `delete`, `upload`, `download` | `store://<project>/artifact/<kind>/<name>:<uuid>` |
-| [**Dataitem**](dataitem.md) | `dataitems` (`dataitem`) | **Yes** | `create`, `get`, `list`, `update`, `delete`, `upload`, `download` | `store://<project>/dataitem/<kind>/<name>:<uuid>` |
-| [**Model**](model.md) | `models` (`model`) | **Yes** | `create`, `get`, `list`, `update`, `delete`, `upload`, `download` | `store://<project>/model/<kind>/<name>:<uuid>` |
-| [**Run**](run.md) | `runs` (`run`) | No (UUID) | `get`, `list`, `delete`, `log`, `stop`, `metrics` *(created via `dhcli run`)* | `store://<project>/run/<kind>/<uuid>` |
-| [**Task**](task.md) | *(auto-managed)* | No (UUID) | Auto-created by `dhcli run` | `<task-kind>://<project>/<task-uuid>` |
-| [**Secret**](secret.md) | *(SDK / Console)* | No (UUID) | Referenced in runs via `spec.secrets`; managed via Python SDK or Console | `store://<project>/secret/secret/<name>:<uuid>` |
-| [**Trigger**](trigger.md) | *(SDK / Console)* | No (UUID) | Managed via Python SDK or Console | `store://<project>/trigger/<kind>/<name>:<uuid>` |
-
-## 2. Universal YAML Manifest Structure
-
-All entities created with `dhcli create <resource> -p <project> -f <file.yaml>` follow the same top-level envelope:
-
-```yaml
-kind: <entity-kind>
-name: <rfc1123-entity-name>
-project: <project-name>
-metadata:
-  name: <display-or-logical-name>
-  description: "<human-readable description>"
-  labels:
-    - "<label-1>"
-spec:
-  # Kind-specific fields validated against Core JSON Schemas
-```
-
-- **RFC-1123 Naming**: `name` and `project` must match `^[a-z0-9-]+$` (lowercase alphanumeric and hyphens, max 63 characters).
-- **Version Immutability**: For versioned entities (`function`, `workflow`, `artifact`, `dataitem`, `model`), `spec` is **immutable** once created. To modify `spec` (e.g., updating function handler code or dataset path), run `dhcli create <resource> -p <project> -f <file.yaml>` with the **same `name`**—Core automatically mints a new version UUID under that lineage. `dhcli update` only modifies mutable `metadata` or `status` on an existing `<id>`.
-
-<!-- BEGIN GENERATED: entity-kinds -->
-<!-- Do not edit: regenerate with scripts/generate_agent_knowledge.py -->
-
-| Entity | Kinds |
-| :--- | :--- |
-| [project](project.md) | `project` |
-| [artifact](artifact.md) | `artifact` |
-| [dataitem](dataitem.md) | `croissant`, `dataitem`, `table` |
-| [model](model.md) | `huggingface`, `mlflow`, `model`, `sklearn` |
-| [function](function.md) | `container`, `dbt`, `flower-app`, `flower-client`, `flower-server`, `guardrail`, `huggingfaceserve`, `kubeai-speech`, `kubeai-text`, `mlflowserve`, `openinference`, `python`, `sklearnserve`, `vllmserve-pooling`, `vllmserve-speech`, `vllmserve-text` |
-| [workflow](workflow.md) | `hera`, `kfp` |
-| [secret](secret.md) | `secret` |
-| [trigger](trigger.md) | `lifecycle`, `scheduler` |
-| [run](run.md) | `<task>:run` — see [runtimes](../runtimes/index.md) |
-| [task](task.md) | `<function-kind>+<action>` — see [runtimes](../runtimes/index.md) |
-
-<!-- END GENERATED: entity-kinds -->
+* [Entities Overview](overview.md) - The core model of DigitalHub, read first when working with any entity - the entities of a project, which are versioned, how objects are addressed by key, the shape of every object, and how states, updates and deletes work.
+* [Artifact Entity](artifact.md) - Artifacts, versioned files of any type - registering existing files by path, uploading new files through the UPLOADING state, the artifact states and actions, using artifacts in runs, and what deleting one removes.
+* [Dataitem Entity](dataitem.md) - Dataitems, versioned data of kind dataitem, table or croissant - registering data by path (s3, https, sql), the table schema, uploading files through the UPLOADING state, states and actions, and using dataitems in runs.
+* [Function Entity](function.md) - Functions, the versioned executables of a runtime kind - the function kinds and their task kinds, where code and models go in the spec, versions, how a function is executed through runs, and what deleting it removes.
+* [Model Entity](model.md) - Models, versioned trained models of kind model, sklearn, mlflow, huggingface, onnx, tflite, tvm-ir or tvm-so - what each kind holds, which serving functions take which kinds, registering and uploading model files, states and actions.
+* [Project Entity](project.md) - The project, container of every other object and root of its files - naming rules, key, files store configuration, states and what deleting a project removes.
+* [Run Entity](run.md) - Runs, the executions of a function or workflow - how to create and start one, the run states and the actions that move them, stopping and deleting, and reading a run's status, logs, metrics and relationships.
+* [Secret Entity](secret.md) - Project secrets - how a secret is created and its value stored apart from the object, where values live (Kubernetes provider), how runs get them as environment variables through spec.secrets, and the platform credentials every run already has.
+* [Task Entity](task.md) - Tasks, which bind a function or workflow version to one of its task kinds - created by core when a run is built, never by hand; how a run's spec.task is resolved, how task and run specs combine, and what deleting a task removes.
+* [Trigger Entity](trigger.md) - Triggers, which create runs on a schedule (scheduler) or when objects of the project change state (lifecycle) - the trigger spec and how it names the task and function or workflow to run, the run template, starting and stopping a trigger, and how fired runs are created.
+* [Workflow Entity](workflow.md) - Workflows, the versioned pipelines of kind hera or kfp - their spec, how a workflow is built and then run as a pipeline through runs, the step runs a pipeline creates, and versions.

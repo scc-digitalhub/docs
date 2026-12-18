@@ -1,164 +1,147 @@
 ---
-id: sdk-workflow-pipelines-dsl
-domain: sdk
-type: reference
-version: "0.16"
-tags: [sdk, workflow, hera, kfp, argo, pipeline, dag, step, dsl]
-summary: Authoring multi-step DAG pipelines in Python using digitalhub_runtime_hera.dsl (Argo Workflows) and digitalhub_runtime_kfp.dsl (Kubeflow Pipelines).
+type: sdk
+title: Workflow Pipeline DSLs
+description: How to write the Python source of a `hera` workflow with the `step` helper of `digitalhub_runtime_hera.dsl`, and what core does with the source of `hera` and `kfp` workflows when they are built and run.
+tags: [how-to, sdk, workflow, hera, kfp, argo, pipeline, dsl]
+sources:
+  - id: core-hera-spec
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/schemas/specs/workflow/hera.json
+    title: Schema of the hera workflow spec
+  - id: core-kfp-spec
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/schemas/specs/workflow/kfp.json
+    title: Schema of the kfp workflow spec
+  - id: core-hera-config
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/runtimes/runtime-hera/src/main/resources/runtime-hera.yml
+    title: Hera runtime image
+  - id: core-kfp-config
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/runtimes/runtime-kfp/src/main/resources/runtime-kfp.yml
+    title: KFP runtime image
+  - id: core-hera-build
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/runtimes/runtime-hera/src/main/java/it/smartcommunitylabdhub/runtime/hera/runners/HeraBuildRunner.java
+    title: Hera build runner
+  - id: core-hera-runtime
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/runtimes/runtime-hera/src/main/java/it/smartcommunitylabdhub/runtime/hera/HeraRuntime.java
+    title: Hera runtime (stores the built workflow)
+  - id: core-hera-pipeline
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/runtimes/runtime-hera/src/main/java/it/smartcommunitylabdhub/runtime/hera/runners/HeraPipelineRunner.java
+    title: Hera pipeline runner
+  - id: core-kfp-build
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/runtimes/runtime-kfp/src/main/java/it/smartcommunitylabdhub/runtime/kfp/runners/KFPBuildRunner.java
+    title: KFP build runner
+  - id: core-kfp-pipeline
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/runtimes/runtime-kfp/src/main/java/it/smartcommunitylabdhub/runtime/kfp/runners/KFPPipelineRunner.java
+    title: KFP pipeline runner
+  - id: sdk-docs-hera
+    resource: https://github.com/scc-digitalhub/docs/blob/88adb6491bbb2578055755a50901aa141576ecc8/sdk/docs/reference/runtimes/hera/define-pipeline.md
+    title: SDK documentation, "Define a Hera Pipeline"
+  - id: tutorial-pipeline
+    resource: https://github.com/scc-digitalhub/digitalhub-tutorials/blob/60d6f9b31c8b56269f8c6b32013eb19331a2a303/s3-scikit-learn/src/pipeline.py
+    title: Tutorial pipeline (scikit-learn)
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T13:11:48Z }
+verified: { by: claude-code/claude-opus-5-5, at: 2026-12-18T14:24:02Z }
 ---
 
-# Authoring Workflow Pipelines in Python (`hera` & `kfp` DSL)
+A workflow of kind `hera` or `kfp` runs several functions of its project as the steps of one pipeline. Its code, a
+Python source, is in `spec.source` (`lang: python`, `handler`, and `base64` or a `source` URI), with optional
+`image` and `tag`[^core-hera-spec][^core-kfp-spec]. This page covers the source; creating and running the workflow
+is described in [Workflow Entity](../entities/workflow.md), [Hera Runtime](../runtimes/hera.md) and
+[KFP Runtime](../runtimes/kfp.md).
 
-In DigitalHub, multi-step workflows orchestrate existing **Functions** (`python`, `container`, `sklearnserve`, etc.) as nodes in a Directed Acyclic Graph (DAG). You write the pipeline logic in Python using either the **Hera DSL** (`kind: hera`, recommended for Argo Workflows) or the **KFP DSL** (`kind: kfp`).
+# What core does with the source
 
----
+- **Build.** A run of task kind `hera+build` executes the source in core's wrapper image for Hera
+  (`ghcr.io/scc-digitalhub/digitalhub-sdk-wrapper-hera/wrapper-hera:latest` by default, `RUNTIME_HERA_IMAGE`), with
+  `PROJECT_NAME`, `RUN_ID` and `DHCORE_WORKFLOW_IMAGE` (the same image) in its environment[^core-hera-config][^core-hera-build].
+  The handler produces an Argo Workflows definition, which core stores on the workflow[^core-hera-runtime].
+- **Pipeline.** A run of task kind `hera+pipeline` submits the stored definition to Argo Workflows, with the run's
+  `spec.parameters` as the workflow parameters. It fails if the workflow has not been built[^core-hera-pipeline].
+- **KFP** (deprecated: write new pipelines with Hera) follows the same pattern with `kfp+build` (image
+  `ghcr.io/scc-digitalhub/digitalhub-sdk-wrapper-kfp/wrapper-kfp:latest`, `RUNTIME_KFP_IMAGE`) and `kfp+pipeline`.
+  The compiled pipeline also runs on Argo Workflows; a `kfp+pipeline` run passes both its `spec.parameters` and its
+  `spec.inputs` as workflow parameters[^core-kfp-config][^core-kfp-build][^core-kfp-pipeline].
 
-## 1. Hera Pipeline DSL (`kind: hera`)
+Each step of the pipeline starts a run of a function of the project, so the functions must exist before the
+pipeline runs.
 
-The `digitalhub_runtime_hera.dsl` package bridges DigitalHub Functions with Argo Workflows (`hera.workflows`).
+# Hera pipelines
 
-### Core Imports
-```python
-from digitalhub_runtime_hera.dsl import step
-from hera.workflows import Workflow, DAG, Parameter
+The handler is a function with no arguments that returns a Hera `Workflow`; workflow parameters are declared on the
+`Workflow` itself[^sdk-docs-hera]. Inside a `DAG` (or `Steps`) context, `step` from `digitalhub_runtime_hera.dsl`
+adds a step that runs a function of the project[^sdk-docs-hera][^tutorial-pipeline]:
+
+| Argument | Meaning |
+| :--- | :--- |
+| `template` | The values for the step's run: `action` (required: `job`, `build`, `serve`, … as the function's kind allows), and run spec values such as `inputs` and `parameters`. |
+| `function` | The name of the function to run. |
+| `function_id` | Optional: the id of one version of the function. |
+| `name` | Optional: the step's name. |
+| `inputs` | Step inputs: names mapped to the outputs of other steps (`other.get_parameter("<output>")`). |
+| `outputs` | The names of the outputs of the step's run that later steps can use. |
+
+Inside `template`, refer to a step input and to a workflow parameter with Argo's expressions:
+
+```text
+{{inputs.parameters.<name>}}
+{{workflow.parameters.<name>}}
 ```
 
-### How `step(...)` Works
-The `step(...)` function wraps a DigitalHub Function execution inside an Argo DAG task:
-| Parameter | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `template` | `dict` | **Yes** | Dictionary defining the Task action (`{"action": "job", "inputs": {...}, "parameters": {...}, "outputs": [...]}`). |
-| `function` | `str` | **Yes** | Name of the registered Function in the same project (e.g., `"prep-data-fn"`). |
-| `version` | `str` | No | Optional UUID of a specific Function version. Defaults to the latest version. |
-| `name` | `str` | No | Step node name inside the Argo DAG (must be RFC-1123 lowercase alphanumeric + hyphens, e.g., `"s1-prep"`). |
-| ` arguments` | `dict` | No | Upstream step output references passed into this step. |
-| `outputs` | `list[str]` | No | Names of return keys produced by the Function's `outputs` contract that downstream steps will consume. |
+Chain steps with `>>` (`a >> [b, c]` for parallel branches). Other keyword arguments go to the container template of
+the step.
 
----
+# Examples
 
-## 2. Complete End-to-End Hera Pipeline Pattern
-
-Suppose our project `fraud-detection` has two registered `python` functions:
-1. `prep-data-fn`: Takes `inputs={"raw_data": ...}` and `parameters={"test_size": ...}`, and returns `{"train_set": Dataitem, "test_set": Dataitem}` (matching `outputs={"train_set": "train-data", "test_set": "test-data"}`).
-2. `train-model-fn`: Takes `inputs={"train_data": ..., "test_data": ...}` and `parameters={"n_estimators": ...}`, and logs a trained model.
-
-Here is the canonical `pipeline.py` script:
+A pipeline with a workflow parameter, a step that produces a dataset, and two steps that consume it[^sdk-docs-hera]:
 
 ```python
+from hera.workflows import DAG, Parameter, Workflow
 from digitalhub_runtime_hera.dsl import step
-from hera.workflows import Workflow, DAG, Parameter
 
 
 def pipeline():
-    # Define an Argo Workflow using the Hera context manager
-    with Workflow(
-        entrypoint="dag",
-        arguments=[
-            Parameter(name="raw_dataset_key"),
-            Parameter(name="n_estimators", default=200),
-        ],
-    ) as w:
+    with Workflow(entrypoint="dag", arguments=Parameter(name="url")) as w:
         with DAG(name="dag"):
-            # Step 1: Data preparation function
-            s1 = step(
-                name="s1-prep-data",
-                function="prep-data-fn",
-                template={
-                    "action": "job",
-                    "inputs": {
-                        "raw_data": "{{workflow.parameters.raw_dataset_key}}"
-                    },
-                    "parameters": {
-                        "test_size": 0.2
-                    },
-                },
-                outputs=["train_set", "test_set"],
+            a = step(
+                template={"action": "job", "inputs": {"url": "{{workflow.parameters.url}}"}},
+                function="download-data",
+                outputs=["dataset"],
             )
-
-            # Step 2: Model training function consuming Step 1 outputs
-            s2 = step(
-                name="s2-train-model",
-                function="train-model-fn",
-                template={
-                    "action": "job",
-                    "inputs": {
-                        "train_data": "{{inputs.parameters.train_set}}",
-                        "test_data": "{{inputs.parameters.test_set}}",
-                    },
-                    "parameters": {
-                        "n_estimators": "{{workflow.parameters.n_estimators}}"
-                    },
-                    "resources": {
-                        "cpu": {"requests": "1", "limits": "2"},
-                        "mem": {"requests": "2Gi", "limits": "4Gi"},
-                    },
-                },
-                arguments={
-                    "train_set": s1.get_parameter("train_set"),
-                    "test_set": s1.get_parameter("test_set"),
-                },
+            b = step(
+                template={"action": "job", "inputs": {"di": "{{inputs.parameters.di}}"}},
+                function="process-spire",
+                inputs={"di": a.get_parameter("dataset")},
             )
-
-            # Define DAG execution dependency (Step 1 -> Step 2)
-            s1 >> s2
-
+            c = step(
+                template={"action": "job", "inputs": {"di": "{{inputs.parameters.di}}"}},
+                function="process-measures",
+                inputs={"di": a.get_parameter("dataset")},
+            )
+            a >> [b, c]
     return w
 ```
 
-### Critical Rules for Hera Pipelines
-1. **Handler Signature**: The entry function (`def pipeline():`) takes **no required positional arguments** when using `Workflow(arguments=[Parameter(...)])` and **must return the `Workflow` object `w`**.
-2. **Passing Outputs Between Steps**:
-   - In the upstream step (`s1`), declare `outputs=["train_set", "test_set"]` matching the dictionary keys returned by `prep-data-fn`.
-   - In the downstream step (`s2`), wire `arguments={"train_set": s1.get_parameter("train_set")}` and reference it inside `template["inputs"]` as `"{{inputs.parameters.train_set}}"`.
-3. **Passing Workflow-Level Parameters**:
-   - Declare `arguments=[Parameter(name="raw_dataset_key")]` on `Workflow(...)`.
-   - Reference them inside `template["inputs"]` or `template["parameters"]` using `"{{workflow.parameters.raw_dataset_key}}"`.
-   - When executing the pipeline (`wf.run("pipeline", parameters=...)`), pass `parameters={"raw_dataset_key": "store://..."}`.
+Here `url` is a parameter of the `hera+pipeline` run (`spec.parameters.url`), and `dataset` is an output of the run of
+`download-data`: see [Python Handlers](handler-authoring.md) for how a handler names its outputs.
 
----
+A workflow of this source, with the file's content base64 encoded:
 
-## 3. Kubeflow Pipelines DSL (`kind: kfp`)
-
-For environments running Kubeflow Pipelines instead of Argo Workflows, use `digitalhub_runtime_kfp.dsl`:
-
-```python
-from digitalhub_runtime_kfp.dsl import step, pipeline_context
-from kfp import dsl
-
-
-@dsl.pipeline(name="fraud-kfp-pipeline")
-def kfp_pipeline(raw_dataset_key: str, n_estimators: int = 200):
-    with pipeline_context() as pc:
-        s1 = step(
-            name="prep-data",
-            function="prep-data-fn",
-            action="job",
-            inputs={"raw_data": raw_dataset_key},
-            outputs={"train_set": "train-data", "test_set": "test-data"},
-        )
-
-        s2 = step(
-            name="train-model",
-            function="train-model-fn",
-            action="job",
-            inputs={
-                "train_data": s1.outputs["train_set"],
-                "test_data": s1.outputs["test_set"],
-            },
-            parameters={"n_estimators": n_estimators},
-        )
+```yaml
+kind: hera
+name: etl-pipeline
+spec:
+  source:
+    lang: python
+    handler: pipeline
+    base64: <base64 of the code>
 ```
 
----
-
-## 4. Registering & Running Your Pipeline via `dhcli`
-
-Once `pipeline.py` is authored:
-1. **Base64-encode `pipeline.py`**:
-   ```bash
-   base64 -i pipeline.py | tr -d '\n'
-   ```
-2. **Create the `kind: hera` Workflow (`dhcli create workflows -p <project> -f workflow.yaml`)** with `spec.source.handler: "pipeline"` and `spec.source.base64: "<encoded>"`.
-3. **Build & Run the Pipeline**: Because `dhcli run` targets functions, trigger `build` and `pipeline` on the workflow via the Python SDK (`wf.run("build", wait=True)` followed by `wf.run("pipeline", parameters={...})`), then monitor runs and logs via `dhcli list runs -p <project>` and `dhcli log <run-id> -p <project>`.
-*(See [hera.md](../runtimes/hera.md) and [workflow.md](../entities/workflow.md) and [kfp.md](../runtimes/kfp.md) for full details).*
-
+[^core-hera-spec]: Schema of the hera workflow spec
+[^core-kfp-spec]: Schema of the kfp workflow spec
+[^core-hera-config]: Hera runtime image
+[^core-hera-build]: Hera build runner
+[^core-hera-runtime]: Hera runtime (stores the built workflow)
+[^core-hera-pipeline]: Hera pipeline runner
+[^core-kfp-config]: KFP runtime image
+[^core-kfp-build]: KFP build runner
+[^core-kfp-pipeline]: KFP pipeline runner
+[^sdk-docs-hera]: SDK documentation, "Define a Hera Pipeline"
+[^tutorial-pipeline]: Tutorial pipeline (scikit-learn)

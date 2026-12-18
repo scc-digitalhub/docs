@@ -1,54 +1,19 @@
----
-title: Runtimes Overview
-description: Master decision matrix and task mapping for all DigitalHub Function and Workflow runtimes (Python, Container, DBT, Hera, KFP, ModelServe, vLLM, KubeAI, OpenInference, Guardrail, Flower).
----
+# Runtimes
 
-# DigitalHub Platform Runtimes
+* [Choosing a Runtime](choosing-a-runtime.md) - How to pick the runtime for a goal, and the matrix of every function and workflow kind with its task kinds and run kinds; read it before creating a function or workflow, or to find the run kind of a task.
+* [Container Runtime](container.md) - Functions of kind container, which run an existing container image as a Kubernetes job (container+job), a service (container+serve) or a deployment without a service (container+deploy), or build an image (container+build); read it to write the function spec, create its runs, and check them when they fail.
+* [DBT Runtime](dbt.md) - Functions of kind dbt, which run a dbt SQL transformation over data items as a Kubernetes job (dbt+transform); read it to write the function spec, create its runs, and check them when they fail.
+* [Flower Runtime](flower.md) - Federated learning with Flower through three function kinds, flower-server (SuperLink), flower-client (SuperNode) and flower-app (a training run on a federation); read it to write their specs, create their runs in order, and check them when they fail.
+* [Guardrail Runtime](guardrail.md) - Run Python code as an Envoy external processor that inspects or changes the requests and responses of a served model (function kind guardrail); read it to write a guardrail, serve it, attach it to a model service and fix a failed run.
+* [Hera Runtime](hera.md) - Workflows of kind hera, Python pipelines compiled by a hera+build run into an Argo Workflow and executed by hera+pipeline runs; read it to write the workflow spec, run it, and check it when it fails.
+* [MLflow Serve Runtime](mlflowserve.md) - Serve an MLflow model with MLServer over the Open Inference Protocol v2, optionally after building an image with its dependencies (function kind mlflowserve); read it to deploy an mlflow model, find its URLs and fix a failed run.
+* [OpenInference Runtime](openinference.md) - Serve custom Python inference code over the Open Inference Protocol v2, REST and gRPC, with declared input and output tensors (function kind openinference); read it to write the function spec, run it, find its URLs and fix a failed run.
+* [Python Runtime](python.md) - Functions of kind python, run as Kubernetes jobs (python+job), as HTTP services (python+serve) or as container image builds (python+build); read it to write the function spec, create its runs, and check them when they fail.
+* [Scikit-learn Serve Runtime](sklearnserve.md) - Serve a scikit-learn model file (.pkl or .joblib) with MLServer over the Open Inference Protocol v2 (function kind sklearnserve); read it to deploy a sklearn model, find its URLs and fix a failed run.
+* [vLLM Serve Runtime](vllmserve.md) - Serve LLMs (vllmserve-text), speech-to-text models (vllmserve-speech) and embedding or pooling models (vllmserve-pooling) with vLLM's OpenAI-compatible server, on GPU or CPU; read it to deploy a Hugging Face model, call it and fix a failed run.
 
-A **Runtime** connects a declarative `Function` or `Workflow` entity to a concrete execution engine on Kubernetes (K8s Jobs, Nuclio serverless functions, KServe inference services, vLLM, KubeAI, Argo Workflows, Kubeflow Pipelines, or Flower federated learning).
+# Deprecated
 
-## 1. Choosing the Right Runtime
-
-- **Custom Python ETL, data processing, ML training, or REST microservice** → [`python`](python.md) (`python+build`, `python+job`, `python+serve`).
-- **Pre-built Docker image, web app (Streamlit/Gradio/FastAPI), or custom binary** → [`container`](container.md) (`container+build`, `container+job`, `container+serve`, `container+deploy`).
-- **SQL transformation over `table` Dataitems in PostgreSQL/Dremio** → [`dbt`](dbt.md) (`dbt+transform`).
-- **Multi-step DAG pipeline orchestrating several functions** → [`hera`](hera.md) (Argo Workflows) or [`kfp`](kfp.md) (Kubeflow Pipelines).
-- **Serving a trained classical ML or MLflow model (`sklearn`, `mlflow`, `huggingface`)** → [`sklearnserve`](sklearnserve.md), [`mlflowserve`](mlflowserve.md), [`huggingfaceserve`](huggingfaceserve.md).
-- **Serving LLMs, speech-to-text (Whisper), or embedding models on GPUs** → [`vllmserve`](vllmserve.md) or [`kubeai`](kubeai.md).
-- **Custom Python inference logic speaking the OpenInference v2 protocol** → [`openinference`](openinference.md).
-- **LLM input/output safety guardrail validation service** → [`guardrail`](guardrail.md).
-- **Federated learning across distributed nodes** → [`flower`](flower.md).
-
-## 2. How Runtime Tasks Map to `dhcli run`
-
-Every function runtime exposes one or more **task kinds** formatted as `<function-kind>+<action>`:
-
-```bash
-dhcli run <function-kind>+<action> -p <project> -n <function-name> [-f run.yaml]
-```
-
-<!-- BEGIN GENERATED: runtime-matrix -->
-<!-- Do not edit: regenerate with scripts/generate_agent_knowledge.py -->
-
-| Runtime page | Entity | Kind | Tasks (`dhcli run <task>`) | Run kind(s) |
-| :--- | :--- | :--- | :--- | :--- |
-| [python](python.md) | function | `python` | `python+build`, `python+job`, `python+serve` | `python+build:run`, `python+job:run`, `python+serve:run` |
-| [container](container.md) | function | `container` | `container+build`, `container+deploy`, `container+job`, `container+serve` | `container+build:run`, `container+deploy:run`, `container+job:run`, `container+serve:run` |
-| [dbt](dbt.md) | function | `dbt` | `dbt+transform` | `dbt+transform:run` |
-| [hera](hera.md) | workflow | `hera` | `hera+build`, `hera+pipeline` | `hera+build:run`, `hera+pipeline:run` |
-| [kfp](kfp.md) | workflow | `kfp` | `kfp+build`, `kfp+pipeline` | `kfp+build:run`, `kfp+pipeline:run` |
-| [sklearnserve](sklearnserve.md) | function | `sklearnserve` | `sklearnserve+serve` | `sklearnserve+serve:run` |
-| [mlflowserve](mlflowserve.md) | function | `mlflowserve` | `mlflowserve+build`, `mlflowserve+serve` | `mlflowserve+build:run`, `mlflowserve+serve:run` |
-| [huggingfaceserve](huggingfaceserve.md) | function | `huggingfaceserve` | `huggingfaceserve+serve` | `huggingfaceserve+serve:run` |
-| [vllmserve](vllmserve.md) | function | `vllmserve-text` | `vllmserve-text+serve` | `vllmserve-text+serve:run` |
-| [vllmserve](vllmserve.md) | function | `vllmserve-speech` | `vllmserve-speech+serve` | `vllmserve-speech+serve:run` |
-| [vllmserve](vllmserve.md) | function | `vllmserve-pooling` | `vllmserve-pooling+serve` | `vllmserve-pooling+serve:run` |
-| [kubeai](kubeai.md) | function | `kubeai-text` | `kubeai-text+serve` | `kubeai-text+serve:run` |
-| [kubeai](kubeai.md) | function | `kubeai-speech` | `kubeai-speech+serve` | `kubeai-speech+serve:run` |
-| [openinference](openinference.md) | function | `openinference` | `openinference+build`, `openinference+serve` | `openinference+build:run`, `openinference+serve:run` |
-| [guardrail](guardrail.md) | function | `guardrail` | `guardrail+build`, `guardrail+serve` | `guardrail+build:run`, `guardrail+serve:run` |
-| [flower](flower.md) | function | `flower-app` | `flower-app+train` | `flower-app+train:run` |
-| [flower](flower.md) | function | `flower-server` | `flower-server+build`, `flower-server+deploy` | `flower-server+build:run`, `flower-server+deploy:run` |
-| [flower](flower.md) | function | `flower-client` | `flower-client+build`, `flower-client+deploy` | `flower-client+build:run`, `flower-client+deploy:run` |
-
-<!-- END GENERATED: runtime-matrix -->
+* [Hugging Face Serve Runtime](huggingfaceserve.md) - Deprecated and scheduled for removal (serve Hugging Face models with vllmserve); serve a Hugging Face transformers model with the KServe Hugging Face server over the Open Inference Protocol v2 (function kind huggingfaceserve); read it to deploy a model from the Hub or from storage, set its task and fix a failed run.
+* [KFP Runtime](kfp.md) - Deprecated workflow kind kfp (write new pipelines with hera); workflows of kind kfp, Kubeflow Pipelines written in Python, compiled by a kfp+build run into an Argo Workflow and executed by kfp+pipeline runs; read it to write the workflow spec, run it, and check it when it fails.
+* [KubeAI Serve Runtime](kubeai.md) - The deprecated KubeAI runtime for LLM, embedding and speech-to-text serving (function kinds kubeai-text, kubeai-speech); read it only to understand existing deployments, and serve new models with vllmserve.

@@ -1,58 +1,104 @@
 ---
+type: entity
 title: Dataitem Entity
-description: Structured tabular datasets (table), generic datasets (dataitem), and Croissant ML metadata datasets (croissant) backed by S3 or SQL stores.
+description: Dataitems, versioned data of kind dataitem, table or croissant - registering data by path (s3, https, sql), the table schema, uploading files through the UPLOADING state, states and actions, and using dataitems in runs.
+tags: [reference, how-to, dataitem, table, data, files]
+sources:
+  - id: primer
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/modules/mcp/src/main/resources/mcp/instructions.md
+    title: Core MCP primer for agents
+  - id: core-design
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/docs/core-design.md
+    title: Core design (Files and ownership)
+  - id: dataitem-fsm
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/entities/entity-dataitem/src/main/java/it/smartcommunitylabdhub/dataitems/lifecycle/DataItemFsmFactoryBuilder.java
+    title: Dataitem states and actions
+  - id: dataitem-specs
+    resource: https://github.com/scc-digitalhub/digitalhub-core/tree/844b663c4c558bd6224a4ece606a64371604f17c/entities/entity-dataitem/src/main/java/it/smartcommunitylabdhub/dataitems/specs
+    title: Dataitem specs (dataitem, table, croissant; table schema)
+  - id: path-processor
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/application/src/main/java/it/smartcommunitylabdhub/core/files/BaseFilesPathProcessor.java
+    title: Path assigned on UPLOADING
+  - id: files-controller
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/modules/component-files/src/main/java/it/smartcommunitylabdhub/files/controllers/BaseEntityFilesController.java
+    title: Files of an object (download, upload, info)
+  - id: changelog
+    resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/CHANGELOG.md
+    title: Core changelog (croissant ml dataitem)
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T13:13:50Z }
+verified: { by: claude-code/claude-opus-5-5, at: 2026-12-18T13:13:50Z }
 ---
 
-# Dataitem Entity (`kind: dataitem`, `table`, `croissant`)
+A dataitem is data tracked by core: files of a dataset, or a database table. Dataitems are versioned; the key of a version is `store://<project>/dataitem/<kind>/<name>:<id>`.
 
-A **Dataitem** represents a structured or semi-structured dataset (CSV, Parquet, JSON, SQL table, or Croissant ML dataset) tracked in DigitalHub Core.
+# Kinds
 
-- **Supported kinds**:
-  - `dataitem`: Generic file-backed dataset in S3 (`s3://...`).
-  - `table`: Structured tabular dataset in S3 (`.parquet`, `.csv`) or an analytical SQL database (`sql://<db>/<schema>/<table>`) with a typed column `schema`.
-  - `croissant`: Dataset described with MLCommons Croissant JSON-LD metadata.
-- **Store URI format**: `store://<project>/dataitem/<kind>/<name>:<uuid>`
+| Kind | What it is | Spec |
+| :--- | :--- | :--- |
+| `dataitem` | Data of any format. | `path` |
+| `table` | Tabular data (files or a database table), with an optional column schema. | `path`, `schema` |
+| `croissant` | A dataset described with Croissant, a metadata format for ML datasets.[^changelog] | `path` |
 
-## 1. Uploading Local Datasets to S3 (`dhcli upload`)
+`spec.path` is where the data is.[^dataitem-specs] Data is registered by path: `s3://…` and `https://…` for files, `sql://…` for database tables. Files are never sent inside the object.[^primer]
 
-To upload a local CSV or Parquet file as a `kind: dataitem`:
+## Table schema
 
-> **CRITICAL RULE**: Always pass the **singular** resource name `dataitem` to `dhcli upload` when creating a new entity so its `kind` is set to `dataitem`.
+A `table` can describe its columns in `spec.schema.fields`. Each field has a `name` and a `type`, and optionally `title`, `description`, `format`, `example` and `constraints`. The types are `string`, `number`, `integer`, `boolean`, `object`, `array`, `date`, `time`, `datetime`, `year`, `yearmonth`, `duration`, `geopoint`, `geojson` and `any`.[^dataitem-specs]
 
-```bash
-# Upload a local Parquet or CSV file as a new dataitem
-dhcli upload dataitem -p my-project -n raw-customers -f ./customers.parquet -v
+# Registering existing data
 
-# Retrieve its store:// key and UUID
-dhcli get dataitems -p my-project -n raw-customers -o json
+When the data already exists, create the dataitem with its location in `spec.path`, then perform `READY`.[^primer][^dataitem-fsm] Data outside the project's own folders is never owned: deleting the dataitem leaves it in place.[^core-design]
 
-# Download the latest version locally
-dhcli download dataitem -p my-project -n raw-customers -d ./data
+# Uploading new files
+
+1. Create the dataitem, of the kind it should have. `spec.path` may be left out.
+2. Perform `UPLOAD`: the dataitem moves to `UPLOADING`. Core sets an empty `spec.path` to the dataitem's own folder, `<store>/<project>/dataitem/<name>/<id>/`, or checks the path given: inside the dataitem folders it must be a folder of the same name (any version), inside the folder of another entity it is refused, and anywhere else it is accepted but not owned. An invalid path moves the dataitem to `ERROR`.[^core-design][^path-processor]
+3. Write the files to `spec.path`: directly with storage credentials, or through upload links, which core issues only while the object is `UPLOADING` and only inside its folder.[^core-design][^files-controller]
+4. Perform `READY` when the files are in place, with the updated files info, or `ERROR` if the upload failed.[^core-design][^dataitem-fsm]
+
+To add or replace files later, perform `UPLOAD` again on a `READY` dataitem. The content changes in place, and `UPLOADING` is not a lock.[^core-design]
+
+Moving local files to the store is the job of a client: see [Storage and Services](../cli/storage-and-services.md) for the CLI.
+
+# States and actions
+
+| State | Actions available |
+| :--- | :--- |
+| `CREATED` | `UPLOAD`, `READY`, `ERROR` |
+| `UPLOADING` | `READY`, `ERROR` |
+| `READY` | `UPLOAD`, `READY`, `ERROR` |
+| `ERROR` | `UPLOAD`, `READY`, `ERROR` |
+
+Deleting passes through `DELETING` to `DELETED`.[^dataitem-fsm] Get the files of a dataitem for download links and files info.[^files-controller]
+
+# Using a dataitem in a run
+
+A run that consumes a dataitem names its key in `spec.inputs`, for run kinds that have inputs (for example `python+job:run`, `dbt+transform:run`):[^primer]
+
+```yaml
+spec:
+  inputs:
+    dataset: store://my-project/dataitem/table/transactions-clean:<id>
 ```
 
-### Creating a `kind: table` Dataitem with a Local File
-Because `dhcli upload` without an `<id>` sets `kind: dataitem`, to upload a local file into a `kind: table` entity:
-1. Create the `kind: table` manifest first (`dhcli create dataitems -p my-project -f table.yaml`) with `spec.path: "s3://datalake/my-project/dataitem/sales-table/customers.parquet"`.
-2. Retrieve the created `<uuid>` (`dhcli get dataitems -p my-project -n sales-table -o json`).
-3. Upload the file into that specific `<uuid>`:
-   ```bash
-   dhcli upload dataitem <uuid> -p my-project -f ./customers.parquet
-   ```
+How code inside the run reads and writes dataitems is covered in [Handler Authoring](../sdk/handler-authoring.md) and [Data, Models and Metrics](../sdk/data-models-and-metrics.md).
 
-## 2. Registering External S3 or SQL Tables (`dhcli create`)
+# Delete
 
-When data already lives in S3 or PostgreSQL/Dremio/Trino (`sql://`), register it with `dhcli create dataitems -p my-project -f dataitem.yaml`:
+Deleting a version removes its own folder, `<store>/<project>/dataitem/<name>/<id>/`, once no other version of the same name still uses it. Data outside the project's folders is never removed.[^core-design]
+
+# Examples
 
 ```yaml
 kind: table
 name: transactions-clean
 project: my-project
 metadata:
-  description: "Cleaned transaction records with schema"
+  description: "Cleaned transaction records"
   labels:
     - silver
 spec:
-  path: "s3://datalake/my-project/dataitem/transactions-clean/part-0.parquet"
+  path: s3://datalake/my-project/curated/transactions-clean.parquet
   schema:
     fields:
       - name: transaction_id
@@ -63,32 +109,20 @@ spec:
         type: integer
 ```
 
-For a database table, set `spec.path: "sql://postgres/public/transactions"`.
-
-## 3. Consuming & Logging Dataitems in Python Handlers
-
-Pass the Dataitem's `store://` URI under `spec.inputs` in `run.yaml`:
-
-```yaml
-spec:
-  inputs:
-    dataset: "store://my-project/dataitem/table/transactions-clean:<uuid>"
-```
-
-Inside the Python handler:
-```python
-def process(project, dataset):
-    df = dataset.as_df()  # Loads CSV/Parquet/SQL table as a Pandas DataFrame
-    clean_df = df.dropna()
-    project.log_dataitem(name="transactions-gold", kind="table", data=clean_df)
-```
+[^primer]: Core MCP primer for agents
+[^core-design]: Core design (Files and ownership)
+[^dataitem-fsm]: Dataitem states and actions
+[^dataitem-specs]: Dataitem specs (dataitem, table, croissant; table schema)
+[^path-processor]: Path assigned on UPLOADING
+[^files-controller]: Files of an object (download, upload, info)
+[^changelog]: Core changelog (croissant ml dataitem)
 
 <!-- BEGIN GENERATED: spec-reference -->
 <!-- Do not edit: regenerate with scripts/generate_agent_knowledge.py -->
 
-## Spec reference (from Core JSON Schemas)
+# Schema
 
-### Kind `croissant`
+## Kind `croissant`
 
 Schema: `schemas/specs/dataitem/croissant.json`
 
@@ -96,7 +130,7 @@ Schema: `schemas/specs/dataitem/croissant.json`
 | :--- | :--- | :---: | :--- |
 | `spec.path` | string | **yes** | URI pointing to the content; minLength 1 |
 
-### Kind `dataitem`
+## Kind `dataitem`
 
 Schema: `schemas/specs/dataitem/dataitem.json`
 
@@ -104,7 +138,7 @@ Schema: `schemas/specs/dataitem/dataitem.json`
 | :--- | :--- | :---: | :--- |
 | `spec.path` | string | **yes** | URI pointing to the content; minLength 1 |
 
-### Kind `table`
+## Kind `table`
 
 Schema: `schemas/specs/dataitem/table.json`
 

@@ -67,6 +67,16 @@ jobs:
               [ ! -d admin/site ] || mv admin/site site/$v/admin
               [ ! -d tutorials/site ] || mv tutorials/site site/$v/tutorials
               [ ! -d sdk/site ] || mv sdk/site site/$v/sdk
+              if [ -d knowledge ]; then
+                if python3 -m unittest discover -s scripts -p 'test_agent_*.py'; then
+                  mkdir -p site/$v
+                  tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner -cf - knowledge \
+                    | gzip -n > site/$v/knowledge.tar.gz
+                  echo "Packaged knowledge for $v"
+                else
+                  echo "::warning::knowledge checks failed for $v, archive not updated"
+                fi
+              fi
             fi
           done
           git checkout gh-pages
