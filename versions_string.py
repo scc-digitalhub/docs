@@ -5,8 +5,10 @@ from git repositories or other sources.
 """
 
 import functools
+import os
 import re
 import sys
+from pathlib import Path
 
 # Git-related strings to remove during cleaning
 GIT_PREFIXES_TO_REMOVE = {
@@ -18,6 +20,26 @@ GIT_PREFIXES_TO_REMOVE = {
 }
 
 VERSION_PATTERN = re.compile(r"^\d+\.\d+(?:\.\d+)?$")
+
+CONFIG_FILE = Path(__file__).resolve().parent / "config.env"
+
+
+def hidden_versions() -> set[str]:
+    """Return the versions to hide, from HIDDEN_VERSIONS.
+
+    The environment variable wins; otherwise the value is read from the
+    config.env file next to this script, since the workflows call this
+    script before sourcing config.env.
+    """
+    value = os.environ.get("HIDDEN_VERSIONS")
+    if value is None and CONFIG_FILE.is_file():
+        for line in CONFIG_FILE.read_text().splitlines():
+            key, sep, val = line.strip().partition("=")
+            if sep and key.strip() == "HIDDEN_VERSIONS":
+                value = val.strip().strip("\"'")
+    if not value:
+        return set()
+    return {v.strip() for v in value.split(",") if v.strip()}
 
 
 def normalize_version(version_parts: list[str]) -> tuple[int, int, int]:
@@ -154,6 +176,10 @@ def format_versions_string(versions: str) -> str:
 
     # Keep only supported version labels (x.y or x.y.z)
     version_list = [version for version in version_list if VERSION_PATTERN.match(version)]
+
+    # Drop versions hidden via HIDDEN_VERSIONS (e.g. not yet released)
+    hidden = hidden_versions()
+    version_list = [version for version in version_list if version not in hidden]
 
     if not version_list:
         return ""
