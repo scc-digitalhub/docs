@@ -14,7 +14,7 @@
         <link rel="prev" href="../pat/">
       
       
-        <link rel="next" href="../../data-tasks/data/">
+        <link rel="next" href="../mcp/">
       
       
         
@@ -1005,6 +1005,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#using-the-core-mcp-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the Core MCP Server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#end-to-end-example-using-an-ai-agent-on-a-new-project" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1019,6 +1030,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use the MCP Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2603,6 +2642,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#using-the-core-mcp-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Using the Core MCP Server
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#end-to-end-example-using-an-ai-agent-on-a-new-project" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2892,6 +2942,15 @@ dhcli<span class="w"> </span>login
 <li><strong>Non-Blocking Inspection</strong>:
    Agents always request structured output (<code>-o json</code> or <code>-o yaml</code>) for programmatic inspection and never pass blocking streaming flags like <code>dhcli log -f</code> or <code>dhcli metrics -f</code> inside automated tool calls.</li>
 </ol>
+<hr />
+<h2 id="using-the-core-mcp-server">Using the Core MCP Server</h2>
+<p>DigitalHub Core also exposes an <a href="../mcp/">MCP server</a> at <code>https://&lt;your-core-endpoint&gt;/mcp</code>. Any MCP-capable assistant can connect to it with a <a href="../pat/">Personal Access Token</a> and work with your projects directly, without installing anything locally. It provides generic tools (<code>describe</code>, <code>list</code>, <code>get</code>, <code>create</code>, <code>update</code>, <code>delete</code>, <code>perform</code>) and searchable platform documentation for your Core version.</p>
+<p>The MCP server and the agent workspace work well together:</p>
+<ul>
+<li><strong>MCP server</strong>: discovering kinds, spec schemas, actions, and states of the connected deployment; creating and inspecting functions, runs, and other entities; reading logs, metrics, and lineage.</li>
+<li><strong><code>dhcli</code> and the skills</strong>: uploading and downloading files, creating projects and secrets, and reaching services with <code>port-forward</code> or <code>proxy</code>, which the MCP server does not do.</li>
+</ul>
+<p>See <a href="../mcp/">Use the MCP Server</a> for client configuration and the full tool reference.</p>
 <hr />
 <h2 id="end-to-end-example-using-an-ai-agent-on-a-new-project">End-to-End Example: Using an AI Agent on a New Project</h2>
 <div class="highlight"><pre><span></span><code><span class="c1"># 1. Authenticate with DigitalHub Core</span>
