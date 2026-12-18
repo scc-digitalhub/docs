@@ -5,55 +5,55 @@ description: How `dhcli` creates, gets, lists, updates and deletes objects of th
 tags: [how-to, reference, cli, dhcli, create, get, list, update, delete, schema, secret]
 sources:
   - id: cli-create-cmd
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/cmd/create/create.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/pkg/cmd/create/create.go
     title: dhcli create command
   - id: cli-create
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/create/create.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/create/create.go
     title: dhcli create handler
   - id: cli-input
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/input/input.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/input/input.go
     title: dhcli input files
   - id: cli-get-cmd
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/cmd/get/get.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/pkg/cmd/get/get.go
     title: dhcli get command
   - id: cli-get
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/get/get.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/get/get.go
     title: dhcli get handler
   - id: cli-get-extra
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/get/extra.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/get/extra.go
     title: dhcli get extra data
   - id: cli-list-cmd
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/cmd/list/list.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/pkg/cmd/list/list.go
     title: dhcli list command
   - id: cli-list
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/list/list.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/list/list.go
     title: dhcli list handler
   - id: cli-update-cmd
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/cmd/update/update.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/pkg/cmd/update/update.go
     title: dhcli update command
   - id: cli-update
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/update/update.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/update/update.go
     title: dhcli update handler
   - id: cli-delete-cmd
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/cmd/delete/delete.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/pkg/cmd/delete/delete.go
     title: dhcli delete command
   - id: cli-delete
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/delete/delete.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/delete/delete.go
     title: dhcli delete handler
   - id: cli-schema
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/schema/schema.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/schema/schema.go
     title: dhcli schema handler
   - id: cli-secret
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/entities/secret/secret.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/entities/secret/secret.go
     title: dhcli secret entity
   - id: cli-secret-create
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/entities/secret/create.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/entities/secret/create.go
     title: dhcli secret create
   - id: cli-secret-update-cmd
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/cmd/update/secret.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/pkg/cmd/update/secret.go
     title: dhcli update secret command
   - id: cli-extension-cmd
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/cmd/create/extension.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/pkg/cmd/create/extension.go
     title: dhcli create extension command
   - id: cli-sdk-entity
     resource: https://github.com/scc-digitalhub/digitalhub-cli-sdk/blob/f9186a6cdab0cfe204b45ed1eedf80bafbd2aa62/sdk/services/entity/entity.go

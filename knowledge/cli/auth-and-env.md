@@ -5,64 +5,64 @@ description: How `dhcli` finds its configuration file, registers and selects cor
 tags: [how-to, cli, dhcli, register, login, pat, refresh, config, credentials, init, dhcore.ini]
 sources:
   - id: cli-common
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/utils/common.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/utils/common.go
     title: dhcli configuration file path and endpoint check
   - id: cli-viper
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/utils/viper.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/utils/viper.go
     title: dhcli configuration loading
   - id: cli-envupdate
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/utils/envupdate.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/utils/envupdate.go
     title: dhcli configuration refresh
   - id: cli-register
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/register/register.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/register/register.go
     title: dhcli register
   - id: cli-use
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/use/use.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/use/use.go
     title: dhcli use
   - id: cli-remove
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/remove/remove.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/remove/remove.go
     title: dhcli remove
   - id: cli-listenv
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/listenv/listenv.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/listenv/listenv.go
     title: dhcli list-env
   - id: cli-login-cmd
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/cmd/login.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/pkg/cmd/login.go
     title: dhcli login command
   - id: cli-login
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/login/login.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/login/login.go
     title: dhcli login handler
   - id: cli-credentials-check
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/utils/credentials.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/utils/credentials.go
     title: dhcli token renewal
   - id: cli-refresh
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/refresh/refresh.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/refresh/refresh.go
     title: dhcli refresh
   - id: cli-entries
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/environment/entries.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/environment/entries.go
     title: dhcli config and credentials entries
   - id: cli-environment
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/environment/environment.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/environment/environment.go
     title: dhcli environment loading
   - id: cli-init-cmd
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/cmd/init.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/pkg/cmd/init.go
     title: dhcli init command
   - id: cli-init
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/init/init.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/init/init.go
     title: dhcli init steps
   - id: cli-init-venv
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/init/venv.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/init/venv.go
     title: dhcli init venv step
   - id: cli-init-env
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/init/env.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/init/env.go
     title: dhcli init .env step
   - id: cli-init-agents
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/init/agents.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/init/agents.go
     title: dhcli init agent step
   - id: cli-templates
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/templates/templates.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/templates/templates.go
     title: dhcli agent templates
   - id: cli-init-local
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/init/local.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/init/local.go
     title: dhcli init local configuration step
   - id: cli-sdk-client
     resource: https://github.com/scc-digitalhub/digitalhub-cli-sdk/blob/f9186a6cdab0cfe204b45ed1eedf80bafbd2aa62/sdk/core/client.go
@@ -158,7 +158,7 @@ dhcli credentials -p s3          # only the S3 entries
 | :--- | :--- | :--- |
 | Python environment | `--venv` | Creates a venv at `path` (default `.venv`) with `python3` 3.9 or later, using `uv` when installed, and installs `digitalhub[full]`, `digitalhub-runtime-python`, `digitalhub-runtime-container` and `digitalhub-runtime-modelserve` in the `major.minor` series of the core's `dhcore_version`; `--pre` allows pre-releases.[^cli-init-venv] |
 | `.env` | `--env-file` | Writes the configuration and the credentials, renewed when needed, to `./.env` with owner-only permissions, keys in upper case.[^cli-init-env] |
-| Agent files | `--agent` | Installs `AGENTS.md`, `CLAUDE.md` and `.agents/skills/` in the current directory, with knowledge links to `https://raw.githubusercontent.com/scc-digitalhub/docs/<major>.<minor>`, from the core's `dhcore_version`.[^cli-init-agents] |
+| Agent files | `--agent` | Installs `AGENTS.md`, `CLAUDE.md` and `.agents/skills/` in the current directory, with knowledge links to `https://raw.githubusercontent.com/scc-digitalhub/docs/<branch>`. The branch comes from the core's `dhcore_version`: the first of its patch version (`0.16.1`) and the lower patches whose `knowledge/llms.txt` exists, otherwise `<major>.<minor>`, without checking.[^cli-init-agents] |
 | Local configuration | `--config` | Writes the current environment, alone, to `./.dhcore.ini` with owner-only permissions.[^cli-init-local] |
 
 - `-e <env>` or `--environment <env>` selects the environment.

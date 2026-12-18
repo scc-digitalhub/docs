@@ -5,25 +5,25 @@ description: 'The DigitalHub CLI (`dhcli`), a terminal client of core: command f
 tags: [overview, reference, cli, dhcli, commands, flags]
 sources:
   - id: cli-root
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/dhcli.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/pkg/dhcli.go
     title: dhcli root command and global flags
   - id: cli-entities
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/cmd/entities.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/pkg/cmd/entities.go
     title: dhcli commands on entities
   - id: cli-schema
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/pkg/cmd/schema.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/pkg/cmd/schema.go
     title: dhcli schema command
   - id: cli-viper
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/handlers/utils/viper.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/utils/viper.go
     title: dhcli configuration loading
   - id: cli-environment
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/environment/environment.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/environment/environment.go
     title: dhcli environment and project resolution
   - id: cli-output
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/output/output.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/output/output.go
     title: dhcli output formats
   - id: cli-input
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/8646fe6bc1494172f64ba80ffe25b3201abe22ff/input/input.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/input/input.go
     title: dhcli input files and confirmation
   - id: cli-sdk-errors
     resource: https://github.com/scc-digitalhub/digitalhub-cli-sdk/blob/f9186a6cdab0cfe204b45ed1eedf80bafbd2aa62/sdk/core/errors.go
@@ -40,7 +40,7 @@ verified: { by: claude-code/claude-opus-5-5, at: 2026-12-18T13:31:58Z }
 
 `dhcli` is a terminal client of core: it performs operations on the core model (create, get, list, update, delete, perform an action, and the logs, metrics, relationships and files of an object) from a shell. What the operations mean is on the core pages ([Entities Overview](../entities/overview.md), [Platform Architecture](../management/architecture.md)); the CLI pages say how `dhcli` performs them.
 
-These pages describe the CLI from its first release after 0.16.1 (source commit `8646fe6`). The CLI is released on its own cycle, separate from core's. Commands on entities read `dhcli <verb> <entity>`; run `dhcli <verb> --help` on the binary at hand to see its entities and flags.[^cli-entities]
+These pages describe the CLI from its first release after 0.16.1 (source commit `742d11c`). The CLI is released on its own cycle, separate from core's. Commands on entities read `dhcli <verb> <entity>`; run `dhcli <verb> --help` on the binary at hand to see its entities and flags.[^cli-entities]
 
 # Command form
 
