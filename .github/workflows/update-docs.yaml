@@ -27,6 +27,7 @@ jobs:
       - run: pip install mkdocs-material
       - run: pip install mkdocs-redirects
       - run: |
+          export PYTHONDONTWRITEBYTECODE=1  # keep __pycache__ out of the gh-pages commit
           this_branch="$GITHUB_REF_NAME"
           [[ "$this_branch" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || exit 0
           git fetch --prune --unshallow --tags origin "+refs/heads/*:refs/remotes/origin/*"
@@ -51,6 +52,12 @@ jobs:
               echo "Deploying docs for: $v"
               export DOCS_VERSION="v:$v"
               git checkout $v
+              if [ -f scripts/test_sdk_reference.py ]; then
+                python3 -m unittest scripts/test_sdk_reference.py || {
+                  echo "::error::SDK reference checks failed for $v, docs not deployed"
+                  exit 1
+                }
+              fi
               for portal in user admin tutorials sdk; do
                 if [ -d "$portal" ]; then
                   if [ "$portal" = sdk ]; then
@@ -80,6 +87,21 @@ jobs:
             fi
           done
           git checkout gh-pages
+          # Replace what this run built, so removed pages do not linger. Clean only
+          # the portals that were built: other portals in the folder (e.g. sdk docs
+          # of old versions, published elsewhere) and the last good knowledge
+          # archive stay.
+          for built in site/*/; do
+            v=$(basename "$built")
+            [ -d "$v" ] || continue
+            for portal in admin tutorials sdk; do
+              [ ! -d "site/$v/$portal" ] || rm -rf "$v/$portal"
+            done
+            if [ -f "site/$v/index.html" ]; then
+              find "$v" -mindepth 1 -maxdepth 1 ! -name admin ! -name tutorials ! -name sdk \
+                ! -name knowledge.tar.gz -exec rm -rf {} +
+            fi
+          done
           cp -r site/* .
           rm -r site
           git config --global user.name '${{ github.actor }}'
