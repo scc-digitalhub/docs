@@ -135,6 +135,46 @@ dhcli -p myproject port-forward --function wen
 ```
 The cli will open the bridge and expose a automatically assigned local port which can then be used by any client without additional configuration (e.g curl, wget, postman etc).
 
+### TCP services and SSH
+
+By default `port-forward` carries HTTP. With `--tcp <port>` it forwards raw TCP to that port of the run's service instead, so that databases, SSH servers and any other TCP service can be reached with their own clients. The port must be one the service exposes (for container runs, one of the `service_ports` of the run).
+
+```sh
+dhcli -p myproject port-forward --function my-postgres --tcp 5432 -l 15432
+✔ Port-forward listening on 127.0.0.1:15432, forwarding to s-containerserve-….dev-platform:5432
+✔ Port-forward listening on [::1]:15432, forwarding to s-containerserve-….dev-platform:5432
+```
+
+then, in another terminal:
+
+```sh
+psql -h localhost -p 15432 -U myuser
+```
+
+The forward listens on the loopback addresses only; listening on another `--address` also requires `--allow-remote-bind`, because other hosts could then use the service with your credentials.
+
+Each local connection opens its own tunnel through the platform proxy, authorized with your credentials, and the CLI prints when its session ends. A session lasts until the credentials it was opened with expire: then the connection drops, and a new connection opens with renewed credentials. Clients that reconnect, such as database pools, are not affected; an open SSH login is closed.
+
+SSH clients can use the CLI directly as `ProxyCommand`: with `--stdio` the CLI listens on nothing and carries the SSH connection over standard input and output. Add a block to `~/.ssh/config`:
+
+```
+Host my-app
+  User myuser
+  Port 22
+  ProxyCommand dhcli -e my-environment port-forward -p myproject --function my-app --tcp %p --stdio
+```
+
+then use `ssh`, `scp`, `rsync` or any tool that reads the SSH configuration:
+
+```sh
+ssh my-app
+scp ./data.csv my-app:/tmp/
+```
+
+The run must run an SSH server on a port its service exposes (here 22). With `--function` each connection reaches the latest `RUNNING` run of the function; a run id pins a single run.
+
+TCP forwarding needs `dhcli` 0.16.2 or later (older versions answer `unknown flag: --tcp`), and a platform proxy that serves TCP tunnels: `digitalhub-proxy` 1.0 or later, with tunnels enabled (`tunnel.enabled`). Against an older proxy the CLI stops with a message, and the HTTP `port-forward` keeps working.
+
 
 
 

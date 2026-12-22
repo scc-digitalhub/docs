@@ -1,8 +1,8 @@
 ---
 type: cli-reference
 title: CLI Files and Services
-description: How `dhcli` uploads files into artifacts, dataitems and models (the `upload` action and the `UPLOADING` state), downloads them, lists the services of serving runs, and reaches a service from the local machine with `port-forward` or `proxy`.
-tags: [how-to, cli, dhcli, upload, download, files, services, port-forward, proxy]
+description: How `dhcli` uploads files into artifacts, dataitems and models (the `upload` action and the `UPLOADING` state), downloads them, lists the services of serving runs, and reaches a service from the local machine with `port-forward` (HTTP, or raw TCP and SSH with `--tcp`) or `proxy`.
+tags: [how-to, cli, dhcli, upload, download, files, services, port-forward, proxy, tcp, ssh]
 sources:
   - id: cli-upload-cmd
     resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/pkg/cmd/upload/upload.go
@@ -32,11 +32,17 @@ sources:
     resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/entities/run/serve.go
     title: dhcli serving run selection
   - id: cli-portforward-cmd
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/pkg/cmd/portforward/portforward.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/0.16.2-beta3/pkg/cmd/portforward/portforward.go
     title: dhcli port-forward command
   - id: cli-portforward
-    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/handlers/portforward/portforward.go
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/0.16.2-beta3/handlers/portforward/portforward.go
     title: dhcli port-forward handler
+  - id: cli-portforward-tcp
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/0.16.2-beta3/handlers/portforward/tcp.go
+    title: dhcli port-forward TCP tunnels
+  - id: cli-portforward-pump
+    resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/0.16.2-beta3/handlers/portforward/pump.go
+    title: dhcli port-forward tunnel session
   - id: cli-proxy-cmd
     resource: https://github.com/scc-digitalhub/digitalhub-cli/blob/742d11c69ecb9a45ce0628f1001609310bd1d0c6/pkg/cmd/proxy/proxy.go
     title: dhcli proxy command
@@ -49,8 +55,8 @@ sources:
   - id: core-artifact-spec
     resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/entities/entity-artifact/src/main/java/it/smartcommunitylabdhub/artifacts/specs/ArtifactBaseSpec.java
     title: Core artifact base spec (path optional)
-generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T13:31:58Z }
-verified: { by: claude-code/claude-opus-5-5, at: 2026-12-18T13:31:58Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-22T17:40:00Z }
+verified: { by: claude-code/claude-opus-5-5, at: 2026-12-22T17:40:00Z }
 ---
 
 Files of artifacts, dataitems and models live in the project's store, at the object's `spec.path`; core assigns that path when files are uploaded ([Artifact Entity](../entities/artifact.md), [Dataitem Entity](../entities/dataitem.md), [Model Entity](../entities/model.md)).[^core-design] `dhcli` transfers the files itself, with the S3 credentials of the environment ([CLI Environments and Authentication](auth-and-env.md)).
@@ -118,6 +124,40 @@ curl http://localhost:8000/<path on the service>
 - Every request goes to the run's service at `status.service.url`, through the proxy, with the access token, renewed as it expires. The local root is the service root: no port of the service needs to be given.[^cli-portforward-cmd][^cli-portforward]
 - It runs until interrupted (Ctrl+C): start it in the background.
 
+## port-forward --tcp
+
+```bash
+dhcli port-forward -p my-project -f my-postgres --tcp 5432 -l 15432 &
+psql -h localhost -p 15432 -U <user>
+```
+
+- Forwards raw TCP, instead of HTTP, to the port given to `--tcp` on the host of the run's service (`status.service.url`), for databases, SSH and any other TCP protocol. The port must be one the service exposes, e.g. in the run's `service_ports` ([Container Runtime](../runtimes/container.md)).[^cli-portforward-cmd][^cli-portforward-tcp]
+- Listens on `127.0.0.1` and `::1`, at `-l, --local-port` (default: a free port). Any other `--address` also needs `--allow-remote-bind`, and other hosts can then use the service with your credentials.[^cli-portforward-cmd][^cli-portforward-tcp]
+- Each local connection opens its own tunnel through the proxy and prints `<client> → <host>:<port>, session ends at <time>`. A session ends when the access token it was opened with expires: the connection drops, and the next one opens with a renewed token. Tokens expiring within 5 minutes are renewed before a tunnel opens.[^cli-portforward-tcp]
+- It needs `dhcli` 0.16.2 or later (older versions answer `unknown flag: --tcp`), and a proxy that serves TCP tunnels: `digitalhub-proxy` 1.0 or later, with tunnels enabled. Against any other proxy it stops before listening, with `the proxy does not serve TCP tunnels`, or `TCP tunnels are disabled on this proxy`; the HTTP `port-forward` works with every proxy. The proxy URL must be a host name, not an IP address.[^cli-portforward-tcp]
+- A client that closes its sending side and then waits for the answer (`echo … | nc`) gets no answer: when either side closes, the session ends.[^cli-portforward-pump]
+
+## SSH
+
+With `--stdio`, `port-forward --tcp` listens on nothing: one tunnel carries its standard input and output, as SSH's `ProxyCommand` expects. Logs go to standard error. The run must run an SSH server on a port its service exposes.[^cli-portforward-cmd][^cli-portforward-tcp]
+
+```text
+# ~/.ssh/config
+Host my-app
+  User <user>
+  Port 22
+  ProxyCommand dhcli -e <environment> port-forward -p my-project -f my-app --tcp %p --stdio
+```
+
+```bash
+ssh my-app
+scp ./data.csv my-app:/tmp/
+```
+
+- `%p` is the `Port` of the block. `-f` selects the latest `RUNNING` serve run of the function at each connection; a run id pins one run.
+- `--stdio` takes none of `-l`, `--address` and `--allow-remote-bind`.[^cli-portforward-cmd]
+- The session ends when its token expires, as above: SSH then disconnects, and the next `ssh` opens a new session.
+
 ## proxy
 
 ```bash
@@ -138,6 +178,8 @@ dhcli proxy -p my-project -f my-gradio-app
 [^cli-serve]: dhcli serving run selection
 [^cli-portforward-cmd]: dhcli port-forward command
 [^cli-portforward]: dhcli port-forward handler
+[^cli-portforward-tcp]: dhcli port-forward TCP tunnels
+[^cli-portforward-pump]: dhcli port-forward tunnel session
 [^cli-proxy-cmd]: dhcli proxy command
 [^cli-proxy]: dhcli proxy handler
 [^core-design]: Core design (Files and ownership)

@@ -1,5 +1,9 @@
 # Knowledge base update log
 
+## 2026-12-22
+
+* **Update**: [CLI Files and Services](cli/storage-and-services.md) documents `port-forward --tcp`, raw TCP forwarding through the proxy's tunnels, and SSH through `--tcp --stdio` as `ProxyCommand`, available from `dhcli` 0.16.2 (sources pinned to the CLI tag `0.16.2-beta3`).
+
 ## 2026-12-18
 
 * **Update**: The knowledge base became a bundle in the Open Knowledge Format (OKF v0.2). Every page carries `type`, `title` and `description`; every `index.md` is a generated listing.

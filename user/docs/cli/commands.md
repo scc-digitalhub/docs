@@ -337,11 +337,15 @@ dhcli services -p my-project
 ```
 
 ### `port-forward`
-Starts a local port-forward that tunnels requests to the service URL resolved from the run resource, through the configured remote proxy. It takes the following parameters:
+Starts a local port-forward that tunnels requests to the service URL resolved from the run resource, through the configured remote proxy. With `--tcp`, it forwards raw TCP to a port of the service instead of HTTP, for databases, SSH and other TCP protocols. It takes the following parameters:
 
 - `-e environment` *Optional*
 - `-p project` **Mandatory**
 - `-l, --local-port port` *Optional*. Local port to listen on. If missing, a random port is chosen.
+- `--address address` *Optional*. Local address to listen on: an IP address or `localhost`. Defaults to `127.0.0.1`. Any non-loopback address lets other hosts use the service with your credentials.
+- `--tcp port` *Optional*. Forward raw TCP to this port of the service, instead of HTTP. The port must be one the service exposes.
+- `--stdio` *Optional*. With `--tcp`: carry standard input and output over one tunnel instead of listening, for SSH's `ProxyCommand`. Not allowed with `-l`, `--address` or `--allow-remote-bind`.
+- `--allow-remote-bind` *Optional*. With `--tcp`: allow an `--address` other than loopback.
 - `-f, --function name` *Optional*. Function name. If provided, the most recent `RUNNING` run for that function is used instead of a run ID.
 - `-n, --name name` *Optional*. Run name. If provided, the most recent `RUNNING` run with that name is used instead of a run ID.
 - `run-id` *Optional*. ID of the run. Alternative to `-f` and `-n`.
@@ -350,6 +354,18 @@ Start a port-forward for a run:
 ``` sh
 dhcli port-forward -p my-project my-run-id
 ```
+
+Forward local port 15432 to port 5432 of a run's service:
+``` sh
+dhcli port-forward -p my-project my-run-id --tcp 5432 -l 15432
+```
+
+Use as SSH `ProxyCommand`, in `~/.ssh/config`:
+``` sh
+ProxyCommand dhcli port-forward -p my-project my-run-id --tcp %p --stdio
+```
+
+`--tcp`, `--stdio` and `--allow-remote-bind` are available from `dhcli` 0.16.2. TCP forwarding needs a proxy that serves TCP tunnels (`digitalhub-proxy` 1.0 or later, with tunnels enabled). See [Usage](usage.md#tcp-services-and-ssh).
 
 ### `proxy`
 Bootstraps an authenticated browser session to the service exposed by a run. The CLI starts a temporary localhost HTTP server, opens the browser, and serves a single page that automatically posts credentials to the remote proxy's `/auth` endpoint. The browser then communicates directly with the remote service. Unlike `port-forward`, no HTTP traffic is proxied through the CLI; this command is intended for browser access (WebSockets, SSE, and cookies all work naturally). It takes the following parameters:

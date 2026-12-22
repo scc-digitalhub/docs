@@ -34,7 +34,7 @@ sources:
   - id: primer
     resource: https://github.com/scc-digitalhub/digitalhub-core/blob/844b663c4c558bd6224a4ece606a64371604f17c/modules/mcp/src/main/resources/mcp/instructions.md
     title: Core MCP primer for agents
-generated: { by: claude-code/claude-opus-5-5, at: 2026-12-18T13:31:58Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-22T17:40:00Z }
 verified: { by: claude-code/claude-opus-5-5, at: 2026-12-18T13:31:58Z }
 ---
 
@@ -104,7 +104,7 @@ Common flags of commands, with the same meaning everywhere they appear:[^cli-ent
 | Perform `UPLOAD` and transfer files | `dhcli upload <entity>`: `artifact`, `dataitem` or `model` | [Files and services](storage-and-services.md) |
 | Download the files of an object | `dhcli download <entity>`: `artifact`, `dataitem` or `model` | [Files and services](storage-and-services.md) |
 | Store or read a secret value | `dhcli create secret`, `dhcli update secret` with `--from-file`; `dhcli get secret --show-value` | [CRUD](crud-and-yaml-anatomy.md) |
-| Reach the service of a run | `dhcli services`, `dhcli port-forward`, `dhcli proxy` | [Files and services](storage-and-services.md) |
+| Reach the service of a run | `dhcli services`, `dhcli port-forward` (HTTP; raw TCP and SSH with `--tcp`), `dhcli proxy` | [Files and services](storage-and-services.md) |
 
 **No command** performs any other action: there is no `dhcli` command to perform `BUILD` or `RUN` on an existing run (core performs both when it creates a run through the CLI, see [CLI Runs](execution-and-runs.md)), and none lists the actions of an object or a kind; `dhcli schema` gives schemas and parents, not actions. Core accepts only the actions the kind offers, in the states that allow them.[^core-lifecycle-controller]
 
@@ -115,7 +115,7 @@ Common flags of commands, with the same meaning everywhere they appear:[^cli-ent
 - **Parse structured output.** Use `-o json` or `-o yaml`; the default `short` output is for people.
 - **Errors.** A failed command exits with status 1 and prints the error. Errors from core read `core responded with <status> <text>: <message>`.[^cli-sdk-errors]
 - **Prompts.** `delete` asks for confirmation on standard input unless `-y` is given: confirm with the user, then pass `-y`. Without an answer on standard input the command fails.[^cli-input] `login` without a token or password opens a browser and waits for Enter: use `--pat` or the variables above. `init --venv` asks before updating an existing venv: pass `--overwrite` to skip the question.
-- **Commands that run until interrupted**: `log -f`, `metrics -f`, `events`, `port-forward`. Run them without `-f`, in the background, or not at all from a tool call that waits for the command to end. `proxy` waits for the browser to load its page.
+- **Commands that run until interrupted**: `log -f`, `metrics -f`, `events`, `port-forward` (with `--tcp --stdio`, until the session ends). Run them without `-f`, in the background, or not at all from a tool call that waits for the command to end. `proxy` waits for the browser to load its page.
 - **Waiting**: `delete` waits until core has removed the object (state `DELETING` meanwhile); `--wait=false` returns once the deletion has started.
 - **Secrets on screen**: the output of `credentials`, `get secret --show-value`, `--trace` and the `.env` written by `init` contain live credentials; do not print them in a conversation unless the user asks. `--value` puts a secret value in the shell history: prefer `--from-file` or `--value-stdin`.
 - **States**: change states with the commands that perform actions, never by editing `status` in a file. Transient states are left by core on its own: get the object again after a wait.[^primer]
