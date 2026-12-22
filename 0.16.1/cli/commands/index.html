@@ -3432,11 +3432,15 @@ With <code>--env</code>, the CLI validates and refreshes short-lived credentials
 <div class="highlight"><pre><span></span><code>dhcli<span class="w"> </span>services<span class="w"> </span>-p<span class="w"> </span>my-project
 </code></pre></div></p>
 <h3 id="port-forward"><code>port-forward</code></h3>
-<p>Starts a local port-forward that tunnels requests to the service URL resolved from the run resource, through the configured remote proxy. It takes the following parameters:</p>
+<p>Starts a local port-forward that tunnels requests to the service URL resolved from the run resource, through the configured remote proxy. With <code>--tcp</code>, it forwards raw TCP to a port of the service instead of HTTP, for databases, SSH and other TCP protocols. It takes the following parameters:</p>
 <ul>
 <li><code>-e environment</code> <em>Optional</em></li>
 <li><code>-p project</code> <strong>Mandatory</strong></li>
 <li><code>-l, --local-port port</code> <em>Optional</em>. Local port to listen on. If missing, a random port is chosen.</li>
+<li><code>--address address</code> <em>Optional</em>. Local address to listen on: an IP address or <code>localhost</code>. Defaults to <code>127.0.0.1</code>. Any non-loopback address lets other hosts use the service with your credentials.</li>
+<li><code>--tcp port</code> <em>Optional</em>. Forward raw TCP to this port of the service, instead of HTTP. The port must be one the service exposes.</li>
+<li><code>--stdio</code> <em>Optional</em>. With <code>--tcp</code>: carry standard input and output over one tunnel instead of listening, for SSH's <code>ProxyCommand</code>. Not allowed with <code>-l</code>, <code>--address</code> or <code>--allow-remote-bind</code>.</li>
+<li><code>--allow-remote-bind</code> <em>Optional</em>. With <code>--tcp</code>: allow an <code>--address</code> other than loopback.</li>
 <li><code>-f, --function name</code> <em>Optional</em>. Function name. If provided, the most recent <code>RUNNING</code> run for that function is used instead of a run ID.</li>
 <li><code>-n, --name name</code> <em>Optional</em>. Run name. If provided, the most recent <code>RUNNING</code> run with that name is used instead of a run ID.</li>
 <li><code>run-id</code> <em>Optional</em>. ID of the run. Alternative to <code>-f</code> and <code>-n</code>.</li>
@@ -3444,6 +3448,13 @@ With <code>--env</code>, the CLI validates and refreshes short-lived credentials
 <p>Start a port-forward for a run:
 <div class="highlight"><pre><span></span><code>dhcli<span class="w"> </span>port-forward<span class="w"> </span>-p<span class="w"> </span>my-project<span class="w"> </span>my-run-id
 </code></pre></div></p>
+<p>Forward local port 15432 to port 5432 of a run's service:
+<div class="highlight"><pre><span></span><code>dhcli<span class="w"> </span>port-forward<span class="w"> </span>-p<span class="w"> </span>my-project<span class="w"> </span>my-run-id<span class="w"> </span>--tcp<span class="w"> </span><span class="m">5432</span><span class="w"> </span>-l<span class="w"> </span><span class="m">15432</span>
+</code></pre></div></p>
+<p>Use as SSH <code>ProxyCommand</code>, in <code>~/.ssh/config</code>:
+<div class="highlight"><pre><span></span><code>ProxyCommand<span class="w"> </span>dhcli<span class="w"> </span>port-forward<span class="w"> </span>-p<span class="w"> </span>my-project<span class="w"> </span>my-run-id<span class="w"> </span>--tcp<span class="w"> </span>%p<span class="w"> </span>--stdio
+</code></pre></div></p>
+<p><code>--tcp</code>, <code>--stdio</code> and <code>--allow-remote-bind</code> are available from <code>dhcli</code> 0.16.2. TCP forwarding needs a proxy that serves TCP tunnels (<code>digitalhub-proxy</code> 1.0 or later, with tunnels enabled). See <a href="../usage/#tcp-services-and-ssh">Usage</a>.</p>
 <h3 id="proxy"><code>proxy</code></h3>
 <p>Bootstraps an authenticated browser session to the service exposed by a run. The CLI starts a temporary localhost HTTP server, opens the browser, and serves a single page that automatically posts credentials to the remote proxy's <code>/auth</code> endpoint. The browser then communicates directly with the remote service. Unlike <code>port-forward</code>, no HTTP traffic is proxied through the CLI; this command is intended for browser access (WebSockets, SSE, and cookies all work naturally). It takes the following parameters:</p>
 <ul>

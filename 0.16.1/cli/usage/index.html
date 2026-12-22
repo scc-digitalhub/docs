@@ -2525,6 +2525,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Proxy and port-forward">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tcp-services-and-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP services and SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2742,6 +2759,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Proxy and port-forward">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tcp-services-and-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP services and SSH
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2953,6 +2987,29 @@ By executing:
 ✔<span class="w"> </span>Port-forward<span class="w"> </span>listening<span class="w"> </span>on<span class="w"> </span>localhost:45763
 </code></pre></div>
 The cli will open the bridge and expose a automatically assigned local port which can then be used by any client without additional configuration (e.g curl, wget, postman etc).</p>
+<h3 id="tcp-services-and-ssh">TCP services and SSH</h3>
+<p>By default <code>port-forward</code> carries HTTP. With <code>--tcp &lt;port&gt;</code> it forwards raw TCP to that port of the run's service instead, so that databases, SSH servers and any other TCP service can be reached with their own clients. The port must be one the service exposes (for container runs, one of the <code>service_ports</code> of the run).</p>
+<div class="highlight"><pre><span></span><code>dhcli<span class="w"> </span>-p<span class="w"> </span>myproject<span class="w"> </span>port-forward<span class="w"> </span>--function<span class="w"> </span>my-postgres<span class="w"> </span>--tcp<span class="w"> </span><span class="m">5432</span><span class="w"> </span>-l<span class="w"> </span><span class="m">15432</span>
+✔<span class="w"> </span>Port-forward<span class="w"> </span>listening<span class="w"> </span>on<span class="w"> </span><span class="m">127</span>.0.0.1:15432,<span class="w"> </span>forwarding<span class="w"> </span>to<span class="w"> </span>s-containerserve-….dev-platform:5432
+✔<span class="w"> </span>Port-forward<span class="w"> </span>listening<span class="w"> </span>on<span class="w"> </span><span class="o">[</span>::1<span class="o">]</span>:15432,<span class="w"> </span>forwarding<span class="w"> </span>to<span class="w"> </span>s-containerserve-….dev-platform:5432
+</code></pre></div>
+<p>then, in another terminal:</p>
+<div class="highlight"><pre><span></span><code>psql<span class="w"> </span>-h<span class="w"> </span>localhost<span class="w"> </span>-p<span class="w"> </span><span class="m">15432</span><span class="w"> </span>-U<span class="w"> </span>myuser
+</code></pre></div>
+<p>The forward listens on the loopback addresses only; listening on another <code>--address</code> also requires <code>--allow-remote-bind</code>, because other hosts could then use the service with your credentials.</p>
+<p>Each local connection opens its own tunnel through the platform proxy, authorized with your credentials, and the CLI prints when its session ends. A session lasts until the credentials it was opened with expire: then the connection drops, and a new connection opens with renewed credentials. Clients that reconnect, such as database pools, are not affected; an open SSH login is closed.</p>
+<p>SSH clients can use the CLI directly as <code>ProxyCommand</code>: with <code>--stdio</code> the CLI listens on nothing and carries the SSH connection over standard input and output. Add a block to <code>~/.ssh/config</code>:</p>
+<div class="highlight"><pre><span></span><code>Host my-app
+  User myuser
+  Port 22
+  ProxyCommand dhcli -e my-environment port-forward -p myproject --function my-app --tcp %p --stdio
+</code></pre></div>
+<p>then use <code>ssh</code>, <code>scp</code>, <code>rsync</code> or any tool that reads the SSH configuration:</p>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>my-app
+scp<span class="w"> </span>./data.csv<span class="w"> </span>my-app:/tmp/
+</code></pre></div>
+<p>The run must run an SSH server on a port its service exposes (here 22). With <code>--function</code> each connection reaches the latest <code>RUNNING</code> run of the function; a run id pins a single run.</p>
+<p>TCP forwarding needs <code>dhcli</code> 0.16.2 or later (older versions answer <code>unknown flag: --tcp</code>), and a platform proxy that serves TCP tunnels: <code>digitalhub-proxy</code> 1.0 or later, with tunnels enabled (<code>tunnel.enabled</code>). Against an older proxy the CLI stops with a message, and the HTTP <code>port-forward</code> keeps working.</p>
 <h2 id="scripting-and-non-interactive-usage">Scripting and non-interactive usage</h2>
 <p>The CLI can be integrated in scripts and custom procedures without the user intervention. To authorize the operation when the user can not perform the <code>login</code> action, user can generate a <a href="../../tasks/pat/">Personal Access Token</a> and use it either as environment variable <code>DHCORE_PERSONAL_ACCESS_TOKEN</code> or as param <code>--pat</code>.</p>
 <p>See the example below for a non-interactive script </p>
